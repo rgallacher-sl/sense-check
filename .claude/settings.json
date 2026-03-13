@@ -8,7 +8,8 @@
       "Bash(rm -rf \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/.claude\")",
       "Bash(cp -r \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/.claude/commands/\"* \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/commands/\")",
       "Bash(cp -r \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/.claude/hooks/\"* \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/hooks/\")",
-      "Bash(cp \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/.claude/settings.json\" \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/settings.json\")"
+      "Bash(cp \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/.claude/settings.json\" \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/settings.json\")",
+      "Read(//c/Users/Ryan/Documents/GitHub/agentic-dev-boilerplate/.claude/**)"
     ]
   },
   "hooks": {
