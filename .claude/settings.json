@@ -1,4 +1,10 @@
 {
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(winget install:*)"
+    ]
+  },
   "hooks": {
     "SessionEnd": [
       {
@@ -49,11 +55,6 @@
           }
         ]
       }
-    ]
-  },
-  "permissions": {
-    "allow": [
-      "WebSearch"
     ]
   }
 }
