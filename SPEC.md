@@ -89,6 +89,16 @@ The reasoning engine is a deployed service with an API. The web frontend is one 
 
 Every surface is a thin client. The intelligence and context live in the API.
 
+### Personal knowledge backbone
+sense-check is the first in a family of personal tools (a smart todo tool is planned). All of these tools are centred around one person's life and context — so the API is not just a deployment detail, it's a shared backbone.
+
+The goal is: **tell the system something once, and every tool that needs it has it.** Work situation, active projects, recent decisions, life context — stored once, available everywhere.
+
+Practical implications:
+- User context endpoints must be general-purpose, not sense-check-specific (e.g. "get user profile", not "get sense-check user profile")
+- Future tools (todo, others) are additional clients of the same API — no code duplication needed
+- sense-check standalone for now, but designed so the context layer is cleanly separable from sense-check-specific reasoning
+
 ### Multi-modal input is a first-class constraint
 Framework materials exist in mixed formats: PDFs, handwritten or typed notes, images, diagrams. The system must handle all of these — not as edge cases but as expected input. This likely means a document ingestion pipeline with chunking and embedding (RAG) rather than passing raw files to the model at query time.
 
