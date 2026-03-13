@@ -1,0 +1,48 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:api.github.com)",
+      "Bash(gh api repos/addyosmani/agent-skills/contents/.claude/commands/spec.md --jq '.content')",
+      "Bash(gh api repos/addyosmani/agent-skills/contents/.claude/commands/plan.md --jq '.content')",
+      "Bash(gh api repos/addyosmani/agent-skills/contents/.claude/commands/test.md --jq '.content')",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/.claude/commands/spec.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/.claude/commands/plan.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/.claude/commands/build.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/.claude/commands/test.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/.claude/commands/review.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/.claude/commands/ship.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/CLAUDE.md\")",
+      "Bash(curl -s \"https://api.github.com/repos/addyosmani/agent-skills/contents/docs\")",
+      "Bash(python3 -c \"import json,sys; [print\\(f[''name'']\\) for f in json.load\\(sys.stdin\\)]\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/AGENTS.md\")",
+      "Bash(claude plugin --help)",
+      "WebFetch(domain:docs.anthropic.com)",
+      "Bash(curl -s \"https://api.github.com/repos/addyosmani/agent-skills/contents/skills\")",
+      "Bash(for skill in api-and-interface-design browser-testing-with-devtools ci-cd-and-automation code-review-and-quality context-engineering debugging-and-error-recovery documentation-and-adrs frontend-ui-engineering git-workflow-and-versioning)",
+      "Bash(do)",
+      "Bash(echo \"=== $skill ===\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/$skill/SKILL.md\")",
+      "Bash(done)",
+      "Bash(for skill in idea-refine incremental-implementation performance-optimization planning-and-task-breakdown security-and-hardening shipping-and-launch spec-driven-development test-driven-development)",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/spec-driven-development/SKILL.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/planning-and-task-breakdown/SKILL.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/incremental-implementation/SKILL.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/test-driven-development/SKILL.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/code-review-and-quality/SKILL.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/shipping-and-launch/SKILL.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/debugging-and-error-recovery/SKILL.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/security-and-hardening/SKILL.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/performance-optimization/SKILL.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/frontend-ui-engineering/SKILL.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/api-and-interface-design/SKILL.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/git-workflow-and-versioning/SKILL.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/ci-cd-and-automation/SKILL.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/documentation-and-adrs/SKILL.md\")"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate"
+    ]
+  }
+}
