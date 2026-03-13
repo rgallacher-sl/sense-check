@@ -2,7 +2,13 @@
   "permissions": {
     "allow": [
       "WebSearch",
-      "Bash(winget install:*)"
+      "Bash(winget install:*)",
+      "Read(//c/Users/Ryan/Documents/GitHub/rg-design-system/**)",
+      "Bash(mv \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/.claude/\"* \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/\")",
+      "Bash(rm -rf \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/.claude\")",
+      "Bash(cp -r \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/.claude/commands/\"* \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/commands/\")",
+      "Bash(cp -r \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/.claude/hooks/\"* \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/hooks/\")",
+      "Bash(cp \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/.claude/settings.json\" \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/settings.json\")"
     ]
   },
   "hooks": {
