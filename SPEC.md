@@ -1,0 +1,120 @@
+# Spec: sense-check
+
+## Objective
+
+A personal AI-powered thinking partner for UX, product management, and software development work — and broader life decisions.
+
+**The problem it solves:** When working through complex problems, it's easy to get trapped in your own framing, miss blind spots, or default to shallow thinking. Googling frameworks gives you theory. Colleagues give you opinions. sense-check gives you a reasoned challenge rooted in *your specific context*.
+
+**Who it's for:** Ryan — a UX/product/dev practitioner who wants a tool that thinks *with* him, not at him.
+
+**Core loop:**
+1. Describe what you're working on (text, diagrams, uploaded docs)
+2. The agent reasons across your context and its accumulated knowledge
+3. It challenges your assumptions, surfaces blind spots, and helps you get into the right problem-solving mode (analytical, creative, strategic, etc.)
+4. Outputs are specific and grounded — not generic best practice, not framework theatre
+
+**What it is not:**
+- A framework library (it doesn't just point at frameworks, it applies them)
+- A yes-man (it pushes back)
+- A stateless chatbot (it knows where you left off)
+
+---
+
+## Success Criteria
+
+The tool is working when:
+
+- [ ] You can describe a messy, half-formed problem and get a response that feels like it was written *for that problem*, not copied from a textbook
+- [ ] It challenges your framing when your framing might be wrong — before executing on a bad assumption
+- [ ] It catches things you didn't mention and didn't know you'd missed
+- [ ] It reads the situation correctly — exploration vs. decision vs. execution — and responds in the right gear, or flags if your gear seems wrong
+- [ ] It knows what project you're in, what you've discussed before, and doesn't make you re-establish context every session
+- [ ] You can bring a diagram or document and it engages with the actual content, not just the fact that you uploaded something
+
+**Anti-goals (explicit failure modes to avoid):**
+
+- **Sycophancy** — validates your existing plan without challenge
+- **Generic output** — advice that could apply to anyone in any situation
+- **Framework theatre** — names and describes a framework without applying it to your actual problem
+- **Context blindness** — responds as if your uploaded materials and project history don't exist
+
+---
+
+## Core Concepts
+
+### Projects
+A container for a body of work. Has a name, description, and accumulated context (notes, documents, diagrams, prior conversations). The agent should be aware of project context automatically when you're working within one.
+
+### Knowledge / Framework Materials
+The agent's thinking toolkit — notes from books, frameworks, checklists, lenses, heuristics. These are not a menu to pick from; they're knowledge the agent has internalised and reasons with. They inform *how* the agent thinks, not what it shows you.
+
+### Sessions / Queries
+A conversation or exchange within a project. Should persist so the agent can reference prior sessions. You shouldn't have to re-explain where you are.
+
+### Context Inputs
+What you bring to a query: free text description, uploaded images/diagrams, attached documents. All of these are first-class inputs the agent must engage with substantively.
+
+---
+
+## Interaction Model
+
+**Input:** Freeform description of what you're working on — no required structure, no mode-setting, no template to fill in.
+
+**Agent behaviour:**
+- Infers the type of thinking needed (exploratory, evaluative, generative, critical) from what you describe
+- Draws on project history and stored knowledge without being asked
+- Challenges assumptions directly and specifically — not "have you thought about users?" but "you're assuming the problem is X, but your diagram suggests it might actually be Y"
+- Flags when your framing seems off rather than just executing within a bad frame
+- Surfaces blind spots as concrete gaps, not vague prompts
+- Calibrates depth and volume of output — doesn't overwhelm, but doesn't let things fall through cracks
+
+**Output may include:**
+- A structured take on the problem
+- Specific assumptions being challenged and why
+- Things you haven't addressed that matter
+- Suggested directions with rationale (not just options)
+- Questions that would unlock the next step — asked sparingly, only when genuinely needed
+
+---
+
+## Architectural Principles
+
+### API-first
+The reasoning engine is a deployed service with an API. The web frontend is one client among many — not the product itself. This keeps the door open for:
+- Mobile web (low-friction, on the go)
+- Voice input via smartwatch or phone
+- Query via other software (Slack, email, shortcuts, automations)
+- Future native apps or integrations
+
+Every surface is a thin client. The intelligence and context live in the API.
+
+### Multi-modal input is a first-class constraint
+Framework materials exist in mixed formats: PDFs, handwritten or typed notes, images, diagrams. The system must handle all of these — not as edge cases but as expected input. This likely means a document ingestion pipeline with chunking and embedding (RAG) rather than passing raw files to the model at query time.
+
+---
+
+## Open Questions (to resolve before tech spec)
+
+1. **Knowledge ingestion pipeline** — PDFs, notes, images are the known formats. Are there others (Notion exports, voice memos, URLs)? This defines the ingestion pipeline scope.
+2. **Frontend MVP scope** — Needs roadmap/priority work before committing. To be resolved after architecture planning.
+3. **Agent model** — Claude API directly, or through a framework (Vercel AI SDK, LangChain, etc.)?
+4. **Voice/watch input** — Is this MVP or later? Shapes whether the API needs a voice-optimised endpoint from the start.
+5. **"Other software" integrations** — Which tools are most valuable as entry points? (Slack, iOS Shortcuts, email, Raycast, etc.)
+
+---
+
+## Out of Scope (for now)
+
+- Multi-user / sharing
+- Mobile native app
+- Real-time collaboration
+- Public-facing features
+
+---
+
+## What comes next
+
+1. Answer the open questions above
+2. Write the tech spec (stack, data model, project structure, commands)
+3. Break into tasks and build
