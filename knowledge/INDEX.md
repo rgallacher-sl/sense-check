@@ -1,0 +1,15 @@
+# Knowledge Library
+
+The agent's thinking toolkit. These are frameworks, concepts, and heuristics the agent reasons *with* — not a menu to present to users.
+
+## Domains
+
+| Domain | Path | Contents |
+|--------|------|----------|
+| Persuasion & Influence | [persuasion-and-influence/](persuasion-and-influence/) | Privileged moments, attentional control, environmental priming, single-chute questioning |
+| Use Cases | [use-cases/](use-cases/) | Documented intents, tradeoffs, and design requirements for specific sense-check applications |
+| Architecture | [architecture/](architecture/) | Early, sticky design decisions — hosting, security, auth, encryption. Must be resolved before tech spec. |
+
+## Adding knowledge
+
+Follow the [knowledge-formatting skill](../skills/knowledge-formatting/SKILL.md) when adding entries. Normalize all uploads to declarative Markdown before storing — do not store raw PDFs, narrative prose, or mixed-topic documents.

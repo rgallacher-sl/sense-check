@@ -107,10 +107,17 @@ Framework materials exist in mixed formats: PDFs, handwritten or typed notes, im
 ## Open Questions (to resolve before tech spec)
 
 1. **Knowledge ingestion pipeline** — PDFs, notes, images are the known formats. Are there others (Notion exports, voice memos, URLs)? This defines the ingestion pipeline scope.
-2. **Frontend MVP scope** — Needs roadmap/priority work before committing. To be resolved after architecture planning.
-3. **Agent model** — Claude API directly, or through a framework (Vercel AI SDK, LangChain, etc.)?
-4. **Voice/watch input** — Is this MVP or later? Shapes whether the API needs a voice-optimised endpoint from the start.
-5. **"Other software" integrations** — Which tools are most valuable as entry points? (Slack, iOS Shortcuts, email, Raycast, etc.)
+2. **Secure redaction in the ingestion pipeline** — Sensitive data must be screened and redacted *before* any content is transmitted to an external API or model. Design must include: (a) a local, client-side pattern-matching stage (regex for deterministic PII — emails, phone numbers, keys, tokens) that gates transmission; (b) a user review step where flagged content is confirmed or overridden before upload; (c) a decision on whether nuanced/contextual PII (company names, codenames) is handled by a local model, left to user review, or accepted as a risk. Ingestion pipeline cannot send raw documents directly to the embedding or reasoning API.
+3. **Hosting model** — Managed cloud (Vercel + Supabase) vs self-hosted VPS vs hybrid. Locks in early and is hard to migrate. Core tradeoff: ops burden vs. data control. Hybrid (local redaction + cloud storage + external AI API) is the current working assumption. See `knowledge/architecture/hosting-and-security.md` for full risk-to-design mapping.
+4. **Hosting region** — EU/UK or US? UK GDPR applies to third-party PII in uploaded documents. EU-region storage (e.g. Supabase EU) required if documents contain others' personal data. Must be decided before any storage infrastructure is provisioned.
+5. **Encryption at rest** — Which data must be encrypted: uploaded documents, extracted chunks, embeddings, session history. Likely all of it. Needs to be designed in before data model is finalised.
+6. **Deletion** — Every stored document and its derived data (chunks, embeddings) needs a clear deletion path. Must be a first-class feature — not retrofitted. Relevant to UK GDPR right to erasure.
+7. **Auth model** — API key per client (simple, works for automations and watch/voice) vs OAuth + session tokens for web. Token-based auth required if non-browser clients are ever added. Must be decided before any client surfaces are built.
+8. **Prompt injection protection** — Document content must never be passed raw into the system prompt. Ingestion pipeline needs a sanitisation/isolation layer. Must be designed before ingestion pipeline is built.
+9. **Frontend MVP scope** — Needs roadmap/priority work before committing. To be resolved after architecture planning.
+10. **Agent model** — Claude API directly, or through a framework (Vercel AI SDK, LangChain, etc.)?
+11. **Voice/watch input** — Is this MVP or later? Shapes whether the API needs a voice-optimised endpoint from the start.
+12. **"Other software" integrations** — Which tools are most valuable as entry points? (Slack, iOS Shortcuts, email, Raycast, etc.)
 
 ---
 
