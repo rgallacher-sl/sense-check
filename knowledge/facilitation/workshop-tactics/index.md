@@ -27,7 +27,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 **Use when:** Starting a new team and want to build shared goals, clarity on roles, and mutual understanding
 **Sequence:** Newspaper Headline → Sailboat → Roles and Responsibilities → Skills Market → Stakeholder Map
 
-![Team Time](images/session-team-time.png)
+![Team Time](images/session-team-time.webp)
 
 ---
 
@@ -39,7 +39,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 - Run Team Time first if it's also a new team
 - Follow up with Idea Storm once you have your Hypothesis Statement
 
-![Project Kick-off](images/session-project-kickoff.png)
+![Project Kick-off](images/session-project-kickoff.webp)
 
 ---
 
@@ -51,7 +51,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 - Ensure you have a clear problem before starting — run Sailboat or Five Whys first if not
 - Follow with Impact Effort Map to prioritise what comes out
 
-![Idea Storm](images/session-idea-storm.png)
+![Idea Storm](images/session-idea-storm.webp)
 
 ---
 
@@ -63,7 +63,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 - Requires dedicated two-day block — don't try to run across fragmented days
 - Tips at pipdecks.com/designdash for prototyping advice
 
-![Design Dash](images/session-design-dash.png)
+![Design Dash](images/session-design-dash.webp)
 
 ---
 
@@ -75,7 +75,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 - Don't skip the root cause step (Five Whys) — teams often jump to solutions too fast
 - Rose, Thorn, Bud at the end validates the solution before committing to it
 
-![Get Unstuck](images/session-get-unstuck.png)
+![Get Unstuck](images/session-get-unstuck.webp)
 
 ---
 
@@ -87,7 +87,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 - Normally run every fortnight
 - Who, What, When is essential — without it the retro produces no committed actions
 
-![Retrospective](images/session-retrospective.png)
+![Retrospective](images/session-retrospective.webp)
 
 ---
 
@@ -144,7 +144,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
    - **Quotes:** Include fictional quotes from people about the accomplishment
 3. Once complete, encourage everyone to share. Find common themes and reflect on how they might be condensed into one common goal
 
-![Newspaper Headline](images/newspaper-headline.png)
+![Newspaper Headline](images/newspaper-headline.webp)
 
 ---
 
@@ -264,7 +264,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 6. Create a Democratic Discussion about how to reduce or remove fears
 7. Use Who, What, When to capture any actions from the discussion
 
-![Hopes and Fears](images/hopes-and-fears.png)
+![Hopes and Fears](images/hopes-and-fears.webp)
 
 ---
 
@@ -327,7 +327,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 6. Together, discuss each sticky note and decide its position on the Y axis — how delightful or frustrating that step is
 7. Write How Might We... questions for the most frustrating or least delightful steps
 
-![Journey Map](images/journey-map.png)
+![Journey Map](images/journey-map.webp)
 
 ---
 
@@ -349,7 +349,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 4. **Back Stage:** For each step, write what happens behind the scenes that the customer doesn't see
 5. **Ideas:** Review the map with the group and identify opportunities to improve parts of the service. Capture these ideas in the bottom row
 
-![Service Map](images/service-map.png)
+![Service Map](images/service-map.webp)
 
 ---
 
@@ -375,7 +375,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 4. Ask each participant to stick up and talk through their assumptions. Theme Sort as you go
 5. Use Assumption Map to decide which assumptions about your user to validate first
 
-![Empathy Map](images/empathy-map.png)
+![Empathy Map](images/empathy-map.webp)
 
 ---
 
@@ -398,7 +398,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
    - **Potential solutions:** Written or sketched ideas for those needs — can feed into Hypothesis Statement
 2. Distribute paper and pens, and ask the group to individually create as many personas as possible
 
-![Prototype Persona](images/prototype-persona.png)
+![Prototype Persona](images/prototype-persona.webp)
 
 ---
 
@@ -427,7 +427,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
    - Who needs to be consulted about what, and when?
    - Who is responsible for engaging each stakeholder?
 
-![Stakeholder Map](images/stakeholder-map.png)
+![Stakeholder Map](images/stakeholder-map.webp)
 
 ---
 
@@ -453,7 +453,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 5. Repeat steps 3 and 4, but this time with the participant's own discipline
 6. As a group, move, refine, and add sticky notes until everyone is happy
 
-![Roles and Responsibilities](images/roles-and-responsibilities.png)
+![Roles and Responsibilities](images/roles-and-responsibilities.webp)
 
 ---
 
@@ -752,7 +752,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 6. Continue until all four sections are completed. Give titles to each group and Blind Vote to find the most important themes.
 7. Discuss how the most important themes affect the desired end-state. Write How Might We... questions for the implications.
 
-![SWOT Analysis](images/swot-analysis.png)
+![SWOT Analysis](images/swot-analysis.webp)
 
 ---
 
@@ -813,7 +813,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
    - e) Is the idea emotional? What does it make people feel?
    - f) Is there a story? How do you tell others about the idea?
 
-![Idea Beetle](images/idea-beetle.png)
+![Idea Beetle](images/idea-beetle.webp)
 
 ---
 
@@ -873,7 +873,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 3. Plot your items (usually sticky notes) on the map by ranking them against the criteria — ask "is this more or less than this one?" to establish relativity
 4. Capture not just the ranking but also the arguments used in the discussion
 
-![Priority Map](images/priority-map.png)
+![Priority Map](images/priority-map.webp)
 
 ---
 
@@ -894,7 +894,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 3. Plot each idea on the graph — discuss each one as a group to agree effort and impact
 4. Make a plan with Sticky Steps for the "Do now" ideas. Create commitment with Who, What, When.
 
-![Impact Effort Map](images/impact-effort-map.png)
+![Impact Effort Map](images/impact-effort-map.webp)
 
 ---
 
@@ -917,7 +917,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 3. Continue until all assumptions are plotted
 4. Turn your riskiest and most unknown assumptions (the "Investigate" quadrant) into Hypothesis Statements
 
-![Assumption Map](images/assumption-map.png)
+![Assumption Map](images/assumption-map.webp)
 
 ---
 
@@ -982,7 +982,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 4. For each row, ask that person for a specific time and date they will have the item done by — write it in the "When" column
 5. Encourage those who haven't contributed to either come up with an action or assist another person
 
-![Who, What, When](images/who-what-when.png)
+![Who, What, When](images/who-what-when.webp)
 
 ---
 
@@ -1007,7 +1007,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 5. Save time at the end for discussion — reflect on all the input
 6. Prioritise the top three things to action with Blind Vote. Use Who, What, When to ensure commitment.
 
-![Start, Stop, Continue](images/start-stop-continue.png)
+![Start, Stop, Continue](images/start-stop-continue.webp)
 
 ---
 
@@ -1030,7 +1030,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 5. Save time at the end for discussion — reflect on all the input
 6. Prioritise the top three things to action with Blind Vote. Use Who, What, When to ensure commitment.
 
-![Mad, Sad, Glad](images/mad-sad-glad.png)
+![Mad, Sad, Glad](images/mad-sad-glad.webp)
 
 ---
 
@@ -1054,7 +1054,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 6. Save time at the end for discussion
 7. Prioritise the top three things to action with Blind Vote. Use Who, What, When to ensure commitment.
 
-![Three Little Pigs](images/three-little-pigs.png)
+![Three Little Pigs](images/three-little-pigs.webp)
 
 ---
 
@@ -1079,7 +1079,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 7. When the time is up, the group decides whether to continue for another 10 minutes or move to the next topic
 8. Note any actions with Who, What, When
 
-![Democratic Discussion](images/democratic-discussion.png)
+![Democratic Discussion](images/democratic-discussion.webp)
 
 ---
 
@@ -1102,7 +1102,7 @@ Sessions are curated sequences. Recommend them when the user has a clear worksho
 5. When this happens, someone already in the middle must voluntarily leave and free up a chair
 6. Set a time limit and instruct participants to begin the discussion
 
-![Fishbowl](images/fishbowl.png)
+![Fishbowl](images/fishbowl.webp)
 
 ---
 
@@ -1154,7 +1154,7 @@ Techniques are not standalone tactics — they support other tactics throughout 
 5. When everyone's completed their T-Bars, stick them on the wall and present them
 6. Prioritise with Blind Vote or write the titles for each T-Bar on sticky notes for a Priority Map
 
-![T-Bar Format](images/t-bar-format.png)
+![T-Bar Format](images/t-bar-format.webp)
 
 ---
 
@@ -1280,7 +1280,7 @@ Techniques are not standalone tactics — they support other tactics throughout 
 - Photograph: record things that need documenting
 - Clean and pack up: leave the room how you found it
 
-![Workshop Checklist](images/workshop-checklist.png)
+![Workshop Checklist](images/workshop-checklist.webp)
 
 ---
 

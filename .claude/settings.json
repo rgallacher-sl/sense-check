@@ -13,7 +13,11 @@
       "Bash(python -c \"import fitz; print\\(fitz.__version__\\)\")",
       "Bash(pip install:*)",
       "Bash(python:*)",
-      "Bash(python3 -c \":*)"
+      "Bash(python3 -c \":*)",
+      "Bash(du -sh \"c:/Users/Ryan/Documents/GitHub/sense-check/knowledge/facilitation/workshop-tactics/images/\"*)",
+      "Bash(npm list:*)",
+      "Bash(npx --yes sharp-cli --version)",
+      "Bash(npx sharp-cli:*)"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\Downloads"
