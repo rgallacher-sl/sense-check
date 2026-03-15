@@ -9,7 +9,11 @@
       "Bash(cp -r \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/.claude/commands/\"* \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/commands/\")",
       "Bash(cp -r \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/.claude/hooks/\"* \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/hooks/\")",
       "Bash(cp \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/.claude/settings.json\" \"C:/Users/Ryan/Documents/GitHub/rg-design-system/.claude/settings.json\")",
-      "Read(//c/Users/Ryan/Documents/GitHub/agentic-dev-boilerplate/.claude/**)"
+      "Read(//c/Users/Ryan/Documents/GitHub/agentic-dev-boilerplate/.claude/**)",
+      "Bash(python -c \"import fitz; print\\(fitz.__version__\\)\")",
+      "Bash(pip install:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c \":*)"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\Downloads"
