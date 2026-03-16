@@ -95,6 +95,10 @@ Prefer targeted reads (specific file + line range) over broad ones. When a task 
 **MCP servers**
 Model Context Protocol servers extend what the agent can connect to — databases, APIs, internal tools — without shell commands. Add project-specific MCP servers to `.claude/settings.json` under `mcpServers` when you need the agent to query live data directly.
 
+## Knowledge Base
+
+All files in `knowledge/` are retrieved at runtime by an AI model answering user queries. They are not human documentation. **Before writing or editing any file in `knowledge/`, load [knowledge-formatting](skills/knowledge-formatting/SKILL.md) and apply it.** Write for agent consumption: declarative statements, searchable headers, one topic per chunk, no narrative prose.
+
 ## Boundaries
 
 - **Ask first:** Adding dependencies, changing project structure, making architectural decisions

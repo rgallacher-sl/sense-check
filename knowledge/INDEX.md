@@ -6,6 +6,7 @@ The agent's thinking toolkit. These are frameworks, concepts, and heuristics the
 
 | Domain | Path | Contents |
 |--------|------|----------|
+| Communication | [communication/](communication/) | Techniques for constructing politically optimal professional messages — framing limitations, demonstrating depth, nudging without challenging, using scale as a multi-purpose argument |
 | Persuasion & Influence | [persuasion-and-influence/](persuasion-and-influence/) | Privileged moments, attentional control, environmental priming, single-chute questioning |
 | Use Cases | [use-cases/](use-cases/) | Documented intents, tradeoffs, and design requirements for specific sense-check applications |
 | Architecture | [architecture/](architecture/) | Early, sticky design decisions — hosting, security, auth, encryption. Must be resolved before tech spec. |

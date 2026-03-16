@@ -17,7 +17,8 @@
       "Bash(du -sh \"c:/Users/Ryan/Documents/GitHub/sense-check/knowledge/facilitation/workshop-tactics/images/\"*)",
       "Bash(npm list:*)",
       "Bash(npx --yes sharp-cli --version)",
-      "Bash(npx sharp-cli:*)"
+      "Bash(npx sharp-cli:*)",
+      "Read(//c/Users/Ryan/.claude/**)"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\Downloads"
