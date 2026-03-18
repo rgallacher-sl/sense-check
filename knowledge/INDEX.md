@@ -11,6 +11,7 @@ The agent's thinking toolkit. These are frameworks, concepts, and heuristics the
 | Use Cases | [use-cases/](use-cases/) | Documented intents, tradeoffs, and design requirements for specific sense-check applications |
 | Architecture | [architecture/](architecture/) | Early, sticky design decisions — hosting, security, auth, encryption. Must be resolved before tech spec. |
 | Strategy & Investment | [strategy-and-investment/](strategy-and-investment/) | The Bets Protocol — project vs bet mindset, taxonomy, portfolio A-F, 90% CI assessment, 12 risk dimensions, roadmapping, metrics. Decision Audit — 11 cognitive biases (survivorship, confirmation, sunk cost, authority, story, hindsight, clustering, availability, contrast, reciprocity, worse-before-better) and 7-step practitioner protocol. |
+| Service Design | [service-design/](service-design/) | 56+ techniques across research, ideation, prototyping, and facilitation. Files: research-data-collection (12 techniques), research-co-creative-workshops (4), research-visualization-synthesis (8), ideation-framing (6), ideation-generating (5), ideation (7, incl. sorting/selecting), prototyping (8, theatrical/physical), prototyping-digital (3), prototyping-other (4), facilitation (4). |
 
 ## Adding knowledge
 
