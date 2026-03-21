@@ -1,0 +1,244 @@
+# Studio Setup — Complete Reference
+
+---
+
+## Power
+
+**Socket 1 (audio side) → Belkin 1:**
+- MOTU Ultralite MK4
+- Empirical Labs FATSO
+- 500-series lunchbox + Elysia Skulpter
+- KRK Rokit 5 x2
+- Cioks DC7 / Strymon Zuma (pedal PSU)
+- USB ports → opportunistic charging (phone/watch at desk)
+
+**Socket 2 (jam station) → small strip:**
+- Moog Palette 62 case PSU
+- Moog DFAM
+
+**Socket 3 (office side) → Belkin 2:**
+- Desktop PC
+- Monitor screens x2
+- SAD lamp
+- Macbook PSU
+- USB ports → phone/watch when at desk
+
+**Socket 4 (office side) → direct:**
+- Google Home
+
+**Living room extension (optional):**
+- Phone charger
+- Apple Watch charger
+
+**Not powered at desk:**
+- Neve Designs RNDI — passive
+- Radial Reamp box — passive
+- Patchbay — passive
+- Guitar amp — lives in living room
+
+---
+
+## Audio Routing
+
+### MOTU Inputs
+
+| Input | Source | Full chain |
+|-------|--------|------------|
+| 1 | Vocals / Bass DI / Guitar DI | Mic or instrument → Skulpter 500 DI/pre → MOTU In 1 |
+| 2 | Guitar amp capture | Amp speaker out → Captor 8 (load) → RNDI → MOTU In 2 |
+| 3 | Modular L | Palette 62 out L → long cable → MOTU In 3 |
+| 4 | Modular R | Palette 62 out R → long cable → MOTU In 4 |
+| 5 | DFAM | DFAM audio out → long cable → MOTU In 5 |
+| 6 | Pedal return | Pedal board out → MOTU In 6 |
+| 7 | FATSO return L | FATSO out L → MOTU In 7 |
+| 8 | FATSO return R | FATSO out R → MOTU In 8 |
+
+### MOTU Outputs
+
+| Output | Destination | Full chain |
+|--------|-------------|------------|
+| 1 | Monitor L | MOTU Out 1 → KRK Rokit 5 L |
+| 2 | Monitor R | MOTU Out 2 → KRK Rokit 5 R |
+| 3 | Headphones L | MOTU Out 3 → headphones |
+| 4 | Headphones R | MOTU Out 4 → headphones |
+| 5 | FATSO send L | MOTU Out 5 → FATSO in L |
+| 6 | FATSO send R | MOTU Out 6 → FATSO in R |
+| 7 | Reamp/pedal send | MOTU Out 7 → Radial Reamp → Pedal board in |
+| 8 | Spare | — |
+
+### Hardware Insert Loops
+
+**FATSO (mix bus insert):**
+```
+MOTU Out 5/6 → FATSO in L/R → FATSO out L/R → MOTU In 7/8
+```
+Always patched. Engaged or bypassed via External Audio Effect on Ableton master.
+
+**Pedal loop (reamp):**
+```
+MOTU Out 7 → Radial Reamp → Pedal board in → Pedal board out → MOTU In 6
+```
+Always patched. Any channel or bus in Ableton can route through it via External Audio Effect on Return A.
+
+**Guitar recording chain:**
+```
+Amp speaker out → Two Notes Captor 8 (reactive load) → RNDI (capture) → MOTU In 2
+```
+Captor 8 protects the amp. RNDI captures the signal. IR loader in Ableton provides cab simulation.
+
+---
+
+## Patchbay Layout (48-point)
+
+Top row = sources (outputs from gear). Bottom row = destinations (inputs to gear). Arrow = normalled — signal flows through automatically without a patch cable. Break any normal by inserting a patch cable at the front.
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ SECTION 1 — MOTU OUTPUTS                                                    │
+│                                                                             │
+│  OUT1    OUT2    OUT3    OUT4    OUT5    OUT6    OUT7    OUT8               │
+│   ○       ○       ○       ○       ○       ○       ○       ○               │ TOP
+│   ↓       ↓       ↓       ↓       ↓       ↓       ↓                       │
+│   ○       ○       ○       ○       ○       ○       ○       ○               │ BTM
+│  KRK-L  KRK-R   HP-L    HP-R  FTSO-L  FTSO-R  REAMP   SPARE             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ SECTION 2 — SOURCES NORMALLED TO MOTU INPUTS                                │
+│                                                                             │
+│  SKUL   RNDI   MOD-L   MOD-R   DFAM   PED-R  FTSO-L  FTSO-R              │
+│   ○       ○       ○       ○       ○       ○       ○       ○               │ TOP
+│   ↓       ↓       ↓       ↓       ↓       ↓       ↓       ↓               │
+│   ○       ○       ○       ○       ○       ○       ○       ○               │ BTM
+│  IN1     IN2    IN3     IN4     IN5     IN6     IN7     IN8               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ SECTION 3 — HARDWARE DESTINATIONS                                           │
+│                                                                             │
+│  OUT5    OUT6    OUT7   REAMP   SPARE   SPARE   SPARE   SPARE              │
+│   ○       ○       ○       ○       ○       ○       ○       ○               │ TOP
+│   ↓       ↓       ↓       ↓                                                │
+│   ○       ○       ○       ○       ○       ○       ○       ○               │ BTM
+│ FTSO-L FTSO-R  REAMP   PED-S   SPARE   SPARE   SPARE   SPARE             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ SECTION 4 — EXPANSION (spare)                                               │
+│                                                                             │
+│   ○       ○       ○       ○       ○       ○       ○       ○               │ TOP
+│   ○       ○       ○       ○       ○       ○       ○       ○               │ BTM
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+**Normalled connections (automatic, no patch cable needed):**
+- Skulpter out → MOTU In 1
+- RNDI out → MOTU In 2
+- Modular out L/R → MOTU In 3/4
+- DFAM out → MOTU In 5
+- Pedal board return → MOTU In 6
+- FATSO out L/R → MOTU In 7/8
+- MOTU Out 5/6 → FATSO in L/R
+- MOTU Out 7 → Radial Reamp in
+- Radial Reamp out → Pedal board in
+
+---
+
+## MIDI & USB Routing
+
+### Desktop PC (USB direct)
+
+| Device | Connection | Purpose |
+|--------|------------|---------|
+| MOTU Ultralite MK4 | USB | Audio interface + MIDI |
+| Komplete Kontrol A61 | USB | MIDI controller — must be PC direct, not hub |
+| Ableton Move | USB-C | Sync + file transfer when docked — must be PC direct |
+| Samsung SSD | USB | Fast project storage |
+| HDD | USB | Archive/backup |
+| KVM switch | USB-C | Peripherals + displays |
+
+### Jam Station — CV/Gate & MIDI
+
+| From | To | Type | Purpose |
+|------|----|------|---------|
+| BSP CV Out 1 | Palette 62 CV in | CV | Pitch sequencing modular |
+| BSP Gate Out 1 | Palette 62 Gate in | Gate | Trigger sequencing modular |
+| BSP CV Out 2 | DFAM CV in | CV | Pitch sequencing DFAM |
+| BSP Gate Out 2 | DFAM Trigger in | Gate | Trigger sequencing DFAM |
+| BSP | PC | USB | MIDI to Ableton when recording jams |
+
+### Desk Peripherals — KVM Switch
+
+```
+Macbook ──┐
+          ├──► USB-C KVM (DisplayPort) ──► Monitor 1
+PC ───────┘                          └───► Monitor 2
+                                     └───► USB → Mouse
+                                     └───► USB → Keyboard
+```
+One button press switches monitors, mouse, and keyboard between Macbook (work) and PC (music). Buy a DisplayPort-native KVM — not HDMI. Confirm PC has USB-C with DisplayPort output before purchasing.
+
+---
+
+## Jam Station Layout
+
+```
+┌─────────────────────┐
+│        BSP          │  ← top tier (fixed position — dodgy cable stays undisturbed)
+├──────────┬──────────┤
+│Palette 62│   DFAM   │  ← lower shelf
+└──────────┴──────────┘
+```
+
+**CV/Gate patch cables** between BSP, Palette 62, and DFAM stay permanently connected.
+**Audio cables** run from Palette 62 and DFAM to MOTU In 3/4/5 — long enough to reach desk without tension.
+**Power** from Socket 2 — dedicated to jam station, no shared audio gear.
+
+---
+
+## Ableton Template
+
+### Audio Tracks
+
+| Track | MOTU Input | Devices | Notes |
+|-------|-----------|---------|-------|
+| Vocals | In 1 | — | Arm when ready |
+| Guitar | In 2 | IR loader (cab sim) | Always armed |
+| Bass | In 1 | — | Swap cable from vocals at Skulpter DI |
+| Modular | In 3/4 | — | Stereo, always live |
+| DFAM | In 5 | — | Always live |
+
+### MIDI Tracks
+
+| Track | Device | Notes |
+|-------|--------|-------|
+| Keys | Komplete Kontrol A61 | Default instrument rack loaded |
+| Move | Ableton Move | Clips sync when docked |
+
+### Return Tracks
+
+| Return | Device | Routing | Notes |
+|--------|--------|---------|-------|
+| A — Pedals | External Audio Effect | Out 7 → In 6 | Any channel can send here |
+| B — Reverb | Hybrid Reverb | — | — |
+| C — Delay | Echo | — | — |
+
+### Master
+
+| Device | Default state | Notes |
+|--------|--------------|-------|
+| External Audio Effect (FATSO) | On | Out 5/6 → In 7/8 |
+| Spectrum analyzer | Always on | Visual reference |
+| Limiter | Bypassed | Safety net only |
+
+---
+
+## Shopping List
+
+| Item | Purpose | Approx cost |
+|------|---------|-------------|
+| Cioks DC7 or Strymon Zuma | Isolated pedal power, replaces all wall warts | £150–200 |
+| Neutrik NYS-SPP-L 48-point patchbay | Permanent patch, clean cable management | £60–80 |
+| Two-tier keyboard stand | Jam station — BSP on top, Palette 62 + DFAM on shelf | £40–60 |
+| Ableton Move | Sketching away from desk | £350 |
+| DisplayPort KVM switch (2-port, USB-C) | One-button swap between Macbook and PC | £60–80 |
