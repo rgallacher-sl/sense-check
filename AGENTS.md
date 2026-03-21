@@ -113,6 +113,7 @@ When new information, documentation, or research arrives — use this table to d
 | Agent skills and workflows | `skills/` | One skill per directory, `SKILL.md` inside |
 | Hooks and automation | `.claude/hooks/` | Document in AGENTS.md hooks table |
 | Project story / session journal | `project-story/` | Auto-generated — do not edit manually |
+| Reusable AI workflow playbooks | `sense-check/playbooks/` | Always write here regardless of which repo you're working in |
 | Research or external articles | `references/` | Summarise key points and relevance — don't just link |
 | Sensitive config, secrets, env vars | `.env` (never committed) | See `protect-sensitive.py` hook |
 

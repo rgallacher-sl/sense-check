@@ -40,13 +40,22 @@
       "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/git-workflow-and-versioning/SKILL.md\")",
       "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/ci-cd-and-automation/SKILL.md\")",
       "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/documentation-and-adrs/SKILL.md\")",
-      "Read(//c/Users/Ryan/Documents/GitHub/**)"
+      "Read(//c/Users/Ryan/Documents/GitHub/**)",
+      "Bash(./sync.sh --apply)",
+      "Bash(bash sync.sh)",
+      "Bash(bash sync.sh --apply)",
+      "Bash(for repo:*)",
+      "Bash(do echo:*)",
+      "Read(//c/Users/Ryan/Documents/GitHub/$repo/**)",
+      "Bash(for f:*)",
+      "Read(//c/Users/Ryan/Documents/GitHub/sense-check/**)"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",
       "c:\\Users\\Ryan\\Documents\\GitHub\\rg-design-system",
       "c:\\Users\\Ryan\\Documents\\GitHub\\crp-tool-postmvp",
-      "c:\\Users\\Ryan\\Documents\\GitHub\\agentic-dev-boilerplate"
+      "c:\\Users\\Ryan\\Documents\\GitHub\\agentic-dev-boilerplate",
+      "C:\\Users\\Ryan\\Documents\\GitHub\\ai-practice"
     ]
   }
 }
