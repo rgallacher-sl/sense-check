@@ -99,6 +99,34 @@ Model Context Protocol servers extend what the agent can connect to — database
 
 All files in `knowledge/` are retrieved at runtime by an AI model answering user queries. They are not human documentation. **Before writing or editing any file in `knowledge/`, load [knowledge-formatting](skills/knowledge-formatting/SKILL.md) and apply it.** Write for agent consumption: declarative statements, searchable headers, one topic per chunk, no narrative prose.
 
+## Information Architecture
+
+When new information, documentation, or research arrives — use this table to decide where it goes. Prefer repo-local, agent-agnostic locations over agent-specific memory.
+
+| Type of content | Where it goes | Notes |
+|----------------|---------------|-------|
+| Domain knowledge (facilitation, strategy, persuasion, etc.) | `knowledge/` | Agent-retrieved at runtime — follow `knowledge-formatting` skill strictly |
+| Architectural or strategic decisions | `references/` | Agent-readable, load alongside relevant skill |
+| Specs for new features | `spec.md` or `specs/` | Written before implementation begins |
+| ADRs | `docs/decisions/` | When a decision needs permanent record with context |
+| Checklists and process references | `references/` | Load alongside skills when needed |
+| Agent skills and workflows | `skills/` | One skill per directory, `SKILL.md` inside |
+| Hooks and automation | `.claude/hooks/` | Document in AGENTS.md hooks table |
+| Project story / session journal | `project-story/` | Auto-generated — do not edit manually |
+| Research or external articles | `references/` | Summarise key points and relevance — don't just link |
+| Sensitive config, secrets, env vars | `.env` (never committed) | See `protect-sensitive.py` hook |
+
+**Rules:**
+- Repo-local always beats agent-specific memory. If it's worth keeping, it belongs in the repo.
+- `knowledge/` is for runtime retrieval — load `knowledge-formatting` skill before writing anything there.
+- `references/` is for agent consumption — write declaratively, one topic per file, no narrative prose.
+- Do not create a `docs/` file when `references/` would do.
+- If content doesn't fit any category above, ask before creating a new top-level directory.
+
+## Principles
+
+- **Agent agnostic by default:** Any tooling, config, docs, or conventions should work across agents (Claude, Cursor, Copilot, etc.) unless there's a specific reason to go agent-specific. Prefer `AGENTS.md` over `CLAUDE.md`, repo-local files over agent memory, and open formats over proprietary ones.
+
 ## Boundaries
 
 - **Ask first:** Adding dependencies, changing project structure, making architectural decisions
