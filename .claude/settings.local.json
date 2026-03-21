@@ -39,10 +39,14 @@
       "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/api-and-interface-design/SKILL.md\")",
       "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/git-workflow-and-versioning/SKILL.md\")",
       "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/ci-cd-and-automation/SKILL.md\")",
-      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/documentation-and-adrs/SKILL.md\")"
+      "Bash(curl -s \"https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/documentation-and-adrs/SKILL.md\")",
+      "Read(//c/Users/Ryan/Documents/GitHub/**)"
     ],
     "additionalDirectories": [
-      "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate"
+      "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",
+      "c:\\Users\\Ryan\\Documents\\GitHub\\rg-design-system",
+      "c:\\Users\\Ryan\\Documents\\GitHub\\crp-tool-postmvp",
+      "c:\\Users\\Ryan\\Documents\\GitHub\\agentic-dev-boilerplate"
     ]
   }
 }
