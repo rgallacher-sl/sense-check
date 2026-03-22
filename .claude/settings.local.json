@@ -56,14 +56,20 @@
       "Bash(claude plugin:*)",
       "Bash(claude.exe mcp:*)",
       "Bash(npx @anthropic-ai/claude-code mcp add --transport http figma https://mcp.figma.com/mcp)",
-      "WebFetch(domain:help.figma.com)"
+      "WebFetch(domain:help.figma.com)",
+      "Read(//c/Users/Ryan/**)",
+      "Bash(where claude.exe)",
+      "Bash(npx @anthropic-ai/claude-code --version)",
+      "Skill(update-config)",
+      "Skill(update-config:*)"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",
       "c:\\Users\\Ryan\\Documents\\GitHub\\rg-design-system",
       "c:\\Users\\Ryan\\Documents\\GitHub\\crp-tool-postmvp",
       "c:\\Users\\Ryan\\Documents\\GitHub\\agentic-dev-boilerplate",
-      "C:\\Users\\Ryan\\Documents\\GitHub\\ai-practice"
+      "C:\\Users\\Ryan\\Documents\\GitHub\\ai-practice",
+      "C:\\Users\\Ryan"
     ]
   }
 }
