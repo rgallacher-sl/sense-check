@@ -115,7 +115,8 @@ Framework materials exist in mixed formats: PDFs, handwritten or typed notes, im
 7. **Auth model** — API key per client (simple, works for automations and watch/voice) vs OAuth + session tokens for web. Token-based auth required if non-browser clients are ever added. Must be decided before any client surfaces are built.
 8. **Prompt injection protection** — Document content must never be passed raw into the system prompt. Ingestion pipeline needs a sanitisation/isolation layer. Must be designed before ingestion pipeline is built.
 9. **Frontend MVP scope** — Needs roadmap/priority work before committing. To be resolved after architecture planning.
-10. **Agent model** — Claude API directly, or through a framework (Vercel AI SDK, LangChain, etc.)?
+10. **Knowledge retrieval strategy** — What retrieval approach fits the query patterns? Options: pure semantic search (vector similarity), hybrid (semantic + keyword), or re-ranking. The right choice depends on whether queries are conceptual ("what frameworks apply here") vs. specific ("what did I decide about X"). Hybrid retrieval tends to outperform pure semantic for mixed query types. Must be decided before the embedding pipeline is built — it affects chunking strategy, metadata schema, and index design. See `sense-check/playbooks/agent-context-architecture.md` for fuller context on retrieval architectures.
+11. **Agent model** — Claude API directly, or through a framework (Vercel AI SDK, LangChain, etc.)?
 11. **Voice/watch input** — Is this MVP or later? Shapes whether the API needs a voice-optimised endpoint from the start.
 12. **"Other software" integrations** — Which tools are most valuable as entry points? (Slack, iOS Shortcuts, email, Raycast, etc.)
 
