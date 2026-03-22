@@ -48,7 +48,9 @@
       "Bash(do echo:*)",
       "Read(//c/Users/Ryan/Documents/GitHub/$repo/**)",
       "Bash(for f:*)",
-      "Read(//c/Users/Ryan/Documents/GitHub/sense-check/**)"
+      "Read(//c/Users/Ryan/Documents/GitHub/sense-check/**)",
+      "WebFetch(domain:www.thisisservicedesigndoing.com)",
+      "mcp__playwright__browser_navigate"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",
