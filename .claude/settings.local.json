@@ -50,7 +50,13 @@
       "Bash(for f:*)",
       "Read(//c/Users/Ryan/Documents/GitHub/sense-check/**)",
       "WebFetch(domain:www.thisisservicedesigndoing.com)",
-      "mcp__playwright__browser_navigate"
+      "mcp__playwright__browser_navigate",
+      "WebFetch(domain:developers.figma.com)",
+      "WebFetch(domain:www.figma.com)",
+      "Bash(claude plugin:*)",
+      "Bash(claude.exe mcp:*)",
+      "Bash(npx @anthropic-ai/claude-code mcp add --transport http figma https://mcp.figma.com/mcp)",
+      "WebFetch(domain:help.figma.com)"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",
