@@ -41,6 +41,8 @@ This is a boilerplate — it contains the full set of skills across all project 
 | [copilot-sdk](skills/copilot-sdk/SKILL.md) | Building applications powered by GitHub Copilot programmatically |
 | [skill-creator](skills/skill-creator/SKILL.md) | Creating or updating a skill in this boilerplate |
 | [knowledge-formatting](skills/knowledge-formatting/SKILL.md) | Writing content for agent retrieval — knowledge base entries, memory files, RAG chunks, context documents |
+| [message-review](skills/message-review/SKILL.md) | Reviewing a draft message or communication for tone, rhetorical technique, and strategic positioning |
+| [system-design](skills/system-design/SKILL.md) | Starting a new service, application, or significant subsystem |
 | [redaction](skills/redaction/SKILL.md) | Removing sensitive, personal, or proprietary data from text or documents before storing or sharing |
 | [database-and-migrations](skills/database-and-migrations/SKILL.md) | Schema design, migrations, ORM patterns (Prisma/Drizzle), and query optimization |
 | [typescript-patterns](skills/typescript-patterns/SKILL.md) | Type design, generics, discriminated unions, and avoiding common TS pitfalls |
@@ -60,6 +62,11 @@ Supporting checklists — load alongside the relevant skill when you need concre
 | [mental-health-ux-patterns](references/mental-health-ux-patterns.md) | `accessibility`, `frontend-ui-engineering` — when building for vulnerable users |
 | [knowledge-corpus-management](references/knowledge-corpus-management.md) | `knowledge-formatting` — when adding, editing, or reviewing any file in `knowledge/` |
 | [ai-readiness-checklist](references/ai-readiness-checklist.md) | `frontend-ui-engineering`, `rg-ui-standards` — when building or reviewing UI that consumes a design system |
+| [mcp-decision-rules](references/mcp-decision-rules.md) | `api-and-interface-design`, `system-design` — CLI vs MCP decision table, MCP security, tool design principles |
+| [model-configuration-heuristics](references/model-configuration-heuristics.md) | `system-design`, `api-and-interface-design` — temperature by task type, system prompt ordering rules |
+| [tool-design-checklist](references/tool-design-checklist.md) | `api-and-interface-design` — checklist for well-formed agent tool definitions |
+| [studio-setup](references/studio-setup.md) | Personal reference — load when answering questions about home studio hardware, routing, or signal chain |
+| [voice-and-content-standards](references/voice-and-content-standards.md) | `frontend-ui-engineering`, `rg-ui-standards` — drafting user-facing copy, microcopy, or portfolio content in Ryan's voice |
 
 ## Hooks
 
