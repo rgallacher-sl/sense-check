@@ -36,6 +36,14 @@ PIVOT_SIGNALS = re.compile(
     re.IGNORECASE,
 )
 
+# Patterns that indicate a repeatable workflow has been completed — candidate for a playbook
+PLAYBOOK_SIGNALS = re.compile(
+    r"\b(working now|all tests pass|deployed|complete|finished|implemented|"
+    r"set up|set it up|wired up|end[- ]to[- ]end|fully working|running in|"
+    r"add this to the .+ playbook|update the .+ playbook)\b",
+    re.IGNORECASE,
+)
+
 # Patterns that indicate a measured result (before/after numbers, scores, percentages)
 METRIC_SIGNALS = re.compile(
     r"(\d+\s*(?:ms|s|kb|mb|gb|%|x|fps|req/s|rps)|\b(?:lcp|fid|cls|inp|ttfb|p\d{2,3})\b"
@@ -101,6 +109,7 @@ def parse_transcript(messages):
     metrics = []
     files_changed = set()
     commands_run = []
+    playbook_candidate = False
 
     for msg in messages:
         role = msg.get("role") or msg.get("type")
@@ -111,6 +120,8 @@ def parse_transcript(messages):
                 if len(text) > 10 and not text.startswith("[Context was compacted"):
                     user_prompts.append(text)
                     metrics.extend(extract_metric_sentences(text))
+                    if PLAYBOOK_SIGNALS.search(text):
+                        playbook_candidate = True
 
         elif role == "assistant":
             if isinstance(content, list):
@@ -124,6 +135,8 @@ def parse_transcript(messages):
                             decisions.extend(extract_decision_sentences(text))
                             pivots.extend(extract_pivot_sentences(text))
                             metrics.extend(extract_metric_sentences(text))
+                            if PLAYBOOK_SIGNALS.search(text):
+                                playbook_candidate = True
 
                     elif block.get("type") == "tool_use":
                         tool = block.get("name", "")
@@ -155,6 +168,7 @@ def parse_transcript(messages):
         dedup(metrics),
         sorted(files_changed),
         commands_run,
+        playbook_candidate,
     )
 
 
@@ -163,7 +177,7 @@ def truncate(text, length=220):
     return text[:length] + "…" if len(text) > length else text
 
 
-def build_entry(session_id, user_prompts, decisions, pivots, metrics, files_changed, commands_run):
+def build_entry(session_id, user_prompts, decisions, pivots, metrics, files_changed, commands_run, playbook_candidate=False):
     now = datetime.now()
     lines = [
         f"## {now.strftime('%H:%M')} — session `{session_id[:8]}`",
@@ -206,6 +220,10 @@ def build_entry(session_id, user_prompts, decisions, pivots, metrics, files_chan
             lines.append(f"- `{cmd}`")
         lines.append("")
 
+    if playbook_candidate:
+        lines.append("**Playbook candidate:** Yes — a repeatable workflow may have completed this session. Consider writing or updating a playbook.")
+        lines.append("")
+
     lines.append("---")
     lines.append("")
     return "\n".join(lines)
@@ -218,7 +236,7 @@ def main():
     session_id = data.get("session_id", "unknown")
 
     messages = load_transcript(transcript_path)
-    user_prompts, decisions, pivots, metrics, files_changed, commands_run = parse_transcript(messages)
+    user_prompts, decisions, pivots, metrics, files_changed, commands_run, playbook_candidate = parse_transcript(messages)
 
     # Only log sessions where something was actually built
     if not files_changed:
@@ -234,7 +252,7 @@ def main():
         with open(journal_path, "w", encoding="utf-8") as f:
             f.write(f"# {today}\n\n")
 
-    entry = build_entry(session_id, user_prompts, decisions, pivots, metrics, files_changed, commands_run)
+    entry = build_entry(session_id, user_prompts, decisions, pivots, metrics, files_changed, commands_run, playbook_candidate)
 
     with open(journal_path, "a", encoding="utf-8") as f:
         f.write(entry)

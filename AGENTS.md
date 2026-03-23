@@ -58,6 +58,7 @@ Supporting checklists — load alongside the relevant skill when you need concre
 | [security-checklist](references/security-checklist.md) | `security-and-hardening`, `security-auditor` |
 | [testing-patterns](references/testing-patterns.md) | `test-driven-development`, `test-engineer` |
 | [mental-health-ux-patterns](references/mental-health-ux-patterns.md) | `accessibility`, `frontend-ui-engineering` — when building for vulnerable users |
+| [knowledge-corpus-management](references/knowledge-corpus-management.md) | `knowledge-formatting` — when adding, editing, or reviewing any file in `knowledge/` |
 
 ## Hooks
 
@@ -97,7 +98,7 @@ Model Context Protocol servers extend what the agent can connect to — database
 
 ## Knowledge Base
 
-All files in `knowledge/` are retrieved at runtime by an AI model answering user queries. They are not human documentation. **Before writing or editing any file in `knowledge/`, load [knowledge-formatting](skills/knowledge-formatting/SKILL.md) and apply it.** Write for agent consumption: declarative statements, searchable headers, one topic per chunk, no narrative prose.
+All files in `knowledge/` are retrieved at runtime by an AI model answering user queries. They are not human documentation. **Before writing or editing any file in `knowledge/`, load [knowledge-formatting](skills/knowledge-formatting/SKILL.md) and [knowledge-corpus-management](references/knowledge-corpus-management.md) and apply both.** Write for agent consumption: declarative statements, searchable headers, one topic per chunk, no narrative prose.
 
 ## Information Architecture
 
