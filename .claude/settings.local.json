@@ -61,7 +61,9 @@
       "Bash(where claude.exe)",
       "Bash(npx @anthropic-ai/claude-code --version)",
       "Skill(update-config)",
-      "Skill(update-config:*)"
+      "Skill(update-config:*)",
+      "Bash(gh api:*)",
+      "Bash(for dir:*)"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",

@@ -174,3 +174,51 @@ At personal or project scale, the engineering problem dominates — get the infr
 4. Add MCP servers when knowledge is live, relational, or too large to snapshot in files.
 
 **Before adding infrastructure:** Audit file quality first. Bloated or prose-heavy files waste context on noise. Clean files push the ceiling significantly higher.
+
+---
+
+## Context Management Strategies
+
+Five strategies for managing what stays in the context window as conversations grow. Choose based on information loss tolerance and implementation cost.
+
+| Strategy | What it is | When to use | Trade-offs |
+|----------|-----------|-------------|------------|
+| **Sliding window** | Keep only the most recent N messages; older messages are dropped | Casual conversational agents where recent context matters most | Simple to implement; loses important early context entirely |
+| **Summarisation** | Periodically compress older turns into a compact summary; replace the originals | Long-running sessions where historical context matters but full detail is not required | Preserves key facts; summarisation can lose nuance; adds a processing step |
+| **Token truncation** | Allocate a fixed token budget per context section (system, history, tools, current turn); truncate when any section exceeds its budget | Production agents where predictable cost and latency are required | Fine-grained control; hard boundaries can cut messages mid-content if budgets are not tuned carefully |
+| **Importance-based selection** | Score each context item by relevance to the current task; retain only high-scoring items | Complex agents with many competing context types | Maximises signal-to-noise; relevance scoring is imperfect and can silently drop content that later becomes relevant |
+| **Externalise and retrieve** | Store information in an external store (vector DB, KV store, graph DB); retrieve only what the current step requires | Agents that need access to large information sets but use only a small fraction per turn | Near-unlimited storage; only relevant content enters context; adds retrieval latency and depends on retrieval quality |
+
+**Comparison across operational properties:**
+
+| Strategy | Context savings | Information loss risk | Implementation complexity | Latency impact |
+|----------|----------------|----------------------|--------------------------|----------------|
+| Sliding window | High | High | Low | None |
+| Summarisation | High | Medium | Medium | Some (summarisation step) |
+| Token truncation | Medium | Medium | Medium | None |
+| Importance selection | High | Medium | High | Some (scoring step) |
+| Externalise + retrieve | Very high | Low | High | Higher (retrieval step) |
+
+**Default progression:** Start with sliding window or token truncation. Add summarisation when sessions regularly exceed the window. Move to externalise-and-retrieve when the information set grows beyond what any windowing strategy can handle.
+
+---
+
+## Storage Backend Selection
+
+When externalising memory, the backend choice determines what kinds of queries are efficient. Match the backend to the access pattern — not to familiarity.
+
+| Backend | What it does | When to use |
+|---------|-------------|-------------|
+| **Vector database** | Stores text as embeddings; retrieves by semantic similarity | Semantic search over conversations, documents, or unstructured notes — "what did we discuss about deployments?" |
+| **Key-value store** | Stores structured values by key; retrieves by exact match | User preferences, session state, settings, and quick lookups — fast, no similarity scoring needed |
+| **Knowledge graph** | Stores entities and relationships; retrieves by traversal | Structured relationship queries — "what services does this team own?", "what decisions affect this module?" |
+| **In-memory / session store** | Holds live session state in-process | Recent session history only; evicted at session end |
+| **Relational / data warehouse** | Structured tables with SQL queries | Historical data, aggregations, and reporting queries |
+
+**Hybrid is the common case.** Most agents need more than one backend:
+
+- Vector DB for unstructured recall (conversation history, documents)
+- KV store for structured preferences and session state
+- Knowledge graph for relationship queries across entities
+
+**Decision rule:** Start with a KV store and vector DB. Add a knowledge graph only when queries are explicitly relational and cannot be answered by similarity search alone — graph schemas require maintenance and add operational complexity.
