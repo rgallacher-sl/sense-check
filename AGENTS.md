@@ -59,6 +59,7 @@ Supporting checklists — load alongside the relevant skill when you need concre
 | [testing-patterns](references/testing-patterns.md) | `test-driven-development`, `test-engineer` |
 | [mental-health-ux-patterns](references/mental-health-ux-patterns.md) | `accessibility`, `frontend-ui-engineering` — when building for vulnerable users |
 | [knowledge-corpus-management](references/knowledge-corpus-management.md) | `knowledge-formatting` — when adding, editing, or reviewing any file in `knowledge/` |
+| [ai-readiness-checklist](references/ai-readiness-checklist.md) | `frontend-ui-engineering`, `rg-ui-standards` — when building or reviewing UI that consumes a design system |
 
 ## Hooks
 
