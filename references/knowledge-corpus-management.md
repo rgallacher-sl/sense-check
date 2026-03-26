@@ -49,6 +49,22 @@ Every chunk in the index must be a plausible answer to some query this tool will
 - Identify gaps from real failed queries, not by anticipating them upfront.
 - When a source becomes outdated, remove it. Stale chunks score as highly as current ones — they silently degrade responses.
 
+## Just-in-time retrieval over preloading
+
+Not all context should be treated the same way:
+
+| Context type | Load strategy | Rationale |
+|---|---|---|
+| Structural / procedural (AGENTS.md, CLAUDE.md, skills) | Preload at session start | Governs session-wide behaviour — must be present before any action |
+| Domain knowledge (knowledge/) | Retrieve just-in-time | Irrelevant to most steps; loading upfront floods context |
+| Tool results, file contents | Retrieve just-in-time | Needed only at the step that requires them |
+
+For domain knowledge and file contents: store lightweight identifiers (file paths, chunk IDs, search queries) as working references. Retrieve specific documents at runtime, only when the current step requires them. This is **progressive disclosure** — the agent incrementally discovers context through exploration rather than receiving it all upfront.
+
+**Why this matters for domain knowledge:** Preloading floods the context with material irrelevant to most steps, diluting attention and increasing cost. Just-in-time retrieval keeps the active context lean and signal-dense.
+
+**File naming and folder hierarchy are behavioral signals.** Folder names, file names, and timestamps convey purpose and recency to the agent. A well-named file in a well-named directory is partially self-describing — the agent can infer relevance before reading the content. Design corpus structure with this in mind: names that are vague or generic (`output.md`, `notes.md`) degrade agent navigation; specific names (`bets-risk-checklist.md`, `decision-audit-protocol.md`) give the agent a retrieval signal before it opens the file.
+
 ## When to add vs. when to stop
 
 **Add a source when:** A real query failed to surface relevant reasoning and the gap is clearly a missing knowledge domain.

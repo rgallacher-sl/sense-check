@@ -65,6 +65,8 @@ description: Checklist for designing well-formed agent tools — load alongside 
 - [ ] If 15–30 tools are needed, tool names and descriptions are distinct enough to prevent wrong-tool selection
 - [ ] If 30+ tools are needed, a two-stage category-then-tool selection approach is used
 
+**Bloated tool sets test:** If a human engineer cannot definitively choose between two tools given a specific task, an agent cannot perform better. Before adding a tool, ask: is there an existing tool that could handle this? If you need to explain why the new tool is different from an existing one, the boundary is not clear enough. Curate a minimal viable set — fewer tools means less ambiguity, smaller prompt overhead, and more reliable selection.
+
 ## Implementation Abstraction
 
 - [ ] Tools wrap internal implementation details (URL structure, auth headers, request format)

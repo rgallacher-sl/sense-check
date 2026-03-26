@@ -83,6 +83,37 @@ Active management through summarization, pruning, and external storage prevents 
 - Knowledge graph for structured relationships
 - Key-value store for session state and fast lookups
 
+## Structured note-taking (agentic working notes)
+
+An agent can write notes to a file or external store during a long task, then retrieve them later — acting as its own scribe across context resets.
+
+This is distinct from RAG:
+- **RAG** retrieves pre-existing corpus content written by humans or data pipelines.
+- **Structured notes** are written by the agent itself during task execution — progress tallies, decisions made, blockers encountered, next steps.
+
+**What to put in working notes:**
+- Decisions made and why
+- Unresolved questions or blockers
+- Sub-task completion status
+- Key values or identifiers (IDs, paths, names) that will be needed later
+
+**What not to put:** reasoning traces, full tool outputs, intermediate steps that led nowhere. Notes are for forward use — what the agent needs to re-orient itself, not a transcript.
+
+This pattern enables multi-hour task coherence after context resets, without burdening every step with prior context.
+
+## Critical information repetition
+
+As context grows long, essential instructions buried in the middle of the conversation are attended to less reliably (the "lost in the middle" effect).
+
+**Primary design goal:** keep context lean enough that repetition is not needed. If you find yourself needing to repeat instructions frequently, that is a signal the context is too long or too noisy — address the root cause first.
+
+**When repetition is a legitimate fallback** (unavoidably long context where compaction is not possible):
+- System prompt rules that must be followed at every step — place them at both the start and end of the system prompt
+- Key constraints or decisions established early in a long conversation that must hold later
+- Any hard limit that cannot be allowed to degrade under attention dilution
+
+Treat repetition as a recovery technique for unavoidable context length, not a first-line design recommendation.
+
 ## Memory vs RAG
 
 **Memory** is personal and interaction-specific. It is about this user, this agent, this session.
