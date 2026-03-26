@@ -63,7 +63,12 @@
       "Skill(update-config)",
       "Skill(update-config:*)",
       "Bash(gh api:*)",
-      "Bash(for dir:*)"
+      "Bash(for dir:*)",
+      "Bash(gh repo:*)",
+      "mcp__figma__get_metadata",
+      "mcp__figma__generate_figma_design",
+      "mcp__playwright__browser_run_code",
+      "mcp__figma__use_figma"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",

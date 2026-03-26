@@ -65,6 +65,7 @@ Supporting checklists — load alongside the relevant skill when you need concre
 | [knowledge-corpus-management](references/knowledge-corpus-management.md) | `knowledge-formatting` — when adding, editing, or reviewing any file in `knowledge/` |
 | [ai-readiness-checklist](references/ai-readiness-checklist.md) | `frontend-ui-engineering`, `rg-ui-standards` — when building or reviewing UI that consumes a design system |
 | [mcp-decision-rules](references/mcp-decision-rules.md) | `api-and-interface-design`, `system-design` — CLI vs MCP decision table, MCP security, tool design principles |
+| [figma-mcp-workflow](references/figma-mcp-workflow.md) | `api-and-interface-design`, `system-design`, `frontend-ui-engineering` — Figma MCP tool selection, fallback chain, token extraction, Code Connect, rate limits |
 | [model-configuration-heuristics](references/model-configuration-heuristics.md) | `system-design`, `api-and-interface-design` — temperature by task type, system prompt ordering rules |
 | [tool-design-checklist](references/tool-design-checklist.md) | `api-and-interface-design` — checklist for well-formed agent tool definitions |
 | [studio-setup](references/studio-setup.md) | Personal reference — load when answering questions about home studio hardware, routing, or signal chain |
