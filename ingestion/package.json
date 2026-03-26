@@ -1,0 +1,12 @@
+{
+  "name": "sense-check-ingestion",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "notebooklm": "node notebooklm.js",
+    "notebooklm:reset": "node notebooklm.js --reset-session"
+  },
+  "dependencies": {
+    "playwright": "^1.40.0"
+  }
+}

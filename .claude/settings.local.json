@@ -75,7 +75,12 @@
       "Bash(cp /c/Users/Ryan/Documents/GitHub/sense-check/skills/skill-creator/SKILL.md \"$dest/SKILL.md\")",
       "Bash(mkdir -p \"$dest/references\")",
       "Bash(cp /c/Users/Ryan/Documents/GitHub/sense-check/skills/skill-creator/references/evaluating-skills.md \"$dest/references/\")",
-      "Bash(cp /c/Users/Ryan/Documents/GitHub/sense-check/skills/skill-creator/references/optimizing-descriptions.md \"$dest/references/\")"
+      "Bash(cp /c/Users/Ryan/Documents/GitHub/sense-check/skills/skill-creator/references/optimizing-descriptions.md \"$dest/references/\")",
+      "Bash(npx playwright:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(taskkill /F /IM chrome.exe)",
+      "Bash(cmd /c \"taskkill /F /IM chrome.exe\")"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",
