@@ -105,6 +105,11 @@ Do not spawn a subagent for simple sequential tasks. A subagent returns one mess
 - `general-purpose` — research, multi-step tasks, web search
 
 **Context window discipline**
+Not all context loads the same way:
+- **Structural/procedural context** (AGENTS.md, CLAUDE.md, skills) — preloaded at session start. Governs all behaviour; must be present before any action.
+- **Domain knowledge** (knowledge/) — retrieve just-in-time, only when the current step needs it. Do not load upfront.
+- **File contents and tool results** — retrieve just-in-time. Hold a reference (path or identifier); read only when required.
+
 Prefer targeted reads (specific file + line range) over broad ones. When a task is complete, summarise what was done before context grows too large — this gives the compaction hook better material to work with and keeps re-injected context clean.
 
 **What to preserve when compacting:** architectural decisions, unresolved bugs, implementation details still in flight, critical dependencies between steps. **What to discard:** redundant tool outputs, intermediate reasoning that led to a decision already recorded, full file contents that can be re-read if needed.

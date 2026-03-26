@@ -23,6 +23,18 @@ type: reference
 
 **Declarative memory** is accessed dynamically via retrieval (RAG). It can grow without limit.
 
+## What to preload vs. retrieve just-in-time
+
+Not all context should be loaded the same way:
+
+| Context type | Load strategy | Why |
+|---|---|---|
+| Structural / procedural (AGENTS.md, system prompts, skills) | Preload at session start | Governs session-wide behaviour — must be available before any decision |
+| Domain knowledge (knowledge bases, documents) | Retrieve just-in-time | Irrelevant to most steps; loading upfront dilutes attention |
+| File contents and tool results | Retrieve just-in-time | Hold a reference (path or ID); read only when the step requires it |
+
+Just-in-time retrieval is **progressive disclosure** — the agent discovers context incrementally through exploration. This keeps the active context lean and signal-dense rather than flooding it with material that is not yet needed.
+
 ## Context window discipline
 
 The context window is the agent's working surface. Everything the agent considers — system instructions, tool definitions, conversation history, retrieved documents, tool results — must fit within it.

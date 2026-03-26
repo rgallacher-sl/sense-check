@@ -70,7 +70,12 @@
       "mcp__playwright__browser_run_code",
       "mcp__figma__use_figma",
       "WebFetch(domain:www.anthropic.com)",
-      "WebFetch(domain:www.producttalk.org)"
+      "WebFetch(domain:www.producttalk.org)",
+      "Bash(dest=\"/c/Users/Ryan/Documents/GitHub/$repo/skills/skill-creator\")",
+      "Bash(cp /c/Users/Ryan/Documents/GitHub/sense-check/skills/skill-creator/SKILL.md \"$dest/SKILL.md\")",
+      "Bash(mkdir -p \"$dest/references\")",
+      "Bash(cp /c/Users/Ryan/Documents/GitHub/sense-check/skills/skill-creator/references/evaluating-skills.md \"$dest/references/\")",
+      "Bash(cp /c/Users/Ryan/Documents/GitHub/sense-check/skills/skill-creator/references/optimizing-descriptions.md \"$dest/references/\")"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",
