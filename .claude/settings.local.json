@@ -81,7 +81,11 @@
       "Bash(npm run:*)",
       "Bash(taskkill /F /IM chrome.exe)",
       "Bash(cmd /c \"taskkill /F /IM chrome.exe\")",
-      "mcp__playwright__browser_evaluate"
+      "mcp__playwright__browser_evaluate",
+      "Bash(xargs grep:*)",
+      "Read(//c/Users/Ryan/Documents/GitHub/sense-check/knowledge/communication/**)",
+      "Bash(for s:*)",
+      "Read(//c/Users/Ryan/Documents/GitHub/sense-check/skills/$s/**)"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",

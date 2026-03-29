@@ -43,6 +43,7 @@ This is a boilerplate — it contains the full set of skills across all project 
 | [copilot-sdk](skills/copilot-sdk/SKILL.md) | Building applications powered by GitHub Copilot programmatically |
 | [skill-creator](skills/skill-creator/SKILL.md) | Creating or updating a skill in this boilerplate |
 | [knowledge-formatting](skills/knowledge-formatting/SKILL.md) | Writing content for agent retrieval — knowledge base entries, memory files, RAG chunks, context documents |
+| [context-eval](skills/context-eval/SKILL.md) | Evaluating whether a proposed context document (knowledge file, skill, or reference) is worth writing — run before creating any new context document |
 | [message-review](skills/message-review/SKILL.md) | Reviewing a draft message or communication for tone, rhetorical technique, and strategic positioning |
 | [system-design](skills/system-design/SKILL.md) | Starting a new service, application, or significant subsystem |
 | [redaction](skills/redaction/SKILL.md) | Removing sensitive, personal, or proprietary data from text or documents before storing or sharing |
@@ -62,7 +63,7 @@ Supporting checklists — load alongside the relevant skill when you need concre
 | [security-checklist](references/security-checklist.md) | `security-and-hardening`, `security-auditor` |
 | [testing-patterns](references/testing-patterns.md) | `test-driven-development`, `test-engineer` |
 | [mental-health-ux-patterns](references/mental-health-ux-patterns.md) | `accessibility`, `frontend-ui-engineering` — when building for vulnerable users |
-| [knowledge-corpus-management](references/knowledge-corpus-management.md) | `knowledge-formatting` — when adding, editing, or reviewing any file in `knowledge/` |
+| [knowledge-corpus-management](references/knowledge-corpus-management.md) | `knowledge-formatting`, `context-eval` — when adding, editing, or reviewing any file in `knowledge/` |
 | [ai-readiness-checklist](references/ai-readiness-checklist.md) | `frontend-ui-engineering`, `rg-ui-standards` — when building or reviewing UI that consumes a design system |
 | [mcp-decision-rules](references/mcp-decision-rules.md) | `api-and-interface-design`, `system-design` — CLI vs MCP decision table, MCP security, tool design principles |
 | [figma-mcp-workflow](references/figma-mcp-workflow.md) | `api-and-interface-design`, `system-design`, `frontend-ui-engineering` — Figma MCP tool selection, fallback chain, token extraction, Code Connect, rate limits |
@@ -120,6 +121,8 @@ Model Context Protocol servers extend what the agent can connect to — database
 ## Knowledge Base
 
 All files in `knowledge/` are retrieved at runtime by an AI model answering user queries. They are not human documentation. **Before writing or editing any file in `knowledge/`, load [knowledge-formatting](skills/knowledge-formatting/SKILL.md) and [knowledge-corpus-management](references/knowledge-corpus-management.md) and apply both.** Write for agent consumption: declarative statements, searchable headers, one topic per chunk, no narrative prose.
+
+**The primary value of `knowledge/` is cross-domain borrowing.** The model defaults to answering domain A questions with domain A material. The knowledge base earns its place by surfacing methodology from domain B — interrogation technique, military planning, behavioural science, clinical psychology — when the user's question is framed in domain A vocabulary and those associations wouldn't fire on their own. If a file only restates what the model reliably retrieves for that domain already, it adds token cost with no behaviour change.
 
 ## Information Architecture
 

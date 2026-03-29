@@ -1,17 +1,14 @@
 # Voice and Content Standards
 
-Ryan's professional writing voice and content standards live in `ryan-gallacher-portfolio`:
-
-- **Tone of voice**: `C:/Users/Ryan/Documents/GitHub/ai-practice/voice.md`
-- **Case study template**: `C:/Users/Ryan/Documents/GitHub/ai-practice/case-study-template.md`
+Ryan's writing voice and approach lives in `knowledge/communication/writing-approach.md`. Load that file when drafting or reviewing any written communication.
 
 ## When to use
 
-Load these when:
-- Drafting user-facing copy, microcopy, or UI text that needs to match Ryan's professional voice
-- Generating or refining case study content for this project
-- Writing anything that will appear in a portfolio, blog post, or professional context
+Load when:
+- Drafting emails, pitches, proposals, case studies, or presentations
+- Reviewing written communication for tone or structure
+- Writing anything that needs to sound like Ryan rather than generic AI output
 
 ## Note on microcopy
 
-Project-specific content guidelines and microcopy (e.g. error messages, onboarding copy, marketing language specific to this product) live here in `references/` alongside this file — not in `voice.md`. `voice.md` is about the person, not the product.
+For UI microcopy on public sector digital services, load the GOV.UK style files in `knowledge/communication/` instead — plain-english-principles, word-choice-and-style, punctuation-and-grammar, capitalisation-and-abbreviations, numbers-dates-and-formatting.
