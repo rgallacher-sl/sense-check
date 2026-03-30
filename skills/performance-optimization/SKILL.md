@@ -29,6 +29,18 @@ Measure before optimizing. Performance work without measurement is guessing — 
 | **INP** (Interaction to Next Paint) | ≤ 200ms | ≤ 500ms | > 500ms |
 | **CLS** (Cumulative Layout Shift) | ≤ 0.1 | ≤ 0.25 | > 0.25 |
 
+## Performance Budget
+
+| Resource | Budget |
+|----------|--------|
+| JavaScript bundle (gzipped, initial load) | < 200 KB |
+| CSS (gzipped) | < 50 KB |
+| Images (above fold) | < 200 KB per image |
+| Fonts | < 100 KB total |
+| API response time | < 200ms (p95) |
+| Time to Interactive | < 3.5s on 4G |
+| Lighthouse Performance score | ≥ 90 |
+
 ## The Optimization Workflow
 
 ```
@@ -41,35 +53,23 @@ Measure before optimizing. Performance work without measurement is guessing — 
 
 ### Step 1: Measure
 
-**Frontend:**
 ```bash
-# Lighthouse in Chrome DevTools (or CI)
-# Chrome DevTools → Performance tab → Record
-# Chrome DevTools MCP → Performance trace
+# Frontend: Lighthouse CLI
+npx lighthouse https://example.com --output html --output-path report.html
 
-# Web Vitals library in code
+# Frontend: Web Vitals in code
 import { onLCP, onINP, onCLS } from 'web-vitals';
-
 onLCP(console.log);
 onINP(console.log);
 onCLS(console.log);
-```
 
-**Backend:**
-```bash
-# Response time logging
-# Application Performance Monitoring (APM)
-# Database query logging with timing
-
-# Simple timing
+# Backend: query timing
 console.time('db-query');
 const result = await db.query(...);
 console.timeEnd('db-query');
 ```
 
 ### Step 2: Identify the Bottleneck
-
-Common bottlenecks by category:
 
 **Frontend:**
 
@@ -91,151 +91,41 @@ Common bottlenecks by category:
 
 ### Step 3: Fix Common Anti-Patterns
 
-#### N+1 Queries (Backend)
-
+**N+1 Queries**
 ```typescript
-// BAD: N+1 — one query per task for the owner
-const tasks = await db.tasks.findMany();
+// BAD: one query per item
 for (const task of tasks) {
   task.owner = await db.users.findUnique({ where: { id: task.ownerId } });
 }
-
-// GOOD: Single query with join/include
-const tasks = await db.tasks.findMany({
-  include: { owner: true },
-});
+// GOOD: single query with join
+const tasks = await db.tasks.findMany({ include: { owner: true } });
 ```
 
-#### Unbounded Data Fetching
-
+**Unbounded Data Fetching**
 ```typescript
-// BAD: Fetching all records
+// BAD
 const allTasks = await db.tasks.findMany();
-
-// GOOD: Paginated with limits
-const tasks = await db.tasks.findMany({
-  take: 20,
-  skip: (page - 1) * 20,
-  orderBy: { createdAt: 'desc' },
-});
+// GOOD
+const tasks = await db.tasks.findMany({ take: 20, skip: (page - 1) * 20 });
 ```
 
-#### Missing Image Optimization (Frontend)
-
-```html
-<!-- BAD: No dimensions, no lazy loading, no responsive sizes -->
-<img src="/hero.jpg" />
-
-<!-- GOOD: Responsive, lazy-loaded, properly sized -->
-<img
-  src="/hero.jpg"
-  srcset="/hero-400.webp 400w, /hero-800.webp 800w, /hero-1200.webp 1200w"
-  sizes="(max-width: 768px) 100vw, 50vw"
-  width="1200"
-  height="600"
-  loading="lazy"
-  alt="Hero image description"
-/>
-```
-
-#### Unnecessary Re-renders (React)
-
+**Unnecessary Re-renders (React)**
 ```tsx
-// BAD: Creates new object on every render, causing children to re-render
-function TaskList() {
-  return <TaskFilters options={{ sortBy: 'date', order: 'desc' }} />;
-}
-
-// GOOD: Stable reference
+// BAD: new object every render
+<TaskFilters options={{ sortBy: 'date', order: 'desc' }} />
+// GOOD: stable reference
 const DEFAULT_OPTIONS = { sortBy: 'date', order: 'desc' } as const;
-function TaskList() {
-  return <TaskFilters options={DEFAULT_OPTIONS} />;
-}
-
-// Use React.memo for expensive components
-const TaskItem = React.memo(function TaskItem({ task }: Props) {
-  return <div>{/* expensive render */}</div>;
-});
-
-// Use useMemo for expensive computations
-function TaskStats({ tasks }: Props) {
-  const stats = useMemo(() => calculateStats(tasks), [tasks]);
-  return <div>{stats.completed} / {stats.total}</div>;
-}
+<TaskFilters options={DEFAULT_OPTIONS} />
 ```
 
-#### Large Bundle Size
-
+**Large Bundle**
 ```typescript
-// BAD: Importing entire library
+// BAD
 import { format } from 'date-fns';
-
-// GOOD: Tree-shakable import (if the library supports it)
+// GOOD: tree-shakable or dynamic import for heavy features
 import { format } from 'date-fns/format';
-
-// GOOD: Dynamic import for heavy, rarely-used features
 const ChartLibrary = lazy(() => import('./ChartLibrary'));
 ```
-
-#### Missing Caching (Backend)
-
-```typescript
-// Cache frequently-read, rarely-changed data
-const CACHE_TTL = 5 * 60 * 1000; // 5 minutes
-let cachedConfig: AppConfig | null = null;
-let cacheExpiry = 0;
-
-async function getAppConfig(): Promise<AppConfig> {
-  if (cachedConfig && Date.now() < cacheExpiry) {
-    return cachedConfig;
-  }
-  cachedConfig = await db.config.findFirst();
-  cacheExpiry = Date.now() + CACHE_TTL;
-  return cachedConfig;
-}
-
-// HTTP caching headers for static assets
-app.use('/static', express.static('public', {
-  maxAge: '1y',           // Cache for 1 year
-  immutable: true,        // Never revalidate (use content hashing in filenames)
-}));
-
-// Cache-Control for API responses
-res.set('Cache-Control', 'public, max-age=300'); // 5 minutes
-```
-
-## Performance Budget
-
-Set budgets and enforce them:
-
-```
-JavaScript bundle: < 200KB gzipped (initial load)
-CSS: < 50KB gzipped
-Images: < 200KB per image (above the fold)
-Fonts: < 100KB total
-API response time: < 200ms (p95)
-Time to Interactive: < 3.5s on 4G
-Lighthouse Performance score: ≥ 90
-```
-
-**Enforce in CI:**
-```bash
-# Bundle size check
-npx bundlesize --config bundlesize.config.json
-
-# Lighthouse CI
-npx lhci autorun
-```
-
-## Common Rationalizations
-
-| Rationalization | Reality |
-|---|---|
-| "We'll optimize later" | Performance debt compounds. Fix obvious anti-patterns now, defer micro-optimizations. |
-| "It's fast on my machine" | Your machine isn't the user's. Profile on representative hardware and networks. |
-| "This optimization is obvious" | If you didn't measure, you don't know. Profile first. |
-| "Users won't notice 100ms" | Research shows 100ms delays impact conversion rates. Users notice more than you think. |
-| "The framework handles performance" | Frameworks prevent some issues but can't fix N+1 queries or oversized bundles. |
 
 ## Red Flags
 
@@ -247,6 +137,15 @@ npx lhci autorun
 - No performance monitoring in production
 - `React.memo` and `useMemo` everywhere (overusing is as bad as underusing)
 
+## Common Rationalisations
+
+| Rationalization | Reality |
+|---|---|
+| "We'll optimize later" | Performance debt compounds. Fix obvious anti-patterns now, defer micro-optimizations. |
+| "It's fast on my machine" | Your machine isn't the user's. Profile on representative hardware and networks. |
+| "This optimization is obvious" | If you didn't measure, you don't know. Profile first. |
+| "The framework handles performance" | Frameworks prevent some issues but can't fix N+1 queries or oversized bundles. |
+
 ## Verification
 
 After any performance-related change:
@@ -257,4 +156,4 @@ After any performance-related change:
 - [ ] Bundle size hasn't increased significantly
 - [ ] No N+1 queries in new data fetching code
 - [ ] Performance budget passes in CI (if configured)
-- [ ] Existing tests still pass (optimization didn't break behavior)
+- [ ] Existing tests still pass

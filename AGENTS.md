@@ -28,18 +28,14 @@ This is a boilerplate — it contains the full set of skills across all project 
 | [shipping-and-launch](skills/shipping-and-launch/SKILL.md) | Preparing to deploy |
 | [idea-refine](skills/idea-refine/SKILL.md) | Refining vague ideas into actionable plans |
 | [web-quality-audit](skills/web-quality-audit/SKILL.md) | Full site audit across performance, accessibility, SEO, and best practices |
-| [performance](skills/performance/SKILL.md) | Loading speed, runtime efficiency, resource optimization |
 | [core-web-vitals](skills/core-web-vitals/SKILL.md) | LCP, INP, CLS metric diagnosis and optimization |
 | [accessibility](skills/accessibility/SKILL.md) | WCAG 2.1 compliance, keyboard nav, ARIA, screen readers |
-| [seo](skills/seo/SKILL.md) | Crawlability, on-page SEO, structured data |
-| [best-practices](skills/best-practices/SKILL.md) | Security headers, modern APIs, browser compatibility |
 | [pptx](skills/pptx/SKILL.md) | Creating or editing PowerPoint decks, slides, pitches, or presentations |
 | [security-auditor](skills/security-auditor/SKILL.md) | Deep security audit — threat modelling, vulnerability review, pen-test style analysis |
 | [senior-code-reviewer](skills/senior-code-reviewer/SKILL.md) | Staff-engineer-level review covering architecture, maintainability, and long-term impact |
 | [test-engineer](skills/test-engineer/SKILL.md) | Designing or overhauling a test strategy — coverage gaps, test architecture, CI integration |
 | [react-best-practices](skills/react-best-practices/SKILL.md) | Writing, reviewing, or refactoring React or Next.js code for performance |
 | [composition-patterns](skills/composition-patterns/SKILL.md) | Refactoring components with boolean prop proliferation or designing reusable component APIs |
-| [react-native-guidelines](skills/react-native-guidelines/SKILL.md) | Building React Native or Expo mobile apps |
 | [copilot-sdk](skills/copilot-sdk/SKILL.md) | Building applications powered by GitHub Copilot programmatically |
 | [skill-creator](skills/skill-creator/SKILL.md) | Creating or updating a skill in this boilerplate |
 | [knowledge-formatting](skills/knowledge-formatting/SKILL.md) | Writing content for agent retrieval — knowledge base entries, memory files, RAG chunks, context documents |
@@ -59,9 +55,7 @@ Supporting checklists — load alongside the relevant skill when you need concre
 | Reference | Load with |
 |-----------|-----------|
 | [accessibility-checklist](references/accessibility-checklist.md) | `accessibility`, `frontend-ui-engineering` |
-| [performance-checklist](references/performance-checklist.md) | `performance`, `web-quality-audit` |
-| [security-checklist](references/security-checklist.md) | `security-and-hardening`, `security-auditor` |
-| [testing-patterns](references/testing-patterns.md) | `test-driven-development`, `test-engineer` |
+| [security-checklist](references/security-checklist.md) | `security-and-hardening`, `security-auditor` — agent safety design, attack vector mitigations, escalation triggers |
 | [mental-health-ux-patterns](references/mental-health-ux-patterns.md) | `accessibility`, `frontend-ui-engineering` — when building for vulnerable users |
 | [knowledge-corpus-management](references/knowledge-corpus-management.md) | `knowledge-formatting`, `context-eval` — when adding, editing, or reviewing any file in `knowledge/` |
 | [ai-readiness-checklist](references/ai-readiness-checklist.md) | `frontend-ui-engineering`, `rg-ui-standards` — when building or reviewing UI that consumes a design system |
@@ -69,8 +63,7 @@ Supporting checklists — load alongside the relevant skill when you need concre
 | [figma-mcp-workflow](references/figma-mcp-workflow.md) | `api-and-interface-design`, `system-design`, `frontend-ui-engineering` — Figma MCP tool selection, fallback chain, token extraction, Code Connect, rate limits |
 | [model-configuration-heuristics](references/model-configuration-heuristics.md) | `system-design`, `api-and-interface-design` — temperature by task type, system prompt ordering rules |
 | [tool-design-checklist](references/tool-design-checklist.md) | `api-and-interface-design` — checklist for well-formed agent tool definitions |
-| [studio-setup](references/studio-setup.md) | Personal reference — load when answering questions about home studio hardware, routing, or signal chain |
-| [voice-and-content-standards](references/voice-and-content-standards.md) | `frontend-ui-engineering`, `rg-ui-standards` — drafting user-facing copy, microcopy, or portfolio content in Ryan's voice |
+| [writing-approach](knowledge/communication/writing-approach.md) | `frontend-ui-engineering`, `rg-ui-standards` — drafting emails, pitches, proposals, or any written output in Ryan's voice; for public sector UI microcopy load GOV.UK style files instead |
 
 ## Hooks
 
@@ -150,6 +143,8 @@ When new information, documentation, or research arrives — use this table to d
 - If content doesn't fit any category above, ask before creating a new top-level directory.
 
 ## Principles
+
+- **Security by default:** When writing code that handles user input, authentication, authorization, APIs, or data storage, apply OWASP Top 10 considerations proactively — don't wait to be asked.
 
 - **Agent agnostic by default:** Any tooling, config, docs, or conventions should work across agents (Claude, Cursor, Copilot, etc.) unless there's a specific reason to go agent-specific. Prefer `AGENTS.md` over `CLAUDE.md`, repo-local files over agent memory, and open formats over proprietary ones.
 

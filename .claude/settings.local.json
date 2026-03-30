@@ -85,7 +85,10 @@
       "Bash(xargs grep:*)",
       "Read(//c/Users/Ryan/Documents/GitHub/sense-check/knowledge/communication/**)",
       "Bash(for s:*)",
-      "Read(//c/Users/Ryan/Documents/GitHub/sense-check/skills/$s/**)"
+      "Read(//c/Users/Ryan/Documents/GitHub/sense-check/skills/$s/**)",
+      "Read(//c/Users/Ryan/Documents/GitHub/sense-check/references/**)",
+      "Read(//c/Users/Ryan/Documents/GitHub/sense-check/knowledge/**)",
+      "Bash(grep -E \"^\\(seo|best-practices|performance|react-native-guidelines\\)$\")"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",
