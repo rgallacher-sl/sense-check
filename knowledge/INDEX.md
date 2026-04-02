@@ -41,6 +41,7 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [questioning-techniques.md](communication/questioning-techniques.md) — Open question types, six effective question types, four types to avoid, and four discovery areas for interviews and research
 - [respondent-analysis.md](communication/respondent-analysis.md) — Four behavioural profiles, memory recall sorting styles, deception signals, and CIA three-part filter for information reliability
 - [word-choice-and-style.md](communication/word-choice-and-style.md) — Plain language word substitutions, jargon to cut, UK spelling conventions, gender-neutral language, specific word rules
+- [oral-delivery-techniques.md](communication/oral-delivery-techniques.md) — RIDE the Slide for data visuals, four-step Q&A handling (including directing answers away from questioner), emotional question de-escalation language, delivery deck vs leave-behind distinction
 - [writing-approach.md](communication/writing-approach.md) — Ryan's writing voice by format: email structure, rhetorical choices, register and relationship considerations, with annotated examples
 
 ---
@@ -69,6 +70,8 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [research-co-creative-workshops.md](service-design/research-co-creative-workshops.md) — Co-creating personas, journey maps, and system maps with participants using group knowledge
 - [research-data-collection.md](service-design/research-data-collection.md) — Field research methods: Contextual Interview, In-Depth Interview, Focus Groups, Ethnography, Cultural Probes — with duration, participants, and pitfalls
 - [research-visualization-synthesis.md](service-design/research-visualization-synthesis.md) — Synthesis methods: Research Walls, Key Insights, Jobs-To-Be-Done, Personas, Journey Maps, User Stories, Research Reports
+- [administrative-burden-reduction.md](service-design/administrative-burden-reduction.md) — Three burden cost types (learning/compliance/psychological), four reduction patterns (once-only, proactive, real-time, notifications), and Universal Credit failure mode analysis
+- [public-service-platform-architecture.md](service-design/public-service-platform-architecture.md) — Five-layer platform anatomy, rules-as-code, data-as-infrastructure vs data-sharing, designing the seams, and accountability requirements for automated decisions
 
 ---
 
