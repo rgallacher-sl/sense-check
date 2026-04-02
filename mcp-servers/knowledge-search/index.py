@@ -19,12 +19,12 @@ DB_PATH = Path(__file__).resolve().parent / ".chroma"
 
 def _collection():
     import chromadb
-    from chromadb.utils.embedding_functions import OpenAIEmbeddingFunction
+    from chromadb.utils.embedding_functions import OllamaEmbeddingFunction
 
     client = chromadb.PersistentClient(path=str(DB_PATH))
-    ef = OpenAIEmbeddingFunction(
-        api_key=os.environ["OPENAI_API_KEY"],
-        model_name="text-embedding-3-small",
+    ef = OllamaEmbeddingFunction(
+        model_name="nomic-embed-text",
+        url="http://localhost:11434/api/embeddings",
     )
     return client.get_or_create_collection(name="knowledge", embedding_function=ef)
 
