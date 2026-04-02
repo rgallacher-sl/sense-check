@@ -117,7 +117,7 @@ All files in `knowledge/` are retrieved at runtime by an AI model answering user
 
 **The primary value of `knowledge/` is cross-domain borrowing.** The model defaults to answering domain A questions with domain A material. The knowledge base earns its place by surfacing methodology from domain B — interrogation technique, military planning, behavioural science, clinical psychology — when the user's question is framed in domain A vocabulary and those associations wouldn't fire on their own. If a file only restates what the model reliably retrieves for that domain already, it adds token cost with no behaviour change.
 
-**How to search knowledge/:** Load `knowledge/INDEX.md` first — it lists every file with a one-line description. Use it to identify what's relevant, then load only those files. Do not scan folders blindly. A semantic search MCP tool is the intended end state as the corpus grows — if one is available, prefer it over manual index lookup.
+**How to search knowledge/:** A `search_knowledge` MCP tool is available — call it with a natural language query before forming any opinion or recommendation. If the MCP tool is unavailable, fall back to `knowledge/INDEX.md`: load it, identify relevant files, then read only those. Do not scan folders blindly.
 
 ## Information Architecture
 

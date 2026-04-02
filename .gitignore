@@ -23,6 +23,9 @@ __pycache__/
 venv/
 *.egg-info/
 
+# ChromaDB vector store (generated — run index.py to rebuild)
+.chroma/
+
 # OS
 .DS_Store
 Thumbs.db
