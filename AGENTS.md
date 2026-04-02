@@ -117,6 +117,8 @@ All files in `knowledge/` are retrieved at runtime by an AI model answering user
 
 **The primary value of `knowledge/` is cross-domain borrowing.** The model defaults to answering domain A questions with domain A material. The knowledge base earns its place by surfacing methodology from domain B — interrogation technique, military planning, behavioural science, clinical psychology — when the user's question is framed in domain A vocabulary and those associations wouldn't fire on their own. If a file only restates what the model reliably retrieves for that domain already, it adds token cost with no behaviour change.
 
+**How to search knowledge/:** Load `knowledge/INDEX.md` first — it lists every file with a one-line description. Use it to identify what's relevant, then load only those files. Do not scan folders blindly. A semantic search MCP tool is the intended end state as the corpus grows — if one is available, prefer it over manual index lookup.
+
 ## Information Architecture
 
 When new information, documentation, or research arrives — use this table to decide where it goes. Prefer repo-local, agent-agnostic locations over agent-specific memory.
@@ -145,6 +147,8 @@ When new information, documentation, or research arrives — use this table to d
 ## Principles
 
 - **Security by default:** When writing code that handles user input, authentication, authorization, APIs, or data storage, apply OWASP Top 10 considerations proactively — don't wait to be asked.
+
+- **Source hierarchy — opinion and recommendation tasks:** When forming any view or recommendation, treat curated repo sources (skills/, references/, knowledge/) as the primary layer — consult them before drawing conclusions. Do not treat them as a ceiling: your full training knowledge remains in scope and should be used to fill gaps, extend reasoning, and make cross-domain connections. Cross-domain borrowing is valuable when same-domain material does not adequately cover the case; it is a liability when it substitutes for suitable material that is already available. For mechanical execution tasks (renaming, formatting, running commands, following a clear spec) this hierarchy does not apply. When a recommendation draws on multiple layers, be explicit about which layer each part came from.
 
 - **Evaluate before creating context:** Before writing any new knowledge file, skill, or reference, run the [context-eval](skills/context-eval/SKILL.md) skill and state the verdict. Do not create the file until the verdict is WRITE.
 

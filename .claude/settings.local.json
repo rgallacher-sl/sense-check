@@ -88,7 +88,8 @@
       "Read(//c/Users/Ryan/Documents/GitHub/sense-check/skills/$s/**)",
       "Read(//c/Users/Ryan/Documents/GitHub/sense-check/references/**)",
       "Read(//c/Users/Ryan/Documents/GitHub/sense-check/knowledge/**)",
-      "Bash(grep -E \"^\\(seo|best-practices|performance|react-native-guidelines\\)$\")"
+      "Bash(grep -E \"^\\(seo|best-practices|performance|react-native-guidelines\\)$\")",
+      "Bash([ -f \"$repo/AGENTS.md\" ])"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",

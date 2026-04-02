@@ -1,0 +1,89 @@
+---
+name: knowledge-index
+description: One-line index of every file in knowledge/ — load this first to identify relevant files before reading them
+type: reference
+---
+
+# Knowledge Index
+
+Load this file first. Identify which files are relevant to your task, then read only those. Do not load files speculatively.
+
+---
+
+## ai-agents
+
+- [agent-evaluation.md](ai-agents/agent-evaluation.md) — Metrics and frameworks for assessing agent quality: effectiveness, efficiency, robustness, safety, LLM-as-judge patterns, and eval suite design
+- [agent-memory-and-context.md](ai-agents/agent-memory-and-context.md) — Four memory types and tradeoffs, context management strategies, storage option selector, and structured note-taking for multi-step tasks
+- [agent-orchestration.md](ai-agents/agent-orchestration.md) — Patterns for coordinating multiple agents (sequential, parallel, loop, routing, hierarchical), pattern selection rules, and failure mode mitigations
+- [agent-planning-and-reasoning.md](ai-agents/agent-planning-and-reasoning.md) — Planning strategies, plan-then-execute vs ReAct tradeoffs, preventing infinite loops and plan drift, Chain-of-Thought and Tree-of-Thoughts techniques
+- [agent-production.md](ai-agents/agent-production.md) — Production readiness dimensions, evaluation-gated CI/CD, prototype-to-production decision points, and the observe-act-evolve loop
+- [agent-protocols.md](ai-agents/agent-protocols.md) — MCP and A2A protocols: when to use each, architecture, security considerations, and how they work together
+- [agent-safety.md](ai-agents/agent-safety.md) — Defense-in-depth safety layers, attack vectors with mitigations, guardrail categories, escalation triggers, and least privilege principles
+- [agent-tools.md](ai-agents/agent-tools.md) — Tool design principles, function calling mechanics, parallel vs sequential execution, error handling patterns, and tool design checklist
+- [agentic-rag.md](ai-agents/agentic-rag.md) — When to use basic vs agentic RAG, the agentic retrieval loop, query decomposition, retrieval verification, and common pitfalls
+- [multi-agent-systems.md](ai-agents/multi-agent-systems.md) — Single vs multi-agent decision rules, coordination architectures, communication patterns, and handling deadlocks and inconsistent state
+
+---
+
+## architecture
+
+- [hosting-and-security.md](architecture/hosting-and-security.md) — Risk-to-design mapping for hosting decisions: encryption, data residency, deletion at scale, auth models, prompt injection protection, and decisions expensive to reverse
+
+---
+
+## communication
+
+- [capitalisation-and-abbreviations.md](communication/capitalisation-and-abbreviations.md) — Sentence case rules, when to capitalise proper nouns and job titles, abbreviation and acronym conventions
+- [message-techniques.md](communication/message-techniques.md) — Professional pushback techniques: framing limitations as quality standards, surfacing unconsidered factors, mirroring your process, using scale to justify boundaries
+- [numbers-dates-and-formatting.md](communication/numbers-dates-and-formatting.md) — Number formatting rules, date and time conventions, currency and measurement standards
+- [plain-english-principles.md](communication/plain-english-principles.md) — Active voice, sentence length limits, direct address, avoiding jargon, bold and italic usage rules
+- [punctuation-and-grammar.md](communication/punctuation-and-grammar.md) — Bullet point rules, semicolon avoidance, hyphenation, parentheses, negative contractions, quote usage
+- [questioning-techniques.md](communication/questioning-techniques.md) — Open question types, six effective question types, four types to avoid, and four discovery areas for interviews and research
+- [respondent-analysis.md](communication/respondent-analysis.md) — Four behavioural profiles, memory recall sorting styles, deception signals, and CIA three-part filter for information reliability
+- [word-choice-and-style.md](communication/word-choice-and-style.md) — Plain language word substitutions, jargon to cut, UK spelling conventions, gender-neutral language, specific word rules
+- [writing-approach.md](communication/writing-approach.md) — Ryan's writing voice by format: email structure, rhetorical choices, register and relationship considerations, with annotated examples
+
+---
+
+## facilitation
+
+- [workshop-tactics/index.md](facilitation/workshop-tactics/index.md) — Curated workshop tactics deck organised by purpose with pre-sequenced sessions and individual tactics including duration, prerequisites, and steps
+
+---
+
+## persuasion-and-influence
+
+- [pre-suasion.md](persuasion-and-influence/pre-suasion.md) — Engineering receptivity before a message lands: privileged moments, single-chute questioning, focal-is-causal mechanism, environmental priming, and ethical constraints
+
+---
+
+## service-design
+
+- [facilitation.md](service-design/facilitation.md) — Four warm-up exercises with timing, group size, energy level, and debrief themes for workshop facilitation
+- [ideation-framing.md](service-design/ideation-framing.md) — Pre-ideation framing: Slicing the Elephant, AESEO, journey mapping for pain points, and How Might We conversion from research insights
+- [ideation-generating.md](service-design/ideation-generating.md) — Idea generation methods (Brainstorming, Brainwriting, Bodystorming, Cards/Checklists, Analogies) with when-to-use guidance and failure modes
+- [ideation.md](service-design/ideation.md) — Diverge and converge ideation techniques: 10 Plus 10, Octopus Clustering, Benny Hill Sorting, Idea Portfolio, Decision Matrix, Quick Voting
+- [prototyping-digital.md](service-design/prototyping-digital.md) — Low-to-mid fidelity digital prototyping: Paper Prototyping, Interactive Click Modeling, Wireframing — with testing flow and when to use each
+- [prototyping-other.md](service-design/prototyping-other.md) — Prototyping systems and business models: Business Origami, Business Model Canvas, Sketching, Mood Boards
+- [prototyping.md](service-design/prototyping.md) — Theatrical and physical prototyping: Investigative Rehearsal, Desktop Walkthrough, Cardboard Prototyping, Wizard of Oz, Service Advertisement
+- [research-co-creative-workshops.md](service-design/research-co-creative-workshops.md) — Co-creating personas, journey maps, and system maps with participants using group knowledge
+- [research-data-collection.md](service-design/research-data-collection.md) — Field research methods: Contextual Interview, In-Depth Interview, Focus Groups, Ethnography, Cultural Probes — with duration, participants, and pitfalls
+- [research-visualization-synthesis.md](service-design/research-visualization-synthesis.md) — Synthesis methods: Research Walls, Key Insights, Jobs-To-Be-Done, Personas, Journey Maps, User Stories, Research Reports
+
+---
+
+## strategy-and-investment
+
+- [bets-assessment-model.md](strategy-and-investment/bets-assessment-model.md) — Sizing strategic bets across five dimensions, operational envelope rules, and assumption logic hierarchy separating facts from hypotheses
+- [bets-framework-core.md](strategy-and-investment/bets-framework-core.md) — Bet vs project mindset, solution vs opportunity taxonomy, parent-child nesting, three-horizon timeline alignment, A–F portfolio classification
+- [bets-risk-checklist.md](strategy-and-investment/bets-risk-checklist.md) — Twelve failure dimensions to audit before committing resources, with failure modes and metric attachment rules
+- [bets-roadmapping-and-metrics.md](strategy-and-investment/bets-roadmapping-and-metrics.md) — Honest strategic roadmaps with increasing resolution, three roadmap types, and metrics as Minimally Viable Measurements for decision support
+- [corporate-innovation-metrics.md](strategy-and-investment/corporate-innovation-metrics.md) — Vanity vs actionable metrics, pre-defined benchmark thresholds for 90/10 decisions, and data as political shield against HiPPO resistance
+- [decision-audit-protocol.md](strategy-and-investment/decision-audit-protocol.md) — Seven-step checklist for reducing cognitive bias in strategic decisions: seek disconfirmation, ignore sunk costs, challenge authority, demand verifiable milestones
+- [measurement-under-uncertainty.md](strategy-and-investment/measurement-under-uncertainty.md) — Hubbard methodology for quantifying intangibles: Applied Information Economics, calibration techniques, Rule of Five, Fermi decomposition, Monte Carlo simulation
+
+---
+
+## use-cases
+
+- [document-analysis.md](use-cases/document-analysis.md) — Use case intent, privacy tradeoffs for document ingestion, legal position, risks (transmission, interpretation, injection, storage, reliance), and design requirements
