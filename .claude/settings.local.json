@@ -89,7 +89,9 @@
       "Read(//c/Users/Ryan/Documents/GitHub/sense-check/references/**)",
       "Read(//c/Users/Ryan/Documents/GitHub/sense-check/knowledge/**)",
       "Bash(grep -E \"^\\(seo|best-practices|performance|react-native-guidelines\\)$\")",
-      "Bash([ -f \"$repo/AGENTS.md\" ])"
+      "Bash([ -f \"$repo/AGENTS.md\" ])",
+      "Bash(wc -l /c/Users/Ryan/Documents/GitHub/sense-check/knowledge/ai-agents/*.md)",
+      "WebFetch(domain:www.voyageai.com)"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",

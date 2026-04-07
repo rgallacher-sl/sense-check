@@ -72,3 +72,19 @@ For domain knowledge and file contents: store lightweight identifiers (file path
 **Do not add a source when:** The domain is already covered and the new source overlaps significantly with existing chunks. Consolidate instead.
 
 **Stop and reassess when:** You are approaching ~100 sources. Audit precision before continuing. If retrieval quality is high, proceed cautiously. If quality has drifted, clean before adding.
+
+## Why this corpus exists and what belongs in it
+
+Training data already contains high-quality material — well-regarded books, engineering blogs, expert practitioners are well represented. This corpus is not here to replicate them. It serves two purposes:
+
+**Drift prevention.** The model's training data also contains a long tail of low-quality, high-frequency content: Reddit threads, Medium posts by non-practitioners, SEO tutorials, generic advice. On broad or ambiguous queries, the model gravitates toward that end. Trusted sources in the corpus anchor responses away from slop without restricting the model's full knowledge.
+
+**Gap filling.** Some material is genuinely underrepresented in training data — niche practitioners, underindexed methodologies, specific cross-domain applications that didn't make it into mainstream sources. Here the retrieved content is primary rather than corrective.
+
+A file may serve one or both purposes. Cross-domain bridge files often do both: they're from underindexed domains *and* they prevent the model from defaulting to generic advice when answering through its primary domain lens.
+
+**Curation implications:**
+- A file covering a topic the model already handles well, from a source it already knows, adds indexing cost with no behaviour change. Don't add it.
+- A file from a trusted source on a noisy topic is worth adding even if the model has some relevant training data — it prevents drift.
+- A file from a genuinely underindexed domain is worth adding even without a specific failed query — it fills a real gap.
+- Test before adding: ask the model the question cold. If the answer is already grounded and non-generic, the file is probably redundant. If it drifts toward slop or is thin, the file is worth adding.

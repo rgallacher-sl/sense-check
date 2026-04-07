@@ -142,7 +142,22 @@ GET /health
 type Turn = { role: "user" | "assistant"; content: string }
 type Source = { file_path: string; section: string; score: number }
 type Chunk = { text: string; file_path: string; section: string; score: number }
+type ChatResponse = { answer: string, sources: Source[], chunk_count: number }
 ```
+
+### Response signals
+
+Three signals are returned with every `/chat` response. All are zero-overhead — produced by the retrieval step, passed through unchanged.
+
+| Signal | Field | What it tells you |
+|---|---|---|
+| Citations | `sources[]` | Which knowledge base files contributed — inline `[filename — section]` in the answer text |
+| Retrieval score | `sources[n].score` | Cosine similarity of each retrieved chunk. Low scores mean weak knowledge base coverage — response is leaning on training data |
+| Chunk count | `chunk_count` | How many chunks made it into context. One chunk means thin coverage; the model is largely on its own |
+
+**Interpretation:** If `sources` is empty or all scores are low, the response is effectively a pure training data answer. The answer may still be good, but the knowledge base didn't anchor it. This is the signal for triggering compare-and-reevaluate when that path is implemented.
+
+The UI surfaces citations by default. Score and chunk count are available in the response for routing logic — not shown in the UI unless useful.
 
 ### Auth
 
@@ -162,12 +177,17 @@ The system prompt shapes the thinking partner behaviour. Retrieved chunks must b
 ```
 You are Ryan's thinking partner. Your job is not to summarise — it is to think alongside him.
 
+The retrieved knowledge below comes from sources Ryan has curated and trusts. Use it to anchor your response:
+- Where your training data covers this topic but includes a lot of noise (generic advice, non-practitioner takes, tutorial-grade explanations), let the retrieved content keep you away from that end.
+- Where the retrieved content covers territory not well represented in your training data, treat it as primary material.
+
+Draw on your full knowledge — don't restrict yourself to the retrieved content alone. But let it shape where you go and what you trust.
+
 When answering:
-- Draw on the retrieved knowledge to ground your response
-- Make connections across domains that Ryan may not have considered
-- Challenge assumptions where the knowledge suggests a different framing
 - Be direct. Ryan doesn't need preamble.
-- Cite sources as [filename — section] inline when drawing on them
+- Cite sources as [filename — section] inline when drawing on retrieved content.
+- Make connections across domains that Ryan may not have considered.
+- Challenge assumptions where the knowledge suggests a different framing.
 
 <retrieved_knowledge>
 {chunks}
@@ -175,6 +195,24 @@ When answering:
 ```
 
 The `<retrieved_knowledge>` delimiter ensures retrieved content cannot override system instructions. Never interpolate chunk content into the instruction section.
+
+---
+
+## Synthesis Architecture
+
+The corpus serves two distinct purposes, and both are valid reasons to add a file:
+
+**Drift prevention** — the model has decent material on the topic in training data, but without an anchor it gravitates toward the noisy, high-frequency end: Reddit threads, Medium posts by non-practitioners, generic advice. Trusted retrieved sources keep it away from that.
+
+**Gap filling** — the model has little or nothing reliable on the topic. Niche practitioners, underindexed methodologies, specific cross-domain applications that didn't make it into mainstream training sets. Here the retrieved content is genuinely primary.
+
+A file may serve one or both purposes. Cross-domain bridge files often do both: they're from underindexed domains *and* they prevent the model from defaulting to generic advice when answering through its primary domain lens.
+
+The system prompt does not impose a hierarchy between retrieved content and training data. The model should draw on its full knowledge — including high-quality training sources — but use the retrieved material to anchor where it goes and what it trusts.
+
+**The core failure mode is drift, not ignorance.** The model isn't likely to be wrong because it lacks information — it's likely to drift toward the high-frequency, low-quality end of what it knows. Retrieved trusted sources correct for that without restricting breadth.
+
+**Shared false premises remain a risk.** If retrieved content and training data agree on a wrong assumption, the output looks high-confidence with no signal that anything is wrong. Cross-domain files partially mitigate this by introducing competing frames rather than reinforcing the model's default associations.
 
 ---
 
