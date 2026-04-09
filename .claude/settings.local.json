@@ -91,7 +91,12 @@
       "Bash(grep -E \"^\\(seo|best-practices|performance|react-native-guidelines\\)$\")",
       "Bash([ -f \"$repo/AGENTS.md\" ])",
       "Bash(wc -l /c/Users/Ryan/Documents/GitHub/sense-check/knowledge/ai-agents/*.md)",
-      "WebFetch(domain:www.voyageai.com)"
+      "WebFetch(domain:www.voyageai.com)",
+      "mcp__playwright__browser_snapshot",
+      "mcp__playwright__browser_click",
+      "Bash(python3 -c ':*)",
+      "Bash(node -e ':*)",
+      "mcp__knowledge-search__search_knowledge"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",

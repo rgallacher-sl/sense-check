@@ -1,0 +1,236 @@
+- generic [ref=e1]:
+  - region "Cookie preferences.":
+    - button "Set cookie preferences." [ref=e33] [cursor=pointer]:
+      - img [ref=e34]
+  - banner [ref=e40]:
+    - link "Skip to main content" [active] [ref=e41] [cursor=pointer]:
+      - /url: "#skipnav-target"
+    - navigation "Main" [ref=e43]:
+      - generic [ref=e46]:
+        - link "UK Research and Innovation home" [ref=e49] [cursor=pointer]:
+          - /url: /
+          - img "UK Research and Innovation home" [ref=e50]
+        - generic [ref=e76]:
+          - search [ref=e78]:
+            - generic [ref=e79]: Search term
+            - textbox "Search term" [ref=e80]:
+              - /placeholder: Search
+            - button "Search" [ref=e81] [cursor=pointer]:
+              - generic [ref=e82]: Search
+          - navigation "Top level" [ref=e85]:
+            - list [ref=e87]:
+              - listitem [ref=e88]:
+                - link "Apply for funding" [ref=e89] [cursor=pointer]:
+                  - /url: https://www.ukri.org/apply-for-funding/
+              - listitem [ref=e90]:
+                - link "Manage your award" [ref=e91] [cursor=pointer]:
+                  - /url: https://www.ukri.org/manage-your-award/
+              - listitem [ref=e92]:
+                - link "What we do" [ref=e93] [cursor=pointer]:
+                  - /url: https://www.ukri.org/what-we-do/
+              - listitem [ref=e94]:
+                - link "News and events" [ref=e95] [cursor=pointer]:
+                  - /url: https://www.ukri.org/news-and-events/
+              - listitem [ref=e96]:
+                - link "Who we are" [ref=e97] [cursor=pointer]:
+                  - /url: https://www.ukri.org/who-we-are/
+              - listitem [ref=e98]:
+                - link "Our councils" [ref=e99] [cursor=pointer]:
+                  - /url: https://www.ukri.org/councils/
+      - navigation "Secondary" [ref=e105]:
+        - list [ref=e107]:
+          - listitem [ref=e108]:
+            - list [ref=e109]:
+              - listitem [ref=e110]:
+                - link "Funding finder" [ref=e111] [cursor=pointer]:
+                  - /url: https://www.ukri.org/opportunity/
+              - listitem [ref=e112]:
+                - link "Before you apply" [ref=e113] [cursor=pointer]:
+                  - /url: https://www.ukri.org/apply-for-funding/before-you-apply/
+              - listitem [ref=e114]:
+                - link "Develop your application" [ref=e115] [cursor=pointer]:
+                  - /url: https://www.ukri.org/apply-for-funding/develop-your-application/
+              - listitem [ref=e116]:
+                - link "How we make decisions" [ref=e117] [cursor=pointer]:
+                  - /url: https://www.ukri.org/apply-for-funding/how-we-make-decisions/
+              - listitem [ref=e118]:
+                - link "Improving your funding experience" [ref=e119] [cursor=pointer]:
+                  - /url: https://www.ukri.org/apply-for-funding/improving-your-funding-experience/
+              - listitem [ref=e120]:
+                - link "Horizon Europe" [ref=e121] [cursor=pointer]:
+                  - /url: https://www.ukri.org/apply-for-funding/horizon-europe/
+  - main [ref=e124]:
+    - generic [ref=e125]:
+      - generic [ref=e126]: Funding opportunity
+      - 'heading "Funding opportunity: Future Connectivity Hubs Evolution Programme: Invite only" [level=1] [ref=e127]':
+        - generic [ref=e128]: "Funding opportunity:"
+        - text: "Future Connectivity Hubs Evolution Programme: Invite only"
+      - generic [ref=e129]:
+        - generic [ref=e130]:
+          - generic [ref=e133]:
+            - generic [ref=e134]:
+              - term [ref=e135]: "Opportunity status:"
+              - definition [ref=e136]: Open
+            - generic [ref=e137]:
+              - term [ref=e138]: "Funders:"
+              - definition [ref=e139]:
+                - link "Engineering and Physical Sciences Research Council (EPSRC)" [ref=e140] [cursor=pointer]:
+                  - /url: https://www.ukri.org/councils/epsrc/
+            - generic [ref=e141]:
+              - term [ref=e142]: "Funding type:"
+              - definition [ref=e143]: Grant
+            - generic [ref=e144]:
+              - term [ref=e145]: "Total fund:"
+              - definition [ref=e146]: £97,625,000
+            - generic [ref=e147]:
+              - term [ref=e148]: "Publication date:"
+              - definition [ref=e149]: 27 March 2026
+            - generic [ref=e150]:
+              - term [ref=e151]: "Opening date:"
+              - definition [ref=e152]:
+                - time [ref=e153]: 27 March 2026 9:00am UK time
+            - generic [ref=e154]:
+              - term [ref=e155]: "Closing date:"
+              - definition [ref=e156]:
+                - time [ref=e157]: 13 May 2026 4:00pm UK time
+          - generic [ref=e159]:
+            - paragraph [ref=e160]: Apply for funding to enable the UK to be a world-leader in advanced connectivity technologies.
+            - paragraph [ref=e161]: You must be an invited hub organisation to apply for this EPSRC funding.
+            - paragraph [ref=e162]: The Future Connectivity Hubs collectively must address the three objectives and the eight big challenges identified in the scope.
+            - paragraph [ref=e163]: For research grants, the full economic cost (FEC) can be up to £24,725,000 for JOINER, £22,088,000 for CHEDDAR, £22,088,000 for HASC, £22,088,000 for TITAN, £6,638,000 for FTH. EPSRC will fund 80% of the FEC. Funding can be requested for up to three and a half years. This funding is subject to business case approval.
+            - paragraph [ref=e164]: Details of additional funding for doctoral training are stated within the ‘Funding available’ section.
+          - generic [ref=e165]:
+            - button "Open all sections" [ref=e167] [cursor=pointer]:
+              - text: Open all
+              - generic [ref=e168]: sections
+            - heading "Who can apply" [level=2] [ref=e171] [cursor=pointer]:
+              - button "Who can apply" [ref=e172]
+            - heading "What we're looking for" [level=2] [ref=e176] [cursor=pointer]:
+              - button "What we're looking for" [ref=e177]
+            - heading "How to apply" [level=2] [ref=e181] [cursor=pointer]:
+              - button "How to apply" [ref=e182]
+            - heading "How we will assess your application" [level=2] [ref=e186] [cursor=pointer]:
+              - button "How we will assess your application" [ref=e187]
+            - heading "Contact details" [level=2] [ref=e191] [cursor=pointer]:
+              - button "Contact details" [ref=e192]
+            - heading "Additional info" [level=2] [ref=e196] [cursor=pointer]:
+              - button "Additional info" [ref=e197]
+        - complementary [ref=e199]:
+          - generic [ref=e200]:
+            - heading "Print and download options" [level=2] [ref=e201]
+            - list [ref=e202]:
+              - listitem [ref=e203]:
+                - img "icon-printer" [ref=e205]
+                - link "Print this guidance or save as PDF" [ref=e209] [cursor=pointer]:
+                  - /url: javascript:window.print()
+          - generic [ref=e210]:
+            - heading "Guidance on good research" [level=2] [ref=e211]
+            - list [ref=e213]:
+              - listitem [ref=e214]:
+                - link "Good research resource hub" [ref=e215] [cursor=pointer]:
+                  - /url: /manage-your-award/good-research-resource-hub/
+          - generic [ref=e217]:
+            - heading "Subscribe to UKRI emails" [level=2] [ref=e218]
+            - paragraph [ref=e219]: Keep up to date with funding, news and events, and a weekly newsletter.
+            - button "Subscribe to UKRI emails" [ref=e220] [cursor=pointer]: Subscribe
+  - region "Site announcements" [ref=e221]:
+    - paragraph [ref=e225]:
+      - text: "This is the website for UKRI: our seven research councils, Research England and Innovate UK. Let us know if you have"
+      - link "feedback" [ref=e226] [cursor=pointer]:
+        - /url: /feedback/
+      - text: or would like to
+      - link "help improve our online products and services" [ref=e227] [cursor=pointer]:
+        - /url: /user-research/
+      - text: .
+  - contentinfo [ref=e228]:
+    - generic [ref=e229]:
+      - generic [ref=e230]:
+        - generic [ref=e231]:
+          - heading "Our councils" [level=2] [ref=e232]
+          - list [ref=e234]:
+            - listitem [ref=e235]:
+              - link "AHRC" [ref=e236] [cursor=pointer]:
+                - /url: /councils/ahrc/
+            - listitem [ref=e237]:
+              - link "BBSRC" [ref=e238] [cursor=pointer]:
+                - /url: /councils/bbsrc/
+            - listitem [ref=e239]:
+              - link "ESRC" [ref=e240] [cursor=pointer]:
+                - /url: /councils/esrc/
+            - listitem [ref=e241]:
+              - link "EPSRC" [ref=e242] [cursor=pointer]:
+                - /url: /councils/epsrc/
+            - listitem [ref=e243]:
+              - link "Innovate UK" [ref=e244] [cursor=pointer]:
+                - /url: /councils/innovate-uk/
+            - listitem [ref=e245]:
+              - link "MRC" [ref=e246] [cursor=pointer]:
+                - /url: /councils/mrc/
+            - listitem [ref=e247]:
+              - link "NERC" [ref=e248] [cursor=pointer]:
+                - /url: /councils/nerc/
+            - listitem [ref=e249]:
+              - link "Research England" [ref=e250] [cursor=pointer]:
+                - /url: /councils/research-england/
+            - listitem [ref=e251]:
+              - link "STFC" [ref=e252] [cursor=pointer]:
+                - /url: /councils/stfc/
+        - generic [ref=e253]:
+          - heading "Useful links" [level=2] [ref=e254]
+          - list [ref=e256]:
+            - listitem [ref=e257]:
+              - link "Accessibility statement" [ref=e258] [cursor=pointer]:
+                - /url: https://www.ukri.org/who-we-are/accessibility-statement/
+            - listitem [ref=e259]:
+              - link "Contact us" [ref=e260] [cursor=pointer]:
+                - /url: https://www.ukri.org/who-we-are/contact-us/
+            - listitem [ref=e261]:
+              - link "Cymraeg" [ref=e262] [cursor=pointer]:
+                - /url: https://www.ukri.org/who-we-are/amdanom-ni/
+            - listitem [ref=e263]:
+              - link "Freedom of information" [ref=e264] [cursor=pointer]:
+                - /url: https://www.ukri.org/who-we-are/contact-us/freedom-of-information-request/
+            - listitem [ref=e265]:
+              - link "Modern slavery and human trafficking" [ref=e266] [cursor=pointer]:
+                - /url: https://www.ukri.org/who-we-are/policies-standards-and-data/modern-slavery-and-human-trafficking/
+            - listitem [ref=e267]:
+              - 'link "Work for us: jobs and advisory roles" [ref=e268] [cursor=pointer]':
+                - /url: https://www.ukri.org/who-we-are/work-for-us/
+        - generic [ref=e269]:
+          - heading "Connect with us" [level=2] [ref=e270]
+          - list [ref=e272]:
+            - listitem [ref=e273]:
+              - link "UKRI LinkedIn" [ref=e274] [cursor=pointer]:
+                - /url: https://www.linkedin.com/company/uk-research-and-innovation/
+            - listitem [ref=e275]:
+              - link "UKRI for researchers YouTube" [ref=e276] [cursor=pointer]:
+                - /url: https://www.youtube.com/@ukriforresearchers
+            - listitem [ref=e277]:
+              - link "UKRI stories YouTube" [ref=e278] [cursor=pointer]:
+                - /url: https://www.youtube.com/channel/UCkf0YxotdFTrxDKcfTV5tiA
+            - listitem [ref=e279]:
+              - link "UKRI Instagram" [ref=e280] [cursor=pointer]:
+                - /url: https://www.instagram.com/weareukri/
+            - listitem [ref=e281]:
+              - link "UKRI Facebook" [ref=e282] [cursor=pointer]:
+                - /url: https://www.facebook.com/weareUKRI
+            - listitem [ref=e283]:
+              - link "UKRI Medium" [ref=e284] [cursor=pointer]:
+                - /url: https://medium.com/@UKRI
+      - separator [ref=e285]
+      - generic [ref=e287]:
+        - heading "Support links" [level=2] [ref=e288]
+        - generic [ref=e289]: © 2026 Copyright UKRI
+        - list [ref=e291]:
+          - listitem [ref=e292]:
+            - link "Cookie policy" [ref=e293] [cursor=pointer]:
+              - /url: https://www.ukri.org/who-we-are/cookie-policy/
+          - listitem [ref=e294]:
+            - link "Privacy notice" [ref=e295] [cursor=pointer]:
+              - /url: https://www.ukri.org/who-we-are/privacy-notice/
+          - listitem [ref=e296]:
+            - link "Terms of use" [ref=e297] [cursor=pointer]:
+              - /url: https://www.ukri.org/who-we-are/terms-of-use/
+          - listitem [ref=e298]:
+            - link "National Fraud Initiative" [ref=e299] [cursor=pointer]:
+              - /url: https://www.ukri.org/who-we-are/our-involvement-in-the-national-fraud-initiative/
