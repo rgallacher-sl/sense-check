@@ -1,32 +1,32 @@
 #!/usr/bin/env python3
-"""Index knowledge/ files into ChromaDB for semantic search.
+"""Index knowledge/ files into Supabase pgvector via Voyage AI embeddings.
 
 Usage:
     python index.py                   — re-index all knowledge/ files
     python index.py knowledge/foo.md  — re-index a single file
 
-Requires: OPENAI_API_KEY in environment.
+Requires: VOYAGE_API_KEY, SUPABASE_URL, SUPABASE_KEY in .env
 """
 
 import os
 import sys
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 KNOWLEDGE_DIR = REPO_ROOT / "knowledge"
-DB_PATH = Path(__file__).resolve().parent / ".chroma"
+
+load_dotenv(REPO_ROOT / ".env")
 
 
-def _collection():
-    import chromadb
-    from chromadb.utils.embedding_functions import OllamaEmbeddingFunction
+def _clients():
+    import voyageai
+    from supabase import create_client
 
-    client = chromadb.PersistentClient(path=str(DB_PATH))
-    ef = OllamaEmbeddingFunction(
-        model_name="nomic-embed-text",
-        url="http://localhost:11434/api/embeddings",
-    )
-    return client.get_or_create_collection(name="knowledge", embedding_function=ef)
+    vo = voyageai.Client(api_key=os.environ["VOYAGE_API_KEY"])
+    sb = create_client(os.environ["SUPABASE_URL"], os.environ["SUPABASE_KEY"])
+    return vo, sb
 
 
 def _chunk_markdown(content: str):
@@ -56,7 +56,7 @@ def _doc_id(rel_path: str, heading: str) -> str:
     return (rel_path + "#" + heading).replace("\\", "/").replace(" ", "_")
 
 
-def index_file(file_path: Path, collection) -> int:
+def index_file(file_path: Path, vo, sb) -> int:
     rel_path = str(file_path.relative_to(REPO_ROOT)).replace("\\", "/")
     content = file_path.read_text(encoding="utf-8")
     chunks = _chunk_markdown(content)
@@ -64,25 +64,45 @@ def index_file(file_path: Path, collection) -> int:
     if not chunks:
         return 0
 
-    ids = [_doc_id(rel_path, heading) for heading, _ in chunks]
-    documents = [text for _, text in chunks]
-    metadatas = [
-        {"file_path": rel_path, "section": heading, "file_name": file_path.name}
-        for heading, _ in chunks
+    # Prepend source context to each chunk so it's self-describing when retrieved
+    texts = [
+        f"[{rel_path} — {heading}]\n\n{text}"
+        for heading, text in chunks
     ]
 
-    collection.upsert(ids=ids, documents=documents, metadatas=metadatas)
-    return len(chunks)
+    result = vo.embed(texts, model="voyage-3-lite", input_type="document")
+
+    rows = []
+    seen_ids: dict[str, int] = {}
+    for i, (heading, text) in enumerate(chunks):
+        base_id = _doc_id(rel_path, heading)
+        if base_id in seen_ids:
+            seen_ids[base_id] += 1
+            chunk_id = f"{base_id}_{seen_ids[base_id]}"
+        else:
+            seen_ids[base_id] = 0
+            chunk_id = base_id
+        rows.append({
+            "id": chunk_id,
+            "file_path": rel_path,
+            "section": heading,
+            "file_name": file_path.name,
+            "content": text,
+            "embedding": result.embeddings[i],
+        })
+
+    sb.table("knowledge_chunks").upsert(rows).execute()
+    return len(rows)
 
 
 def index_all():
-    col = _collection()
+    vo, sb = _clients()
     files = sorted(KNOWLEDGE_DIR.rglob("*.md"))
     files = [f for f in files if f.name != "INDEX.md"]
 
     total_chunks = 0
     for f in files:
-        n = index_file(f, col)
+        n = index_file(f, vo, sb)
         rel = str(f.relative_to(REPO_ROOT)).replace("\\", "/")
         print(f"  {rel}: {n} chunks")
         total_chunks += n
@@ -95,8 +115,8 @@ if __name__ == "__main__":
         path = Path(sys.argv[1])
         if not path.is_absolute():
             path = REPO_ROOT / path
-        col = _collection()
-        n = index_file(path, col)
+        vo, sb = _clients()
+        n = index_file(path, vo, sb)
         print(f"Indexed {n} chunks from {path.relative_to(REPO_ROOT)}")
     else:
         index_all()

@@ -96,7 +96,11 @@
       "mcp__playwright__browser_click",
       "Bash(python3 -c ':*)",
       "Bash(node -e ':*)",
-      "mcp__knowledge-search__search_knowledge"
+      "mcp__knowledge-search__search_knowledge",
+      "mcp__knowledge-search__list_knowledge_topics",
+      "Bash(git -C \"c:/Users/Ryan/Documents/GitHub/rg-design-system\" log --all --full-history --oneline -- \"references/source-weighting.md\")",
+      "Bash(git -C \"c:/Users/Ryan/Documents/GitHub/sense-check\" log --all --full-history --oneline -- \"references/source-weighting.md\")",
+      "Bash(git -C \"c:/Users/Ryan/Documents/GitHub/agentic-dev-boilerplate\" show 38fa7df:references/source-weighting.md)"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",
