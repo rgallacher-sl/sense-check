@@ -1,4 +1,4 @@
-# agentic-dev-boilerplate
+# sense-check
 
 ## Skills
 
@@ -64,6 +64,7 @@ Supporting checklists — load alongside the relevant skill when you need concre
 | [model-configuration-heuristics](references/model-configuration-heuristics.md) | `system-design`, `api-and-interface-design` — temperature by task type, system prompt ordering rules |
 | [tool-design-checklist](references/tool-design-checklist.md) | `api-and-interface-design` — checklist for well-formed agent tool definitions |
 | [writing-approach](knowledge/communication/writing-approach.md) | `frontend-ui-engineering`, `rg-ui-standards` — drafting emails, pitches, proposals, or any written output in Ryan's voice; for public sector UI microcopy load GOV.UK style files instead |
+| [source-weighting](references/source-weighting.md) | Always — governs how to weight skills, knowledge base, and training knowledge when forming any opinion or recommendation |
 
 ## Hooks
 
@@ -148,7 +149,9 @@ When new information, documentation, or research arrives — use this table to d
 
 - **Security by default:** When writing code that handles user input, authentication, authorization, APIs, or data storage, apply OWASP Top 10 considerations proactively — don't wait to be asked.
 
-- **Source hierarchy — opinion and recommendation tasks:** When forming any view or recommendation, treat curated repo sources (skills/, references/, knowledge/) as the primary layer — consult them before drawing conclusions. Do not treat them as a ceiling: your full training knowledge remains in scope and should be used to fill gaps, extend reasoning, and make cross-domain connections. Cross-domain borrowing is valuable when same-domain material does not adequately cover the case; it is a liability when it substitutes for suitable material that is already available. For mechanical execution tasks (renaming, formatting, running commands, following a clear spec) this hierarchy does not apply. When a recommendation draws on multiple layers, be explicit about which layer each part came from.
+- **Source hierarchy:** Curated sources surface trusted material the model might otherwise miss — check them first so the right material is in play, then use whichever combination of curated and training knowledge gives the best answer. Be honest about citations. See [source-weighting](references/source-weighting.md).
+
+- **Citations:** Cite sources read in this session specifically. If training knowledge comes from a named source you're confident about, name it. If vague, flag it ("I believe this comes from X but haven't verified"). If unknown, label it as training knowledge without citing. A wrong citation is worse than none.
 
 - **Evaluate before creating context:** Before writing any new knowledge file, skill, or reference, run the [context-eval](skills/context-eval/SKILL.md) skill and state the verdict. Do not create the file until the verdict is WRITE.
 
