@@ -92,6 +92,17 @@ Load this file first. Identify which files are relevant to your task, then read 
 
 ---
 
+## software-requirements
+
+- [rml-framework.md](software-requirements/rml-framework.md) — RML overview: what it is, the OPSD four-category framework (Objectives/People/Systems/Data), bounding models, and why it differs from UML
+- [rml-objectives-models.md](software-requirements/rml-objectives-models.md) — Business Objectives Model, Objective Chain, KPIM, Feature Tree, Requirements Mapping Matrix — templates, when to use, when not to use, common mistakes
+- [rml-people-models.md](software-requirements/rml-people-models.md) — Org Chart, Process Flow, Use Case, Roles and Permissions Matrix — templates, when to use, when not to use, common mistakes
+- [rml-systems-models.md](software-requirements/rml-systems-models.md) — Ecosystem Map, System Flow, UI Flow, Display-Action-Response, Decision Table, Decision Tree, System Interface Table — templates, when to use, when not to use, common mistakes
+- [rml-data-models.md](software-requirements/rml-data-models.md) — Business Data Diagram, Data Flow Diagram, Data Dictionary, State Table, State Diagram, Report Table — templates, when to use, when not to use, common mistakes
+- [rml-model-selection.md](software-requirements/rml-model-selection.md) — Which RML model to use by project phase (Envision/Plan/Develop/Launch/Measure) and project type (greenfield, COTS, enhancement, UI-heavy, workflow, mobile, analytics, etc.)
+
+---
+
 ## use-cases
 
 - [document-analysis.md](use-cases/document-analysis.md) — Use case intent, privacy tradeoffs for document ingestion, legal position, risks (transmission, interpretation, injection, storage, reliance), and design requirements
