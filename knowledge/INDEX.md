@@ -33,6 +33,10 @@ Load this file first. Identify which files are relevant to your task, then read 
 
 ## communication
 
+- [diagram-selection.md](communication/diagram-selection.md) — What diagram to use for a given communication intent — decision framework mapping question type (when/how/what/where/which/why) to diagram family and specific type
+- [diagram-recipes.md](communication/diagram-recipes.md) — How to build each of the 12 core diagram types (Flow, Gantt, Journey, Swim Lane, Block, Concept, Hierarchy, Schematic, Continuum, Quadrant, Sign, Venn) — ingredients, steps, variants
+- [visual-thinking-framework.md](communication/visual-thinking-framework.md) — UST model (Understanding/Synthesising/Translating), four-type visual communication spectrum (literal/metaphorical/diagrammatic/conceptual), entities/relationships/spaces lenses for conceptual sketching
+- [visual-metaphor-library.md](communication/visual-metaphor-library.md) — 60+ visual metaphors by category (nature, human, objects/systems) with symbolic meanings and sketching tips — concept-to-metaphor lookup
 - [capitalisation-and-abbreviations.md](communication/capitalisation-and-abbreviations.md) — Sentence case rules, when to capitalise proper nouns and job titles, abbreviation and acronym conventions
 - [message-techniques.md](communication/message-techniques.md) — Professional pushback techniques: framing limitations as quality standards, surfacing unconsidered factors, mirroring your process, using scale to justify boundaries
 - [numbers-dates-and-formatting.md](communication/numbers-dates-and-formatting.md) — Number formatting rules, date and time conventions, currency and measurement standards
@@ -49,6 +53,7 @@ Load this file first. Identify which files are relevant to your task, then read 
 ## facilitation
 
 - [workshop-tactics/index.md](facilitation/workshop-tactics/index.md) — Curated workshop tactics deck organised by purpose with pre-sequenced sessions and individual tactics including duration, prerequisites, and steps
+- [visual-facilitation-patterns.md](facilitation/visual-facilitation-patterns.md) — Visual canvas and sketch patterns for product/strategy facilitation: Empathy Map, Journey Map, Value Proposition Canvas, SWAM, PESTLE, Experience Canvas, Team Purpose Map, Build-a-Bridge, Goal Barriers, Superhero Booth, Concept Modeling — sections and facilitation steps
 
 ---
 
