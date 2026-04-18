@@ -1,0 +1,72 @@
+- generic [ref=e3]:
+  - main [ref=e5]:
+    - generic [ref=e7]:
+      - generic [ref=e8]:
+        - button "Remount component" [ref=e9] [cursor=pointer]:
+          - img [ref=e10]
+        - button "Zoom in" [ref=e12] [cursor=pointer]:
+          - img [ref=e13]
+        - button "Zoom out" [ref=e16] [cursor=pointer]:
+          - img [ref=e17]
+        - button "Reset zoom" [ref=e20] [cursor=pointer]:
+          - img [ref=e21]
+        - button "Apply a grid to the preview" [ref=e24] [cursor=pointer]:
+          - img [ref=e25]
+        - button "Change the size of the preview" [ref=e28] [cursor=pointer]:
+          - img [ref=e29]
+        - button "Enable measure" [ref=e33] [cursor=pointer]:
+          - img [ref=e34]
+        - button "Apply outlines to the preview" [ref=e37] [cursor=pointer]:
+          - img [ref=e38]
+        - button "Vision simulator" [ref=e41] [cursor=pointer]:
+          - img [ref=e42]
+        - generic:
+          - img
+      - generic [ref=e46]:
+        - button "Go full screen" [ref=e47] [cursor=pointer]:
+          - img [ref=e48]
+        - link "Open canvas in new tab" [ref=e50] [cursor=pointer]:
+          - /url: iframe.html?id=components-buttongroup--default
+          - img [ref=e51]
+        - button "Copy canvas link" [ref=e54] [cursor=pointer]:
+          - img [ref=e55]
+    - generic [ref=e59]:
+      - progressbar "Content is loading..." [ref=e61]
+      - generic [ref=e62]:
+        - link "Skip to sidebar" [ref=e63] [cursor=pointer]:
+          - /url: "#components-buttongroup--default"
+        - iframe [ref=e64]:
+          
+  - navigation [ref=e67]:
+    - generic [ref=e71]:
+      - generic [ref=e72]:
+        - link "Skip to canvas" [ref=e73] [cursor=pointer]:
+          - /url: "#storybook-preview-wrapper"
+        - link "Storybook" [ref=e75] [cursor=pointer]:
+          - /url: ./
+          - img "Storybook" [ref=e76]
+        - button "Shortcuts" [ref=e82] [cursor=pointer]:
+          - img [ref=e83]
+      - generic [ref=e86]: Search for components
+      - generic [ref=e87]:
+        - combobox "Search for components" [ref=e88]:
+          - generic:
+            - img
+          - searchbox "Search for components" [ref=e89]
+          - code: ⌃ K
+        - button [ref=e91] [cursor=pointer]:
+          - img [ref=e92]
+  - generic [ref=e120]:
+    - tablist [ref=e122]:
+      - tab "Controls" [ref=e123] [cursor=pointer]:
+        - generic [ref=e126]: Controls
+      - tab "Actions" [ref=e127] [cursor=pointer]:
+        - generic [ref=e130]: Actions
+      - tab "Code" [ref=e131] [cursor=pointer]
+      - tab "Accessibility" [ref=e132] [cursor=pointer]:
+        - generic [ref=e135]: Accessibility
+    - generic [ref=e138]:
+      - button "Change addon orientation [alt D]" [ref=e139] [cursor=pointer]:
+        - img [ref=e140]
+      - button "Hide addons [alt A]" [ref=e143] [cursor=pointer]:
+        - img [ref=e144]

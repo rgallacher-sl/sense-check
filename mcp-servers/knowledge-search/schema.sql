@@ -15,6 +15,10 @@ CREATE TABLE IF NOT EXISTS knowledge_chunks (
 CREATE INDEX IF NOT EXISTS knowledge_chunks_embedding_idx
   ON knowledge_chunks USING ivfflat (embedding vector_cosine_ops);
 
+-- Block anonymous access. The MCP server uses the service role key, which
+-- bypasses RLS — no policies needed. Anon key holders are denied all access.
+ALTER TABLE knowledge_chunks ENABLE ROW LEVEL SECURITY;
+
 -- Similarity search function called by the MCP server.
 CREATE OR REPLACE FUNCTION match_knowledge_chunks(
   query_embedding vector(512),

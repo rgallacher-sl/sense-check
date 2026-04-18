@@ -1,0 +1,129 @@
+- generic [ref=e3]:
+  - main [ref=e5]:
+    - generic [ref=e7]:
+      - generic [ref=e8]:
+        - button "Remount component" [ref=e9] [cursor=pointer]:
+          - img [ref=e10]
+        - button "Zoom in" [ref=e12] [cursor=pointer]:
+          - img [ref=e13]
+        - button "Zoom out" [ref=e16] [cursor=pointer]:
+          - img [ref=e17]
+        - button "Reset zoom" [ref=e20] [cursor=pointer]:
+          - img [ref=e21]
+        - button "Apply a grid to the preview" [ref=e24] [cursor=pointer]:
+          - img [ref=e25]
+        - button "Change the size of the preview" [ref=e28] [cursor=pointer]:
+          - img [ref=e29]
+        - button "Enable measure" [ref=e33] [cursor=pointer]:
+          - img [ref=e34]
+        - button "Apply outlines to the preview" [ref=e37] [cursor=pointer]:
+          - img [ref=e38]
+        - button "Vision simulator" [ref=e41] [cursor=pointer]:
+          - img [ref=e42]
+        - generic:
+          - img
+      - generic [ref=e46]:
+        - button "Go full screen" [ref=e47] [cursor=pointer]:
+          - img [ref=e48]
+        - link "Open canvas in new tab" [ref=e50] [cursor=pointer]:
+          - /url: iframe.html?id=components-buttongroup--default
+          - img [ref=e51]
+        - button "Copy canvas link" [ref=e54] [cursor=pointer]:
+          - img [ref=e55]
+    - generic [ref=e59]:
+      - progressbar "Content is loading..." [ref=e61]
+      - generic [ref=e62]:
+        - link "Skip to sidebar" [ref=e63] [cursor=pointer]:
+          - /url: "#components-buttongroup--default"
+        - iframe [ref=e64]:
+          
+  - navigation [ref=e67]:
+    - generic [ref=e71]:
+      - generic [ref=e72]:
+        - link "Skip to canvas" [ref=e73] [cursor=pointer]:
+          - /url: "#storybook-preview-wrapper"
+        - link "Storybook" [ref=e75] [cursor=pointer]:
+          - /url: ./
+          - img "Storybook" [ref=e76]
+        - button "Shortcuts" [ref=e82] [cursor=pointer]:
+          - img [ref=e83]
+      - generic [ref=e86]: Search for components
+      - generic [ref=e87]:
+        - combobox "Search for components" [ref=e88]:
+          - generic:
+            - img
+          - searchbox "Search for components" [ref=e89]
+          - code: ⌃ K
+          - button "Tag filters" [ref=e93] [cursor=pointer]:
+            - img [ref=e94]
+        - button [ref=e97] [cursor=pointer]:
+          - img [ref=e98]
+      - generic [ref=e104]:
+        - img
+        - generic [ref=e105]:
+          - button "Components" [expanded] [ref=e106] [cursor=pointer]:
+            - img [ref=e108]
+            - text: Components
+          - button "Collapse" [ref=e110] [cursor=pointer]:
+            - img [ref=e111]
+        - button "Button" [ref=e114] [cursor=pointer]:
+          - generic [ref=e115]:
+            - img [ref=e117]
+            - img [ref=e119]
+          - text: Button
+        - button "ButtonGroup" [expanded] [ref=e122] [cursor=pointer]:
+          - generic [ref=e123]:
+            - img [ref=e125]
+            - img [ref=e127]
+          - text: ButtonGroup
+        - link "Docs" [ref=e130] [cursor=pointer]:
+          - /url: /?path=/docs/components-buttongroup--docs
+          - img [ref=e132]
+          - text: Docs
+        - generic [ref=e134]:
+          - link "Default" [ref=e135] [cursor=pointer]:
+            - /url: /?path=/story/components-buttongroup--default
+            - img [ref=e137]
+            - text: Default
+          - link "Skip to canvas" [ref=e139] [cursor=pointer]:
+            - /url: "#storybook-preview-wrapper"
+        - button "Input" [ref=e141] [cursor=pointer]:
+          - generic [ref=e142]:
+            - img [ref=e144]
+            - img [ref=e146]
+          - text: Input
+        - button "Label" [ref=e149] [cursor=pointer]:
+          - generic [ref=e150]:
+            - img [ref=e152]
+            - img [ref=e154]
+          - text: Label
+        - generic [ref=e156]:
+          - button "Foundations" [expanded] [ref=e157] [cursor=pointer]:
+            - img [ref=e159]
+            - text: Foundations
+          - button "Collapse" [ref=e161] [cursor=pointer]:
+            - img [ref=e162]
+        - button "Colour" [ref=e165] [cursor=pointer]:
+          - generic [ref=e166]:
+            - img [ref=e168]
+            - img [ref=e170]
+          - text: Colour
+        - button "Typography" [ref=e173] [cursor=pointer]:
+          - generic [ref=e174]:
+            - img [ref=e176]
+            - img [ref=e178]
+          - text: Typography
+  - generic [ref=e184]:
+    - tablist [ref=e186]:
+      - tab "Controls" [ref=e187] [cursor=pointer]:
+        - generic [ref=e190]: Controls
+      - tab "Actions" [ref=e191] [cursor=pointer]:
+        - generic [ref=e194]: Actions
+      - tab "Code" [ref=e195] [cursor=pointer]
+      - tab "Accessibility" [ref=e196] [cursor=pointer]:
+        - generic [ref=e199]: Accessibility
+    - generic [ref=e202]:
+      - button "Change addon orientation [alt D]" [ref=e203] [cursor=pointer]:
+        - img [ref=e204]
+      - button "Hide addons [alt A]" [ref=e207] [cursor=pointer]:
+        - img [ref=e208]

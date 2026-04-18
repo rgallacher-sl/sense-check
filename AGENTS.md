@@ -136,6 +136,7 @@ When new information, documentation, or research arrives — use this table to d
 | Project story / session journal | `project-story/` | Auto-generated — do not edit manually |
 | Reusable AI workflow playbooks | `playbooks/` in the sense-check repo | Always write here regardless of which repo you're working in — path is `playbooks/` when inside sense-check, `sense-check/playbooks/` when referenced from another repo |
 | Research or external articles | `references/` | Summarise key points and relevance — don't just link |
+| Sketch files and behaviour briefs | `sketches/` | Excalidraw `.excalidraw` files + `.md` briefs — read by sketch MCP server or directly by any agent. `brief.md` = project-wide context; `sketch-name.md` = sketch-specific notes |
 | Sensitive config, secrets, env vars | `.env` (never committed) | See `protect-sensitive.py` hook |
 
 **Rules:**
