@@ -27,97 +27,13 @@ After obtaining design context and screenshot:
 
 ## Generating Code Connect Mappings
 
-Code Connect links Figma components to codebase components. When set up correctly, `get_design_context` returns actual component imports and props instead of generic React + Tailwind output.
-
-### Two approaches
-
-**MCP-based (quick, no code files)**
+Code Connect links Figma components to codebase components, improving `get_design_context` output quality.
 
 1. Run `get_code_connect_suggestions` — detects candidate mappings between Figma nodes and code components.
 2. Review suggestions.
 3. Run `send_code_connect_mappings` to confirm.
 4. Alternatively use `add_code_connect_map` to add individual mappings manually.
 5. Use `get_code_connect_map` to inspect existing mappings (returns `codeConnectSrc` and `codeConnectName` per node).
-
-Limitations: no prop mapping, no variant-to-prop translation. Good for quick wins; use CLI approach for full fidelity.
-
-**CLI-based (full prop mapping, recommended for design systems)**
-
-Install the package:
-```bash
-npm install --save-dev @figma/code-connect
-```
-
-Create `figma.config.ts` at the repo root:
-```ts
-import { defineConfig } from '@figma/code-connect'
-
-export default defineConfig({
-  // Figma file URL (without node-id)
-  figmaFileUrl: 'https://www.figma.com/design/YOUR_FILE_KEY/...',
-})
-```
-
-Create a `.figma.tsx` file per component (or colocate inside the component file):
-```tsx
-import figma from '@figma/code-connect'
-import { Button } from './Button'
-
-figma.connect(Button, 'https://www.figma.com/design/FILE_KEY/...?node-id=NODE_ID', {
-  props: {
-    // Map Figma variant property → code prop
-    variant: figma.enum('Variant', {
-      Primary: 'primary',
-      Secondary: 'secondary',
-      Destructive: 'destructive',
-    }),
-    size: figma.enum('Size', {
-      Small: 'sm',
-      Medium: 'md',
-      Large: 'lg',
-    }),
-    disabled: figma.boolean('Disabled'),
-    label: figma.string('Label'),
-    // Nested Figma components → children
-    icon: figma.children('Icon'),
-  },
-  example: ({ variant, size, disabled, label }) => (
-    <Button variant={variant} size={size} disabled={disabled}>{label}</Button>
-  ),
-})
-```
-
-Publish to Figma:
-```bash
-npx figma connect publish
-```
-
-Unpublish if needed:
-```bash
-npx figma connect unpublish
-```
-
-### Prop mapping helpers
-
-| Helper | Maps |
-|--------|------|
-| `figma.enum('Property', { FigmaValue: codeValue })` | Figma variant property → string union prop |
-| `figma.boolean('Property')` | Figma boolean property → boolean prop |
-| `figma.boolean('Property', { true: A, false: B })` | Figma boolean → mapped values |
-| `figma.string('Property')` | Figma text layer or string property → string prop |
-| `figma.children('LayerName')` | Nested Figma component → React children or slot |
-| `figma.instance('PropertyName')` | Figma instance-swap property → component prop |
-| `figma.nestedProps('LayerName', { ... })` | Props from a nested layer |
-
-### What Code Connect affects
-
-- **Dev Mode**: shows mapped component snippet instead of CSS/specs
-- **MCP `get_design_context`**: returns the `figma.connect` example snippet, imports, and props — agents use this directly
-- **`search_design_system`**: results include Code Connect metadata when available
-
-### Setup cost
-
-One `.figma.tsx` file per component. For a design system, set up Code Connect on the most-used primitives first (Button, Input, Card, Typography, Stack/Layout). Rarely-used components can fall back to the MCP mapping approach.
 
 ## Generating Design System Rules
 

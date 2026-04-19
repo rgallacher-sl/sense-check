@@ -33,39 +33,6 @@ Order system prompt content as follows:
 
 **Why:** Models attend more strongly to the beginning and end of the context (primacy and recency effects). Critical instructions placed only in the middle are less reliably followed.
 
-## System prompt altitude
-
-System prompts require calibration at the right altitude — a Goldilocks zone between two failure modes:
-
-- **Too brittle** — hardcoded if-else logic, exhaustive edge-case handling. Fragile: any scenario not anticipated breaks. High maintenance burden.
-- **Too vague** — high-level guidance only ("be helpful", "use good judgment"). Agent lacks concrete behavioral signals and drifts.
-
-**Target:** balance specificity (guides behavior reliably) with flexibility (provides strong heuristics, not scripts).
-
-**Rules:**
-- Start with the minimal prompt that works using the model you will actually deploy. Do not prototype on a more capable model and assume the minimal prompt transfers — a leaner model requires more explicit guidance for the same reliability.
-- Add instructions based on observed failure modes, not anticipated ones — except for security and safety guardrails, which must be specified proactively. The cost of a safety gap in production outweighs the cost of an extra instruction.
-- Each non-safety instruction added should close a specific observed gap.
-
-## System prompt structural sections
-
-Use XML tags or Markdown headers to separate concerns. Recommended sections:
-
-```
-<background_information> or ## Background
-<instructions> or ## Instructions
-## Tool guidance
-## Output format
-## Examples
-## Edge cases
-```
-
-This lets the model locate and attend to the right section rather than parsing a wall of prose. Consistent structure also makes prompts easier to maintain and diff.
-
-## Few-shot examples principle
-
-Provide **diverse and canonical** examples that illustrate expected behavior — not exhaustive lists of edge cases. Examples are the "pictures worth a thousand words" for an LLM. Three well-chosen examples covering distinct cases outperform twenty examples clustering around similar scenarios.
-
 ## Additional configuration notes
 
 - Top-P and Top-K rarely need manual tuning — model defaults are acceptable for most agent tasks

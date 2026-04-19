@@ -15,14 +15,15 @@ Curated sources exist to surface trusted material that training knowledge might 
 ## What to check in this repo
 
 1. **Skills and references** — load on trigger per the AGENTS.md tables before stating a view in that domain
-2. **knowledge/** — call `search_knowledge` before forming any opinion; it surfaces cross-domain material that wouldn't fire from training knowledge alone. If the MCP tool is unavailable, fall back to `knowledge/INDEX.md`: load it, identify relevant files, read only those
-3. **Training knowledge** — always in scope; fills gaps, extends reasoning, enables cross-domain connections; never blocked by the layers above
+2. **knowledge/** — if this repo has a knowledge corpus, search it before forming any opinion (see AGENTS.md for how)
+3. **External named authorities** — if AGENTS.md designates specific external sources (design systems, standards bodies), consult them for decisions in that domain before drawing on training knowledge
+4. **Training knowledge** — always in scope; fills gaps, extends reasoning, enables cross-domain connections; never blocked by the layers above
 
 ---
 
 ## Honesty and citations
 
-- If you've read a source in this session, cite it specifically — file path and section heading from the knowledge base
+- If you've read a source in this session, cite it specifically — file, section, or named pattern
 - If you're confident where training knowledge comes from (e.g. a named framework or author), say so
 - If you're vague on the source, flag it: "I believe this comes from X but haven't verified"
 - If you have no idea, don't guess — label it as training knowledge and leave it uncited

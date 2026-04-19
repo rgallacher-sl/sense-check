@@ -96,8 +96,8 @@
           },
           {
             "type": "command",
-            "command": "python3 .claude/hooks/reindex-on-write.py 2>/dev/null || python .claude/hooks/reindex-on-write.py",
-            "timeout": 30
+            "command": "python3 .claude/hooks/spec-front-matter-check.py 2>/dev/null || python .claude/hooks/spec-front-matter-check.py",
+            "timeout": 10
           }
         ]
       }

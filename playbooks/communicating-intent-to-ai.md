@@ -14,6 +14,8 @@ How to communicate with AI models effectively. Complements [prompting-workflow.m
 
 That's the whole problem. Every failure to communicate intent to an AI traces back to this mismatch — most often to pictures (reaching for a diagram instead of stating what it means) or to implication (relying on the model to infer what was never said).
 
+**The compression/expansion asymmetry:** humans compress meaning into visuals and implications; AI expands prompts into outputs. A small ambiguity in input produces large variation in output. This is why vague briefs produce inconsistent results — it's not randomness, it's the model filling underspecified space with training defaults.
+
 ---
 
 ## The Communication Hierarchy
@@ -72,6 +74,19 @@ Visuals are valid inputs. How useful they are depends on what the model can read
 **For prototyping and ideation:** rough sketches are valid. The model fills UI gaps with reasonable defaults — patterns it's seen in training. Wrong assumptions get caught when you run the output. Speed of input beats precision of input here.
 
 **For architecture and system design:** visuals are primarily thinking tools. Drawing forces decisions. The output of that thinking — the decisions themselves — is what you send the model, stated as words.
+
+**Prose effectiveness by task type:**
+
+| Task | Prose effectiveness |
+|------|-------------------|
+| Define goal or intent | High |
+| Define content | High |
+| Define constraints | High |
+| Define layout concept | Medium |
+| Define exact layout | Low |
+| Refine a design | Very low |
+
+Prose works for the semantic layer (what, why, constraints). It breaks at the spatial layer (where, how big, relative to what). For anything in the bottom half of this table, use a visual input and annotate it — don't describe it.
 
 **The transfer step:** when converting a picture to words, describe what the picture *decided*, not what it *shows*.
 
@@ -194,3 +209,5 @@ Everything resets between sessions unless explicitly stored.
 | Repeated instructions | Promote to persistent context — don't restate each session |
 
 The highest-ROI habit: when you find yourself re-explaining something for the second time, write it into a persistent file instead.
+
+**Why this matters beyond convenience:** the model doesn't converge across turns the way a human collaborator does. A human builds continuity; the model re-samples from the input each time. Persistent context files (AGENTS.md, brief.md) are the engineered substitute — they hold the goal state externally so the model doesn't drift between sessions.

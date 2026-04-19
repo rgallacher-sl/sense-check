@@ -112,6 +112,41 @@ Prefer targeted reads (specific file + line range) over broad ones. When a task 
 **MCP servers**
 Model Context Protocol servers extend what the agent can connect to — databases, APIs, internal tools — without shell commands. Add project-specific MCP servers to `.claude/settings.json` under `mcpServers` when you need the agent to query live data directly.
 
+## Thinking lenses
+
+Only apply when the task matches a trigger below — skip entirely for routine execution, simple questions, and tasks with a clear standard response.
+
+When triggered, load `references/thinking-lenses.md` and apply every relevant lens — there will often be more than one. Integrate into your response; only surface a lens explicitly when it changes the answer or reveals something Ryan needs to see. Missing a relevant lens is the failure mode.
+
+Triggers (what/whether phase only — before direction is set):
+- Decision / should I / choose between → honest trade-offs lens
+- Strategy / planning / roadmap → pre-mortem lens
+- Architecture / novel system → unknown unknowns lens
+- Brainstorm / generate options → divergence lens (5 genuinely different approaches)
+- Strong stated preference → disconfirmation lens
+- Build / create / add / design with no prior context establishing goal → divergence lens
+
+---
+
+## Session case studies
+
+At the end of any session where meaningful steering occurred — the user redirected you, you tried a significantly different approach after an initial attempt, or direction changed mid-session — write a case study to `sense-check/examples/[slug].md` using the session topic as the slug.
+
+A session warrants a case study if: the user corrected direction 2+ times, OR you tried a substantially different approach after an initial attempt.
+
+Routine execution sessions do not warrant a case study.
+
+```
+Problem type: [one line, searchable — describes the class of problem, not the specific instance]
+Session length / steering effort: [e.g. "~30 min, 3 corrections"]
+Prompts that didn't work: [what was tried first and why it missed — be specific]
+What steering was needed: [the pivot or correction that changed things — the non-obvious part]
+Prompt that worked: [exact wording or structure, paste-ready for next time]
+What to watch for: [what would have gone wrong without the steering]
+```
+
+---
+
 ## Knowledge Base
 
 All files in `knowledge/` are retrieved at runtime by an AI model answering user queries. They are not human documentation. **Before writing or editing any file in `knowledge/`, load [knowledge-formatting](skills/knowledge-formatting/SKILL.md) and [knowledge-corpus-management](references/knowledge-corpus-management.md) and apply both.** Write for agent consumption: declarative statements, searchable headers, one topic per chunk, no narrative prose.
@@ -137,6 +172,7 @@ When new information, documentation, or research arrives — use this table to d
 | Reusable AI workflow playbooks | `playbooks/` in the sense-check repo | Always write here regardless of which repo you're working in — path is `playbooks/` when inside sense-check, `sense-check/playbooks/` when referenced from another repo |
 | Research or external articles | `references/` | Summarise key points and relevance — don't just link |
 | Sketch files and behaviour briefs | `sketches/` | Excalidraw `.excalidraw` files + `.md` briefs — read by sketch MCP server or directly by any agent. `brief.md` = project-wide context; `sketch-name.md` = sketch-specific notes |
+| Session case studies | `examples/` | Agent-readable case studies — problem type, steering that was needed, prompt that worked. Retrieved by knowledge-search. Do not write narrative; write for retrieval. |
 | Sensitive config, secrets, env vars | `.env` (never committed) | See `protect-sensitive.py` hook |
 
 **Rules:**

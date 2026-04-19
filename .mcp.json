@@ -5,10 +5,6 @@
       "args": ["mcp-servers/sketch/server.py"],
       "env": { "SKETCHES_DIR": "./sketches" }
     },
-    "knowledge-search": {
-      "command": "python",
-      "args": ["mcp-servers/knowledge-search/server.py"]
-    },
     "context7": {
       "command": "npx",
       "args": ["-y", "@upstash/context7-mcp"]

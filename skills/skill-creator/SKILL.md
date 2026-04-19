@@ -257,31 +257,6 @@ Instruct the agent to validate its own work before moving on: do the work → ru
 
 For batch or destructive operations: have the agent create an intermediate plan in a structured format, validate it against a source of truth, then execute. The key ingredient is a validation script that checks the plan against the source of truth before any destructive action runs — errors should give the agent enough information to self-correct.
 
-### Intent variable materialisation
-
-For skills that branch on user intent, instruct the model to assign named variables before the first branch point. This forces explicit disambiguation rather than letting the model slide into a guess:
-
-```markdown
-Before doing anything, extract and store:
-- `TOPIC = [what the user wants to learn about]`
-- `QUERY_TYPE = [RECOMMENDATIONS | NEWS | HOW-TO | GENERAL]`
-- `TARGET = [specific tool or audience, or "unknown"]`
-
-Then branch: if QUERY_TYPE = RECOMMENDATIONS, search for specific names...
-```
-
-Without the variable assignment step, the model tends to pick a path implicitly and stay on it even when the user's intent was ambiguous. Named variables also make the branch conditions readable when you audit or update the skill later.
-
-### Self-check before output
-
-For skills where the output must faithfully reflect input content (research synthesis, transcription, summarisation), add an explicit verification step before the agent displays results:
-
-```markdown
-Before displaying: re-read your summary. Does it reflect what the sources actually said, or what you already knew about the topic? If you catch yourself projecting prior knowledge, rewrite the relevant section.
-```
-
-This is most valuable when the model is synthesising external content — without it, the model defaults to confirming its priors rather than reporting what it found.
-
 ---
 
 ## Anti-Patterns

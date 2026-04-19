@@ -16,6 +16,7 @@ from dotenv import load_dotenv
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 KNOWLEDGE_DIR = REPO_ROOT / "knowledge"
+EXAMPLES_DIR = REPO_ROOT / "examples"
 
 load_dotenv(REPO_ROOT / ".env")
 
@@ -97,8 +98,13 @@ def index_file(file_path: Path, vo, sb) -> int:
 
 def index_all():
     vo, sb = _clients()
-    files = sorted(KNOWLEDGE_DIR.rglob("*.md"))
-    files = [f for f in files if f.name != "INDEX.md"]
+
+    knowledge_files = sorted(KNOWLEDGE_DIR.rglob("*.md"))
+    knowledge_files = [f for f in knowledge_files if f.name != "INDEX.md"]
+
+    examples_files = sorted(EXAMPLES_DIR.rglob("*.md")) if EXAMPLES_DIR.exists() else []
+
+    files = knowledge_files + examples_files
 
     total_chunks = 0
     for f in files:

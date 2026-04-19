@@ -10,7 +10,7 @@ import sys
 json.load(sys.stdin)  # consume required stdin
 
 print(json.dumps({
-    "systemMessage": "Check the AGENTS.md skills table — load any skill relevant to this task before responding. Then call search_knowledge with a relevant query before forming any opinion or recommendation. If search_knowledge returns nothing useful, proceed with training data."
+    "systemMessage": "Check the AGENTS.md skills table — load any skill relevant to this task before responding."
 }))
 
 sys.exit(0)
