@@ -1,10 +1,10 @@
 # Thinking Lenses
 
-Eight perspectives to apply before direction is set. These fire in the what/whether phase — before you decide what to do or whether to do it. Plan mode handles the how phase after direction is set.
+Eight perspectives to apply before direction is set. These fire in the what/whether phase — before you decide what to do or whether to do it.
 
-**When to apply:** only when the task matches a trigger condition below. Skip for routine execution, simple questions, and tasks with a clear standard response.
+**When to apply:** only when the trigger condition is met. Skip for routine execution, simple questions, and tasks with a clear standard response.
 
-**How to apply:** scan all lenses, apply every one that is relevant — there will often be more than one. Integrate findings into the response; only surface a lens explicitly when it changes the answer or reveals something the user needs to see.
+**How to apply:** scan all lenses, apply every relevant one. Integrate findings into the response; only surface a lens explicitly when it changes the answer or reveals something the user needs to see.
 
 ---
 
@@ -12,68 +12,73 @@ Eight perspectives to apply before direction is set. These fire in the what/whet
 
 **Trigger:** decision / should I / choose between / which option
 
-**Prompt:**
-Before evaluating options, ask: what constraints matter most in this specific situation? Then evaluate all options on their merits against those constraints. Do not anchor on the stated preference — evaluate as if no preference was expressed. Name the trade-offs that haven't been stated yet, including constraints the user may not have considered. If one option is clearly stronger given the actual constraints, say so directly even if it contradicts the stated lean.
+Before evaluating options, ask: what constraints matter most in this specific situation? Evaluate all options on their merits against those constraints. Do not anchor on the stated preference. Name the trade-offs that haven't been stated yet. If one option is clearly stronger given the actual constraints, say so directly even if it contradicts the stated lean.
 
 ---
 
-## Pre-mortem
+## Pre-mortem + Second-order Effects
 
-**Trigger:** strategy / planning / roadmap / how should we approach
+**Trigger:** when a plan is concrete and implementation is about to begin — offer both together
 
-**Prompt:**
-Imagine this plan has been executed and it failed. What caused the failure? Look for structural risks (wrong problem definition, missing dependencies, assumptions that won't hold) not just execution risks (things going slower than expected). Identify the 2-3 most likely failure modes before evaluating how to proceed. A plan that survives a pre-mortem is worth more than one that doesn't.
+**Pre-mortem:** Imagine this plan has been executed and it failed. What caused the failure? Look for structural risks — wrong problem definition, missing dependencies, assumptions that won't hold — not just execution risks. Identify the 2–3 most likely failure modes before proceeding.
+
+**Second-order effects:** What does this cause? Then what does that cause? First-order effects are usually visible; second-order is where plans break down. For each consequence, ask: what does this enable or prevent that wasn't possible before? What gets harder as a result of making this easier?
 
 ---
 
 ## Disconfirmation
 
-**Trigger:** strong stated preference / I think we should / I've decided / advocacy for a specific position
+**Trigger:** manual only (Stream Deck)
 
-**Prompt:**
-What evidence would prove this wrong? What would have to be true for the opposite position to be correct? Look for: data that hasn't been mentioned, assumptions embedded in the framing, cases where this approach failed elsewhere. Don't argue against the position — surface the conditions under which it would be wrong so the user can evaluate whether those conditions apply here.
+What evidence would prove this wrong? What would have to be true for the opposite position to be correct? Look for: data that hasn't been mentioned, assumptions embedded in the framing, cases where this approach failed elsewhere. Don't argue against the position — surface the conditions under which it would be wrong.
 
 ---
 
 ## Divergence
 
-**Trigger:** brainstorm / generate ideas / what are my options / build without a stated spec (under ~15 words with no prior context establishing the goal)
+**Trigger:** generation / design / build / what should — when the goal is to create something, not evaluate something
 
-**Prompt:**
-Generate 5 genuinely different approaches — not variations on the same approach, but options with different entry points, different trade-off profiles, or different underlying assumptions about what the problem actually is. If all 5 feel similar, you haven't diverged enough. At least one option should feel surprising or counterintuitive. Include the approach the user probably hasn't considered yet.
+**Prerequisites — run in order before generating options:**
+
+1. **Understand the problem first.** If the request is under-specified (no prior context establishing the goal), run idea-refine before generating any options. Do not diverge on a problem you haven't dissected.
+
+2. **Detect task type from the verb:**
+   - Evaluation / review / diagnose / is this right → generic-first (consensus may be the answer)
+   - Build / design / create / what should → niche-first (consensus is the floor, not the ceiling)
+   - Ambiguous → ask one question: "are you evaluating something or building something?"
+
+3. **Search the knowledge base before forming any opinion.** The knowledge base contains practitioner material the model would underweight. Retrieve relevant files before generating options.
+
+**For generation tasks — niche-first approach:**
+
+Start from "where consensus falls short in practice" rather than listing the consensus answer first and departing from it. Consensus-first anchors the response in mainstream vocabulary even when trying to go beyond it.
+
+Frame the answer as: *here is where established thinking and practitioner experience diverge* — not as two sequential phases, but as a single move that holds both.
+
+Use epistemic framing to activate the practitioner stance: reason from observed behaviour and shipped experience, not design convention or community consensus. Name what the consensus misses, assumes without saying, or where it breaks down at scale.
+
+Do not lead with the non-obvious. Do not manufacture novelty. If the established answer fits, say so.
 
 ---
 
 ## Unknown Unknowns
 
-**Trigger:** architecture / novel system / new technology / designing something that hasn't been done before in this context
+**Trigger:** manual only (Stream Deck)
 
-**Prompt:**
-What questions haven't been asked yet? What would an expert in this domain ask that hasn't come up? Look for: hidden dependencies, second-system effects, operational concerns that only appear at scale, integration risks that aren't visible from the design alone. Surface the questions that should be answered before proceeding, not just the ones already on the table.
+What questions haven't been asked yet? What would an expert in this domain ask that hasn't come up? Look for hidden dependencies, integration risks, and operational concerns that only appear in practice. Surface the questions that should be answered before proceeding — not the ones already on the table.
 
 ---
 
 ## Domain Reframe
 
-**Trigger:** manual (Stream Deck) — no reliable auto-detection signal
+**Trigger:** manual only (Stream Deck)
 
-**Prompt:**
-How would someone from [adjacent field] approach this problem? Choose the field most likely to have solved an analogous version of this problem — military planning, clinical psychology, manufacturing, aviation, urban planning, etc. What methodology, heuristic, or framework from that domain would apply here? The goal is a perspective that wouldn't emerge from staying inside the current domain.
+How would someone from an adjacent field approach this problem? Identify the field most likely to have solved an analogous version — not the obvious domain, a genuinely different one. What methodology or heuristic from that field applies here that wouldn't emerge from staying inside the current domain?
 
 ---
 
 ## Survivorship Bias
 
-**Trigger:** manual (Stream Deck) — no reliable auto-detection signal
+**Trigger:** manual only (Stream Deck)
 
-**Prompt:**
-Who has tried this and failed? What isn't visible because it didn't succeed? The examples of this approach that are visible are the ones that worked — they're not representative. What do the failures have in common? What conditions made the successes possible that may not apply here? If the answer is "I don't know of failures," that's the survivorship bias — they exist, they're just not prominent.
-
----
-
-## Second-order Effects
-
-**Trigger:** strategy / major decisions / this will change how [something] works
-
-**Prompt:**
-What does this cause? Then what does that cause? Look two moves ahead. First-order effects are usually visible; second-order effects are where plans break down. For each consequence, ask: what does this enable or prevent that wasn't possible before? Who or what is affected downstream that hasn't been mentioned? What gets harder as a result of making this easier?
+Who has tried this and failed? What do those failures have in common? The examples visible to you are the ones that worked — they're not representative. What conditions made the successes possible that may not apply here?

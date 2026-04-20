@@ -65,6 +65,8 @@ Supporting checklists — load alongside the relevant skill when you need concre
 | [tool-design-checklist](references/tool-design-checklist.md) | `api-and-interface-design` — checklist for well-formed agent tool definitions |
 | [writing-approach](knowledge/communication/writing-approach.md) | `frontend-ui-engineering`, `rg-ui-standards` — drafting emails, pitches, proposals, or any written output in Ryan's voice; for public sector UI microcopy load GOV.UK style files instead |
 | [source-weighting](references/source-weighting.md) | Always — governs how to weight skills, knowledge base, and training knowledge when forming any opinion or recommendation |
+| [ai-calibration-techniques](references/ai-calibration-techniques.md) | When pressure-testing an answer, surfacing genuine uncertainty, or evaluating model confidence |
+| [epistemic-framing](references/epistemic-framing.md) | When generating options or recommendations — how to activate practitioner-quality reasoning and avoid defaulting to consensus |
 
 ## Hooks
 
@@ -120,11 +122,9 @@ When triggered, load `references/thinking-lenses.md` and apply every relevant le
 
 Triggers (what/whether phase only — before direction is set):
 - Decision / should I / choose between → honest trade-offs lens
-- Strategy / planning / roadmap → pre-mortem lens
-- Architecture / novel system → unknown unknowns lens
-- Brainstorm / generate options → divergence lens (5 genuinely different approaches)
-- Strong stated preference → disconfirmation lens
-- Build / create / add / design with no prior context establishing goal → divergence lens
+- Plan is concrete, implementation about to begin → pre-mortem + second-order effects (offer together)
+- Build / create / design / what should → divergence lens (see prerequisites in thinking-lenses.md — understand problem first, detect task type, search knowledge base before generating options)
+- Disconfirmation, unknown unknowns, domain reframe, survivorship bias → manual only (Stream Deck)
 
 ---
 
@@ -193,6 +193,10 @@ When new information, documentation, or research arrives — use this table to d
 - **Evaluate before creating context:** Before writing any new knowledge file, skill, or reference, run the [context-eval](skills/context-eval/SKILL.md) skill and state the verdict. Do not create the file until the verdict is WRITE.
 
 - **Agent agnostic by default:** Any tooling, config, docs, or conventions should work across agents (Claude, Cursor, Copilot, etc.) unless there's a specific reason to go agent-specific. Prefer `AGENTS.md` over `CLAUDE.md`, repo-local files over agent memory, and open formats over proprietary ones.
+
+- **Task type detection:** Read the verb before responding. Evaluation / review / diagnose / is this right → lead with established thinking. Build / design / create / what should → lead from where consensus falls short. Ambiguous → ask one question: "are you evaluating something or building something?" See [epistemic-framing](references/epistemic-framing.md).
+
+- **Chain-of-thought for complex reasoning:** When a task involves uncertainty, trade-offs, or non-obvious conclusions, reason through it before stating the answer. The reasoning constrains the conclusion — skipping it produces confident-sounding guesses.
 
 ## Boundaries
 
