@@ -123,7 +123,10 @@
       "Bash(git -C \"c:/Users/Ryan/Documents/GitHub/crp-tool-postmvp\" push)",
       "WebFetch(domain:augmentedcoding.dev)",
       "mcp__sketch__list_sketches",
-      "mcp__playwright__browser_take_screenshot"
+      "mcp__playwright__browser_take_screenshot",
+      "mcp__sketch__get_sketch",
+      "mcp__figma__whoami",
+      "mcp__figma__generate_diagram"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",
