@@ -36,7 +36,7 @@ What evidence would prove this wrong? What would have to be true for the opposit
 
 ## Divergence
 
-**Trigger:** generation / design / build / what should — when the goal is to create something, not evaluate something
+**Trigger:** manual only (Stream Deck)
 
 **Prerequisites — run in order before generating options:**
 

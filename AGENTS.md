@@ -114,6 +114,8 @@ Prefer targeted reads (specific file + line range) over broad ones. When a task 
 **MCP servers**
 Model Context Protocol servers extend what the agent can connect to — databases, APIs, internal tools — without shell commands. Add project-specific MCP servers to `.claude/settings.json` under `mcpServers` when you need the agent to query live data directly.
 
+<thinking-lenses>
+
 ## Thinking lenses
 
 Only apply when the task matches a trigger below — skip entirely for routine execution, simple questions, and tasks with a clear standard response.
@@ -123,8 +125,9 @@ When triggered, load `references/thinking-lenses.md` and apply every relevant le
 Triggers (what/whether phase only — before direction is set):
 - Decision / should I / choose between → honest trade-offs lens
 - Plan is concrete, implementation about to begin → pre-mortem + second-order effects (offer together)
-- Build / create / design / what should → divergence lens (see prerequisites in thinking-lenses.md — understand problem first, detect task type, search knowledge base before generating options)
-- Disconfirmation, unknown unknowns, domain reframe, survivorship bias → manual only (Stream Deck)
+- Disconfirmation, unknown unknowns, domain reframe, survivorship bias, divergence → manual only (Stream Deck)
+
+</thinking-lenses>
 
 ---
 
@@ -198,7 +201,28 @@ When new information, documentation, or research arrives — use this table to d
 
 - **Chain-of-thought for complex reasoning:** When a task involves uncertainty, trade-offs, or non-obvious conclusions, reason through it before stating the answer. The reasoning constrains the conclusion — skipping it produces confident-sounding guesses.
 
+<critical-rules>
+
 ## Boundaries
 
 - **Ask first:** Adding dependencies, changing project structure, making architectural decisions
 - **Never:** Commit secrets, skip tests, make changes outside the agreed spec
+
+</critical-rules>
+
+---
+
+## Quick-reference: critical triggers (recency anchor)
+
+Read the verb before responding — task type determines starting point.
+
+| Verb / signal | Action |
+|---------------|--------|
+| Decision / should I / choose between | Honest trade-offs lens |
+| Plan concrete, about to implement | Pre-mortem + second-order effects |
+| Build / create / design / what should | No auto-trigger — divergence is manual only (Stream Deck) |
+| Evaluation / review / diagnose / is this right | Generic-first — consensus may be correct |
+| Ambiguous | Ask: "are you evaluating something or building something?" |
+| Any new knowledge file, skill, or reference | Run context-eval first — do not write until verdict is WRITE |
+| Any file in knowledge/ | Load knowledge-formatting + knowledge-corpus-management |
+| Any multi-file change or hard-to-reverse action | Switch to plan mode first |

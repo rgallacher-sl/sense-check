@@ -60,9 +60,22 @@ The prototype should demonstrate one well-chosen workflow moment done well, not 
 2. Wrong workflow moment chosen in week 1 — demo lands as "nice but not my problem"
 3. Finance team availability collapses in week 2 — high-touch only works if they show up
 
-## Technical architecture (future consideration)
+## Technical architecture
 
-A Jira MCP server (read-only) in `.claude/settings.json` would let an agent read procurement tickets, query via JQL, identify missing fields, and draft comments — without a full integration. Confirm whether the Jira instance is cloud or data centre before choosing an MCP option.
+**Read flow**
+1. Jira webhooks (ticket created/updated, status change, comment added/updated, etc.)
+2. Our API endpoint per webhook — deterministic check before any AI is invoked (correct project, correct state, etc.)
+3. Microsoft Agent Framework (MAF) — either a group of agents working together toward a goal, or a single agent invoked with a goal specified in markdown
+4. MAF agents can use tools to gather further context if needed
+
+**Write flow**
+- Tightly controlled actions (elevated permissions, exceptional workflow transitions) → Jira REST API directly
+- General-purpose actions (e.g. commenting on a ticket) → official Jira MCP server
+
+**Notes**
+- Agent work is additive and runs outside Jira — Jira Service Management raises the ticket; the agent layer acts on it after
+- Agents are not invoked before a ticket exists
+- Jira instance assumed cloud — official Atlassian MCP server available
 
 ## Follow-up session
 
@@ -73,6 +86,19 @@ A Jira MCP server (read-only) in `.claude/settings.json` would let an agent read
 2. Identify the one workflow moment that's most painful and most believable as an AI intervention
 3. Surface constraints (data access, approval, trust) that would block or shape the build
 
+## Artefact strategy
+
+Three artefacts, three jobs — no single diagram carries everything:
+
+- **Conditional flow (Excalidraw)** → as-is analysis. The branching complexity is the finding. Stripping it into a cleaner format loses what matters. Use in the follow-up session as a conversation prompt: walk it with the finance team, let them correct it, annotate pain points in real time.
+- **Service blueprint** → to-be design. Once the intervention point is chosen, the blueprint shows how the redesigned experience works across lanes — agent behaviour backstage, what changes frontstage for the submitter. Design tool, not research tool. Week 1 days 3–4.
+- **Decision model (DMN)** → agent behaviour. Makes decision logic explicit, testable, and buildable. Defines inputs, rules, and outcomes for each decision the agent handles. Without this, automation is unreliable. Standard format: Decision Model and Notation (DMN decision table).
+- **System view** → feasibility and integration. Where data lives, what systems are involved (Jira, ERP), API capabilities. Determines what the agent can actually access at the moment of decision — which shapes what decisions it can make.
+
+**Practical check:** for any step being automated, you should be able to answer: where is it shown (blueprint), what logic governs it (decision model), what system executes it (system view). If you can't answer all three, the automation will be partial or fragile.
+
+**Agentic AI vs rules-based:** decision models define rules; agents handle ambiguity, incomplete information, and natural language. The additional dimension for agents is decision authority — what can the agent decide autonomously, where does it escalate to a human, and what's the confidence threshold before it asks rather than acts.
+
 ## What we've learned
 
 - Finance team may not have chosen to be involved — treat as imposed change throughout
@@ -81,7 +107,6 @@ A Jira MCP server (read-only) in `.claude/settings.json` would let an agent read
 
 ## Open questions
 
-- Is Jira instance cloud or data centre?
 - Who owns keeping the finance team engaged in week 2?
 
 ---
@@ -94,3 +119,6 @@ A Jira MCP server (read-only) in `.claude/settings.json` would let an agent read
 | 2026-04-22 | Core opportunity: Jira procurement workflows | Landed in workshop — stripped back from broader exploration |
 | 2026-04-22 | Prototype fidelity: Wizard of Oz | Sponsor framing ("PoC but don't call it that") + imposed change dynamic means needs to feel real without integration risk |
 | 2026-04-22 | Follow-up session: one 90-min session, all 4 finance team members together | Time constraints ruled out separate sessions |
+| 2026-04-24 | Artefact split: conditional flow for as-is, service blueprint for to-be | Blueprint loses the conditional complexity that is the finding; conditional flow is too technical for to-be design communication |
+| 2026-04-24 | Agent stack: Microsoft Agent Framework + official Jira MCP + Jira REST API | MAF for orchestration; MCP for general Jira actions; direct API for controlled/elevated actions |
+| 2026-04-24 | Project structure: folder per project, concern-separated files | Single flat file becomes unwieldy as exploratory thinking grows — index.md for settled record, thinking.md for lens outputs and open ideas |
