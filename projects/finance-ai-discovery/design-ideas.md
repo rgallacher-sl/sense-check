@@ -19,29 +19,29 @@
 
 | Tier | # | Idea | Score |
 |------|---|------|-------|
-| **S** | 1 | Parallel research orchestration | 95 |
-| **S** | 2 | Pre-submission confidence signal | 89 |
-| **S** | 3 | Vendor onboarding agent | 85 |
-| **A** | 4 | Decision memo for approvers | 82 |
-| **A** | 5 | Three-quote gathering agent | 79 |
-| **A** | 6 | Contract expiry monitoring | 77 |
-| **A** | 7 | Invoice reconciliation | 74 |
-| **A** | 8 | Policy compliance agent | 71 |
-| **B** | 9 | Conversational intake | 68 |
-| **B** | 10 | Delegation matrix self-healing | 65 |
-| **B** | 11 | Duplicate and reuse detection | 63 |
-| **B** | 12 | Structured rejection + resubmission guide | 61 |
-| **B** | 13 | Market rate benchmarking | 59 |
-| **B** | 14 | Goods receipt confirmation | 57 |
-| **B** | 15 | Chaser agent | 55 |
-| **B** | 16 | Recurring purchase automation | 53 |
-| **C** | 17 | Savings pattern identification | 49 |
-| **C** | 18 | Audit package assembly | 46 |
-| **C** | 19 | Budget and policy check at point of request | 45 |
-| **C** | 20 | Shadow procurement detection | 43 |
-| **C** | 21 | Conditional approval with tracking | 41 |
-| **C** | 22 | Proactive SLA nudge | 39 |
-| **C** | 23 | Spend pattern aggregation | 36 |
+| **B** | 1 | Parallel research orchestration | 95 → B | Too complex for 2 weeks; fires before JSM — wrong integration point |
+| **S** | 2 | Pre-submission confidence signal | 89 | Candidate — post-webhook version works within architecture |
+| **~~Out~~** | 3 | ~~Vendor onboarding agent~~ | ~~85~~ | Wrong system — not a Jira workflow |
+| **~~Out~~** | 4 | ~~Decision memo for approvers~~ | ~~82~~ | Wrong audience — approvers not key stakeholders; approval decisions aren't the pain |
+| **~~Out~~** | 5 | ~~Three-quote gathering agent~~ | ~~79~~ | Needs external email integration; assumes pre-approved vendor list that may not exist |
+| **~~Likely out~~** | 6 | ~~Contract expiry monitoring~~ | ~~77~~ | Contract dates probably not in Jira — needs separate data source |
+| **A** | 7 | Invoice reconciliation | 74 | |
+| **A** | 8 | Policy compliance agent | 71 | |
+| **B** | 9 | Conversational intake | 68 | |
+| **B** | 10 | Delegation matrix self-healing | 65 | |
+| **B** | 11 | Duplicate and reuse detection | 63 | |
+| **B** | 12 | Structured rejection + resubmission guide | 61 | |
+| **B** | 13 | Market rate benchmarking | 59 | |
+| **B** | 14 | Goods receipt confirmation | 57 | |
+| **B** | 15 | Chaser agent | 55 | |
+| **B** | 16 | Recurring purchase automation | 53 | |
+| **C** | 17 | Savings pattern identification | 49 | |
+| **C** | 18 | Audit package assembly | 46 | |
+| **C** | 19 | Budget and policy check at point of request | 45 | |
+| **C** | 20 | Shadow procurement detection | 43 | |
+| **C** | 21 | Conditional approval with tracking | 41 | |
+| **C** | 22 | Proactive SLA nudge | 39 | |
+| **C** | 23 | Spend pattern aggregation | 36 | |
 
 ---
 

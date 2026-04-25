@@ -10,6 +10,16 @@ Load this file first. Identify which files are relevant to your task, then read 
 
 ---
 
+## creative-thinking
+
+- [problem-framing-techniques.md](creative-thinking/problem-framing-techniques.md) — Invitational stem, Bug List, Why Ladder (stretching), 5W1H squeezing, word variation — tools for centring a challenge before ideating
+- [linear-thinkertoys-decomposition.md](creative-thinking/linear-thinkertoys-decomposition.md) — False Faces (assumption reversal), Slice and Dice (attribute listing), Cherry Split (fractionation), Think Bubbles (mind mapping), SCAMPER — with case studies and blueprints
+- [linear-thinkertoys-analysis.md](creative-thinking/linear-thinkertoys-analysis.md) — Tug-of-War (force field), Idea Box (morphological analysis), FCB Grid, Lotus Blossom, Phoenix CIA checklist (30+ questions), Key Word Matrix, Future Fruit scenarios
+- [intuitive-thinkertoys.md](creative-thinking/intuitive-thinkertoys.md) — 12 right-brain techniques: Chilling Out, Blue Roses, Three B's incubation, Rattlesnakes and Roses (analogies), Stone Soup (fantasy questions), Janusian Thinking, Dreamscape, Da Vinci's, Dali's hypnagogic technique, Not Kansas, The Shadow, Book of the Dead
+- [group-creative-facilitation.md](creative-thinking/group-creative-facilitation.md) — Koinonia group unity principles, Orthodox brainstorming procedure, Brainwriting/Gallery Method, SIL (Successive Integration), Murder Board stress-testing, PMI evaluation framework
+
+---
+
 ## ai-agents
 
 - [agent-evaluation.md](ai-agents/agent-evaluation.md) — Metrics and frameworks for assessing agent quality: effectiveness, efficiency, robustness, safety, LLM-as-judge patterns, and eval suite design
