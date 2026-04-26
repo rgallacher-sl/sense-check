@@ -26,6 +26,8 @@ Questions to ask:
 
 Core opportunity landed on: internal Jira workflows, particularly procurement requests.
 
+**Jira structure:** Jira Service Management (JSM), project key `po` (Purchase Orders). Team works from a custom queue — URL: `/jira/servicedesk/projects/po/queues/custom/114`, breadcrumb: Spaces / Procurement / Queues. Requesters submit via the JSM customer portal; tickets land in queue 114 for procurement staff to review and action.
+
 Issues with the workshop output:
 - Happy path vs all possibilities not defined upfront — ended up stripping back to happy path mid-session
 - Conditional branches in the flow weren't well represented by the linear sticky note layout
