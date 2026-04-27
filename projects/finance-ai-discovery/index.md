@@ -101,15 +101,55 @@ Three artefacts, three jobs — no single diagram carries everything:
 
 **Agentic AI vs rules-based:** decision models define rules; agents handle ambiguity, incomplete information, and natural language. The additional dimension for agents is decision authority — what can the agent decide autonomously, where does it escalate to a human, and what's the confidence threshold before it asks rather than acts.
 
+## As-is flow — settled detail
+
+**Approval gates (confirmed with finance team):**
+- **> £3,500** → Spend Control Approval required
+- **Signature required checkbox ticked** → Contract SoW Review (independent of value)
+- **> £10,000** → Group Approval required
+
+These are independent gates, not stacked thresholds. A £500 request with signature required goes through SoW review. A £5,000 request without it doesn't.
+
+**Payment Type is the primary branch selector.** Drives the PO onto: Invoice path, Admin/IT card path, Self Pay, or Recurring. Once branched, the path is largely irreversible within the current Jira workflow.
+
+**Known process ordering issue:** Contract SoW Review currently happens before Spend Control Approval in the flow. If Spend Control rejects the request, any SoW review work is wasted. Finance team are aware of this.
+
+**Dynamic form timing problem:** The portal form is powered by a dynamic forms add-on ("extensio" for JSM). When a request is submitted, JSM creates the PO issue (`issue_created` fires), then the add-on writes extra field values to the issue asynchronously. Automation rules (approver assignment, transitions, routing) fire on `issue_created` before those fields exist — routing on empty fields causes misrouting. Critically, misrouting also triggers child issue creation in other teams' queues (e.g. a spurious admin queue issue for an invoice PO), not just wrong-queue placement — harder to clean up than a simple reroute.
+
+---
+
+## Research findings — pain point categories
+
+| Cat | Pain | Root cause |
+|-----|------|------------|
+| A | Misrouting / wrong queue (Invoice ends up as Admin/IT) | Dynamic form timing — automation fires before Payment Type is populated |
+| B | Changing Payment Type mid-process breaks transitions | No safe re-routing path once branched |
+| C | "Awaiting delivery" blocking service POs | Workflow doesn't distinguish goods vs services |
+| D | Edits/amendments force close + reopen workaround | Field changes leave status and classification out of sync |
+| E | Invoice attachments not detectable without opening each PO | No attachment-detection automation |
+| F | Recurring / mini-PO admin burden | Manual repetition, no pattern detection |
+
+A, B, D are a tight cluster — all caused by fragile early branching with no safe correction path. C is a gate design issue. E and F are independent ops burden that amplify A–D.
+
+**Core root cause:** Early classification (Payment Type, goods vs services) drives an irreversible branch. Classification is unreliable — dynamic form timing means automation fires on incomplete data, and real-world ambiguity (e.g. Amazon purchases could be card, invoice, or account) means requesters guess. Reality changes after branching; the system can't adapt; humans do manual reconciliation.
+
+**Unifying pattern:** Early inputs are incomplete → workflow hard-branches → reality changes → humans manually reconcile because the system can't adapt. This repeats across A, B, C, D, E.
+
+---
+
 ## What we've learned
 
 - Finance team may not have chosen to be involved — treat as imposed change throughout
 - The prototype needs to surface pain the team recognises as real, not AI looking for a problem
 - One scenario done well is more persuasive than a tour of possibilities
+- The core problem is not submission quality — it's workflow state fragility after submission
+- The agent opportunity is reconciliation and sensemaking, not just upfront advisory
 
 ## Open questions
 
 - Who owns keeping the finance team engaged in week 2?
+- What is the cost threshold for the second gate (Contract SoW / Group Approval) — £10k confirmed for Group Approval, SoW is checkbox-driven not value-driven
+- What does the "N" path look like when Group Approval is not received? (flagged TBC in Excalidraw)
 
 ---
 

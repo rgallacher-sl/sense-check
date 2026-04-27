@@ -113,3 +113,30 @@ Agent monitors dwell time and sends a nudge to the approver before the submitter
 
 **23 — Spend pattern aggregation (36)**
 Agent notices multiple people requesting from the same vendor and flags a framework agreement opportunity. Strategic value but low-frequency trigger, requires cross-ticket data aggregation, and doesn't land as a demo moment.
+
+---
+
+## New candidates — post-diverge session (2026-04-27)
+
+**24 — Submission triage / independent classification (unscored)**
+Treat Payment Type (and other high-consequence fields) as a hypothesis rather than a fact. The agent independently infers the correct classification from observable evidence — supplier name, description, amount, historical similar tickets — and either confirms or silently corrects the submitter's input before any routing fires. The submitter's answer becomes one signal, not the source of truth. Framing: A&E triage — the nurse classifies from symptoms, not self-diagnosis.
+
+Top fields to target in order of downstream impact: Payment Type (routing), signature required checkbox (SoW gate), amount/value (approval threshold gates), business justification (return risk), goods vs services (Awaiting Delivery trap).
+
+First version needs read access only — agent flags disagreements for finance to action rather than self-correcting. Write access (silent correction) is a later trust unlock.
+
+**Status:** Strong candidate. Solves pain A/B at root. Technically feasible with Jira field reads + historical JQL search. Reliability TBD — needs empirical check on whether ticket content is rich enough to infer classification confidently.
+
+**25 — Routing trigger timing fix (unscored, no AI required)**
+Move the Jira automation routing trigger from `issue_created` to after dynamic form fields are populated — solving pain A (misrouting) as a config change, not an AI problem.
+
+**Technical context (confirmed 2026-04-27):** Portal form is powered by a dynamic forms add-on ("extensio" for JSM). Sequence: submitter submits → JSM creates PO issue (`issue_created` fires) → dynamic forms add-on writes field values to the issue asynchronously → automation rules fire on `issue_created` before fields exist → routing on empty fields → wrong queue. Critically: misrouting also creates child issues in other teams' queues (e.g. admin queue gets a spurious issue), not just moves the ticket — harder to clean up.
+
+Options for the fix:
+- Timer delay (wait 30s before automation fires) — simple but fragile if add-on is slow
+- Condition gate (only fire when Payment Type is non-empty) — more robust, depends on Jira automation conditional support
+- "Form fully written" event from the add-on — cleanest, unknown if extensio exposes this
+
+**Blocked on:** Tech input needed — does extensio support a post-write event or webhook? Can Jira automation be conditioned on field population? Revisit once confirmed.
+
+**Status:** High potential as a zero-AI fix for pain A. Parked pending tech input.

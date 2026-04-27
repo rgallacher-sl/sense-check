@@ -4,6 +4,28 @@
 
 ---
 
+## Leading design direction — process concierge / workflow reconciliation
+
+*Emerged from finance team research. Not yet decided as prototype direction, but the strongest candidate after problem definition.*
+
+The earlier framing ("confidence scoring / rejection prevention") assumed the problem was submission quality. Research shows it's workflow state fragility after submission. That changes the design brief.
+
+**The agent as process concierge** — sits alongside the workflow and keeps Jira state aligned with reality as it changes. Not a one-time gate check, but an ongoing loop.
+
+**Three capabilities this covers:**
+
+1. **Ongoing classification** — Payment Type isn't a one-time irreversible choice. The agent monitors for signals that the classification was wrong (invoice appears, payment method changes) and recommends a controlled correction with a safe transition path.
+
+2. **Workflow state reconciliation** — continuously checks: does current status still match current field values and real-world state? Flags mismatches (e.g. Being Handled by Admin/IT while Payment Type = Invoice) and drives resolution before humans have to notice manually.
+
+3. **Ops burden collapse** — scanning for invoice attachments, chasing receipt confirmation on service POs, flagging recurring patterns — all manifestations of the same reconciliation loop, not separate features.
+
+**How this maps to existing design ideas:** Subsumes #14 (Goods receipt), #7 (Invoice reconciliation), #15 (Chaser agent). Changes the framing of #2 (Pre-submission confidence) — less important if reconciliation handles post-submission drift. #8 (Policy compliance) is complementary.
+
+**Open question for prototype selection:** Demonstrate reconciliation (reactive — fixes broken state) or prevention (proactive — stops bad state being created)? Prevention is more compelling in a demo. Reconciliation is more valuable in production. The right prototype moment may be one that shows both: agent detects a likely misclassification at submission and flags it, then catches the drift if it happens anyway.
+
+---
+
 ## Divergence lens — art of the possible
 
 **The deterministic filter is the product, not scaffolding.** Encoding when AI should intervene is the hardest problem. Trigger logic that's too broad fires on every update, produces noise, and loses user trust fast. The filter deserves the same design rigour as the agents themselves.
