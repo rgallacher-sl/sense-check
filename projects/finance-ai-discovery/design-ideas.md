@@ -20,12 +20,12 @@
 | Tier | # | Idea | Score |
 |------|---|------|-------|
 | **B** | 1 | Parallel research orchestration | 95 → B | Too complex for 2 weeks; fires before JSM — wrong integration point |
-| **S** | 2 | Pre-submission confidence signal | 89 | Candidate — post-webhook version works within architecture |
+| **S** | 2 | Pre-submission confidence signal | 89 | Candidate — post-webhook version works within architecture. Not agentic AI — LLM-powered validation, no tool use or autonomous action. Value is as a quality enabler: cleaner submissions improve reliability of downstream agentic work (idea 24). Frame in recommendations as process improvement with AI assist, separate category from agent work. |
 | **~~Out~~** | 3 | ~~Vendor onboarding agent~~ | ~~85~~ | Wrong system — not a Jira workflow |
 | **~~Out~~** | 4 | ~~Decision memo for approvers~~ | ~~82~~ | Wrong audience — approvers not key stakeholders; approval decisions aren't the pain |
 | **~~Out~~** | 5 | ~~Three-quote gathering agent~~ | ~~79~~ | Needs external email integration; assumes pre-approved vendor list that may not exist |
 | **~~Likely out~~** | 6 | ~~Contract expiry monitoring~~ | ~~77~~ | Contract dates probably not in Jira — needs separate data source |
-| **A** | 7 | Invoice reconciliation | 74 | |
+| **A** | 7 | Invoice attachment monitor | 74 | Confirmed pain E from research. Frequency unknown but manual effort per instance is high. Low build complexity — webhook on attachment event, notify finance. Good quick win candidate for recommendations. |
 | **A** | 8 | Policy compliance agent | 71 | |
 | **B** | 9 | Conversational intake | 68 | |
 | **B** | 10 | Delegation matrix self-healing | 65 | |
@@ -34,7 +34,7 @@
 | **B** | 13 | Market rate benchmarking | 59 | |
 | **B** | 14 | Goods receipt confirmation | 57 | |
 | **B** | 15 | Chaser agent | 55 | |
-| **B** | 16 | Recurring purchase automation | 53 | |
+| **B** | 16 | Recurring spend recognition | 53 | Confirmed pain F from research. Two sub-problems: (1) redundant SoW reviews — "signature required" ticked habitually on every submission for known/approved suppliers, triggering unnecessary Contract SoW Review each time; (2) PO splitting — recurring orders from same supplier split across multiple POs, likely to stay under approval thresholds, manual and repetitive. Agent opportunity: detect known supplier + signature required checkbox and flag before SoW gate fires ("this supplier has X approved POs without a contract review — is that correct?"). Separately, detect and flag split PO patterns from same supplier. Stronger candidate than originally scored. |
 | **C** | 17 | Savings pattern identification | 49 | |
 | **C** | 18 | Audit package assembly | 46 | |
 | **C** | 19 | Budget and policy check at point of request | 45 | |
@@ -127,16 +127,31 @@ First version needs read access only — agent flags disagreements for finance t
 
 **Status:** Strong candidate. Solves pain A/B at root. Technically feasible with Jira field reads + historical JQL search. Reliability TBD — needs empirical check on whether ticket content is rich enough to infer classification confidently.
 
+**Open design questions:**
+- Trigger timing: agent can't infer on `issue_created` for the same reason automation can't route — fields aren't populated yet. Blocked on same tech question as idea 25 (extensio post-write event). Resolving 25 unblocks 24.
+- Silent vs visible: silent correction = agent corrects in background, submitter sees nothing, clean experience but no feedback loop and submitter can't push back. Visible nudge = agent messages submitter "we've updated your payment type to Invoice — does that look right?" before routing fires, slower but testable and creates a learning loop. Nudge is better for prototype (visible, testable); silent is better for production (zero friction).
+- Trust model: silent correction assumes we trust the agent over the submitter. Visible nudge defers to submitter as final authority. Answer depends on reliability data not yet available.
+- Scope fit: keeps submitters from needing to understand payment types without requiring form redesign — agent absorbs the complexity on their behalf.
+
 **25 — Routing trigger timing fix (unscored, no AI required)**
 Move the Jira automation routing trigger from `issue_created` to after dynamic form fields are populated — solving pain A (misrouting) as a config change, not an AI problem.
 
-**Technical context (confirmed 2026-04-27):** Portal form is powered by a dynamic forms add-on ("extensio" for JSM). Sequence: submitter submits → JSM creates PO issue (`issue_created` fires) → dynamic forms add-on writes field values to the issue asynchronously → automation rules fire on `issue_created` before fields exist → routing on empty fields → wrong queue. Critically: misrouting also creates child issues in other teams' queues (e.g. admin queue gets a spurious issue), not just moves the ticket — harder to clean up.
+**Technical context (confirmed 2026-04-27):** Portal form is powered by a dynamic forms add-on ("Extension for Jira Service Management" — vendor TBC). Sequence: submitter submits → JSM creates PO issue (`issue_created` fires) → dynamic forms add-on writes field values to the issue asynchronously → automation rules fire on `issue_created` before fields exist → routing on empty fields → wrong queue. Critically: misrouting also creates child issues in other teams' queues (e.g. admin queue gets a spurious issue), not just moves the ticket — harder to clean up.
 
 Options for the fix:
 - Timer delay (wait 30s before automation fires) — simple but fragile if add-on is slow
 - Condition gate (only fire when Payment Type is non-empty) — more robust, depends on Jira automation conditional support
 - "Form fully written" event from the add-on — cleanest, unknown if extensio exposes this
 
-**Blocked on:** Tech input needed — does extensio support a post-write event or webhook? Can Jira automation be conditioned on field population? Revisit once confirmed.
+**Blocked on:** Tech input needed — confirm exact product name and vendor for "Extension for JSM", whether it exposes a post-write event or webhook, and whether Jira automation can be conditioned on a field being non-empty as a fallback.
+
+**Ryan's take:** Sounds like a sensible fix. Doesn't need to understand the tech detail yet — pending tech input to confirm feasibility.
 
 **Status:** High potential as a zero-AI fix for pain A. Parked pending tech input.
+
+**26 — Approver queue brief (unscored)**
+Daily summary for the finance team: open tickets, how long each has been waiting, likely blocker on each. Acts on the queue rather than individual tickets — agent monitors dwell time and surfaces prioritisation recommendations before finance opens anything.
+
+**Assumption to validate:** How does finance currently prioritise their queue? If there's no method beyond arrival order or feel, this could be genuinely useful with low build complexity. One question to the finance team confirms or kills it.
+
+**Status:** Parked — validate prioritisation question before building.

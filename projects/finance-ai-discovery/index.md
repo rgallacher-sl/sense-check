@@ -114,7 +114,7 @@ These are independent gates, not stacked thresholds. A £500 request with signat
 
 **Known process ordering issue:** Contract SoW Review currently happens before Spend Control Approval in the flow. If Spend Control rejects the request, any SoW review work is wasted. Finance team are aware of this.
 
-**Dynamic form timing problem:** The portal form is powered by a dynamic forms add-on ("extensio" for JSM). When a request is submitted, JSM creates the PO issue (`issue_created` fires), then the add-on writes extra field values to the issue asynchronously. Automation rules (approver assignment, transitions, routing) fire on `issue_created` before those fields exist — routing on empty fields causes misrouting. Critically, misrouting also triggers child issue creation in other teams' queues (e.g. a spurious admin queue issue for an invoice PO), not just wrong-queue placement — harder to clean up than a simple reroute.
+**Dynamic form timing problem:** The portal form is powered by a dynamic forms add-on ("Extension for Jira Service Management" — vendor TBC). When a request is submitted, JSM creates the PO issue (`issue_created` fires), then the add-on writes extra field values to the issue asynchronously. Automation rules (approver assignment, transitions, routing) fire on `issue_created` before those fields exist — routing on empty fields causes misrouting. Critically, misrouting also triggers child issue creation in other teams' queues (e.g. a spurious admin queue issue for an invoice PO), not just wrong-queue placement — harder to clean up than a simple reroute.
 
 ---
 
@@ -144,6 +144,26 @@ A, B, D are a tight cluster — all caused by fragile early branching with no sa
 - One scenario done well is more persuasive than a tour of possibilities
 - The core problem is not submission quality — it's workflow state fragility after submission
 - The agent opportunity is reconciliation and sensemaking, not just upfront advisory
+
+## Course of action
+
+**Immediate — before any build:**
+1. Tech input on Extension for JSM — what events does it expose after writing field values? Unblocks routing trigger fix (idea 25) and independent classification (idea 24). Nothing proceeds confidently without this.
+2. One question to finance team — how do you currently prioritise your queue? Confirms or kills approver queue brief.
+
+**Primary goal — prototype:**
+Independent classification (idea 24). Highest value, addresses core root cause, compelling demo moment: submitter fills in a vague form, agent correctly identifies classification, finance receives a correctly routed ticket without the submitter needing to understand payment types. Routing trigger fix (idea 25) likely needs to be in place first — both as a foundation and because it may resolve pain A as a config change before the agent layer is needed.
+
+**Stretch goals (in priority order):**
+1. Recurring spend recognition — confirmed pain, shows range, two distinct sub-problems (redundant SoW flag + PO split detection)
+2. Invoice attachment monitor — quick win, low complexity, sits on same webhook harness as primary
+3. SoW ordering flag — deterministic, very low build complexity once harness exists
+4. Approver queue brief — only if finance team question confirms genuine pain
+
+**Recommendations doc:**
+Everything that doesn't make it into the prototype, plus the architecture pattern (build harness once, add use cases on top) as a key message — the PoC is the start of something, not a one-off.
+
+---
 
 ## Open questions
 
