@@ -136,7 +136,7 @@ First version needs read access only — agent flags disagreements for finance t
 **25 — Routing trigger timing fix (unscored, no AI required)**
 Move the Jira automation routing trigger from `issue_created` to after dynamic form fields are populated — solving pain A (misrouting) as a config change, not an AI problem.
 
-**Technical context (confirmed 2026-04-27):** Portal form is powered by a dynamic forms add-on ("Extension for Jira Service Management" — vendor TBC). Sequence: submitter submits → JSM creates PO issue (`issue_created` fires) → dynamic forms add-on writes field values to the issue asynchronously → automation rules fire on `issue_created` before fields exist → routing on empty fields → wrong queue. Critically: misrouting also creates child issues in other teams' queues (e.g. admin queue gets a spurious issue), not just moves the ticket — harder to clean up.
+**Technical context (confirmed 2026-04-27):** Portal form is powered by a dynamic forms add-on ("Extension for Jira Service Management" by Deviniti). Sequence: submitter submits → JSM creates PO issue (`issue_created` fires) → dynamic forms add-on writes field values to the issue asynchronously → automation rules fire on `issue_created` before fields exist → routing on empty fields → wrong queue. Critically: misrouting also creates child issues in other teams' queues (e.g. admin queue gets a spurious issue), not just moves the ticket — harder to clean up.
 
 Options for the fix:
 - Timer delay (wait 30s before automation fires) — simple but fragile if add-on is slow
