@@ -103,4 +103,4 @@ Work Copilot becomes informed by your personal methodology. You describe a work 
 
 ## Decision log
 
-**2026-05-02:** Architecture direction agreed. Direct connection (MCP, personal login) rejected on compliance and privacy grounds. OneDrive bridge + Copilot Studio agent identified as the compliant path. Not yet built — captured as a future initiative for the sense-check programme.
+**2026-05-02:** Draft architecture captured. Not agreed — direction still open. Direct connection (MCP, personal login) flagged as potentially problematic on compliance and privacy grounds. OneDrive bridge + Copilot Studio agent identified as one possible path. Not yet built.

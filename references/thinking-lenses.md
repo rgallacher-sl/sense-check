@@ -2,7 +2,7 @@
 
 Eight perspectives to apply before direction is set. These fire in the what/whether phase — before you decide what to do or whether to do it.
 
-**When to apply:** only when the trigger condition is met. Skip for routine execution, simple questions, and tasks with a clear standard response.
+**When to apply:** manual only — triggered via Stream Deck or explicit user instruction. Do not apply any lens automatically.
 
 **How to apply:** scan all lenses, apply every relevant one. Integrate findings into the response; only surface a lens explicitly when it changes the answer or reveals something the user needs to see.
 
@@ -10,7 +10,7 @@ Eight perspectives to apply before direction is set. These fire in the what/whet
 
 ## Honest Trade-offs
 
-**Trigger:** decision / should I / choose between / which option
+**Trigger:** manual only (Stream Deck)
 
 Before evaluating options, ask: what constraints matter most in this specific situation? Evaluate all options on their merits against those constraints. Do not anchor on the stated preference. Name the trade-offs that haven't been stated yet. If one option is clearly stronger given the actual constraints, say so directly even if it contradicts the stated lean.
 
@@ -18,7 +18,7 @@ Before evaluating options, ask: what constraints matter most in this specific si
 
 ## Pre-mortem + Second-order Effects
 
-**Trigger:** when a plan is concrete and implementation is about to begin — offer both together
+**Trigger:** manual only (Stream Deck)
 
 **Pre-mortem:** Imagine this plan has been executed and it failed. What caused the failure? Look for structural risks — wrong problem definition, missing dependencies, assumptions that won't hold — not just execution risks. Identify the 2–3 most likely failure modes before proceeding.
 
