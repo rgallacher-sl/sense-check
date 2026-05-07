@@ -1,7 +1,7 @@
 ---
 name: design-systems-in-the-ai-age
 description: How to build and manage design systems that serve both humans and AI agents — covers architecture, component contracts, token strategy, MCP exposure, eval, and governance
-type: playbook
+type: general
 ---
 
 # Design Systems in the AI Age

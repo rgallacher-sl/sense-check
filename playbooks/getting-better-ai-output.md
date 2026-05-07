@@ -2,6 +2,7 @@
 name: getting-better-ai-output
 description: Patterns for getting non-generic, honest output from an AI session — what to fix when the model is anchored, applying frameworks silently, or missing the obvious.
 tags: [ai, prompting, session-quality, second-diamond, evaluation]
+type: personal
 ---
 
 # Getting Better AI Output

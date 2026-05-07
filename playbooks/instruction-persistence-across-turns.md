@@ -1,7 +1,7 @@
 ---
 name: instruction-persistence-across-turns
 description: How AI instruction-following actually works across a long conversation — why early instructions decay, and when to reprompt vs rely on context
-type: playbook
+type: general
 ---
 
 # Instruction Persistence Across Turns

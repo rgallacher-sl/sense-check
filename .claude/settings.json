@@ -56,6 +56,11 @@
             "type": "command",
             "command": "python3 .claude/hooks/protect-sensitive.py",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/context-eval-check.py 2>/dev/null || python .claude/hooks/context-eval-check.py",
+            "timeout": 5
           }
         ]
       },

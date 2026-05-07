@@ -1,3 +1,7 @@
+---
+type: general
+---
+
 # Communicating Intent to AI
 
 How to communicate with AI models effectively. Complements [prompting-workflow.md](prompting-workflow.md), which covers prompt mechanics. This covers the underlying principles of why some inputs work and others don't.

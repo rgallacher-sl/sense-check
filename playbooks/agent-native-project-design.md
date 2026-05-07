@@ -1,7 +1,7 @@
 ---
 name: agent-native-project-design
 description: How to design projects where an AI agent is the only developer and consumer — language selection, stack choices, conventions to drop, and what actually matters
-type: playbook
+type: general
 ---
 
 # Agent-Native Project Design

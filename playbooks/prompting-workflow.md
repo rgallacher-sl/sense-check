@@ -1,3 +1,7 @@
+---
+type: personal
+---
+
 # Prompting Workflow
 
 A practical workflow for writing better prompts — designed for building the habit before the techniques become automatic.

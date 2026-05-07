@@ -1,3 +1,7 @@
+---
+type: personal
+---
+
 # Playbook: Enforce skill loading before agent action
 
 Use this when an agent is skipping relevant skill files and acting without reading them first.

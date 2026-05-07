@@ -36,6 +36,18 @@ Every chunk must carry:
 
 Metadata enables pre-filtering before semantic scoring — faster and more precise than relying on score alone.
 
+## Knowledge freshness
+
+Knowledge files do not age visibly — stale content scores as highly as current content and silently degrades responses. To mitigate this:
+
+**Convention:** Every knowledge file must include `last_verified: YYYY-MM-DD` in its frontmatter. Set this when the file is created and update it when the content is reviewed and confirmed still accurate.
+
+**When to update:** After any deliberate content review. If a file is edited substantively, `last_verified` should reflect the date of that edit.
+
+**When to flag:** If you retrieve a file and notice it has no `last_verified` date, or the date is more than 12 months old relative to the current date, treat the content as potentially stale. Note this caveat to the user when citing it.
+
+**Existing files without the field** should have it added when they are next edited — do not add it retroactively to files you are not otherwise changing.
+
 ## Corpus density rule
 
 Every chunk in the index must be a plausible answer to some query this tool will receive. Any chunk that would never be the right answer is noise that degrades all retrievals, not just its own.
@@ -48,6 +60,7 @@ Every chunk in the index must be a plausible answer to some query this tool will
 - Apply the `knowledge-formatting` skill before writing any file that will be chunked.
 - Identify gaps from real failed queries, not by anticipating them upfront.
 - When a source becomes outdated, remove it. Stale chunks score as highly as current ones — they silently degrade responses.
+- **Personal notes and working theories are valid sources.** There is no meaningful distinction between Ryan's own thinking and trusted external material — both go through the same pipeline and retrieval treats them identically. The curation gate is trust, not provenance.
 
 ## Just-in-time retrieval over preloading
 

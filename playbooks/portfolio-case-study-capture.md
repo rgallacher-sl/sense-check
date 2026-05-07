@@ -1,3 +1,7 @@
+---
+type: personal
+---
+
 # Playbook: Set up portfolio case study capture for a project
 
 Use this when starting a new project (or retrofitting an existing one) so that work gets captured automatically and can be turned into a portfolio case study later.

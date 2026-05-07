@@ -1,3 +1,7 @@
+---
+type: personal
+---
+
 # Playbook: Multi-repo boilerplate sync
 
 Use this when you have multiple project repos that should all share the same agent tooling — hooks, skills, commands, references. One canonical boilerplate, all projects stay in sync.

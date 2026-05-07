@@ -2,6 +2,7 @@
 name: personal-knowledge-in-enterprise-ai
 description: How to bring sense-check methodology into work AI tools (Microsoft Copilot) without external connections, personal logins on work devices, or compliance risk.
 tags: [enterprise, copilot, microsoft, knowledge-base, integration, compliance]
+type: personal
 ---
 
 # Personal Knowledge in Enterprise AI

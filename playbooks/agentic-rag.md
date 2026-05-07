@@ -1,3 +1,7 @@
+---
+type: general
+---
+
 Agentic RAG puts an agent in control of retrieval — deciding when to search, what to search for, and whether results are sufficient — replacing the fixed retrieve-then-read pipeline with iterative refinement.
 
 ---

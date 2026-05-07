@@ -102,6 +102,15 @@ Practical implications:
 ### Multi-modal input is a first-class constraint
 Framework materials exist in mixed formats: PDFs, handwritten or typed notes, images, diagrams. The system must handle all of these — not as edge cases but as expected input. This likely means a document ingestion pipeline with chunking and embedding (RAG) rather than passing raw files to the model at query time.
 
+### Retrieval as context priming, not context replacement
+Retrieved knowledge should surface at the top of the model's context to prime its reasoning — not to constrain it to only what was retrieved. This distinction determines whether the tool feels like a thinking partner or a narrow lookup engine.
+
+**What this means in practice:** Retrieved chunks must be positioned in the prompt so the model reasons *from* them alongside its full training knowledge — not *from only* them. Naive RAG prompts ("here is the relevant knowledge, answer from this") cause the model to anchor on retrieved content and suppress its broader reasoning. The prompt architecture must explicitly preserve the model's generative range.
+
+**Practical implication for prompt design:** Retrieved content should be framed as context that may be relevant, not as the authoritative source to draw from. The model's training data is not a fallback — it is the primary reasoner. Retrieval is the signal layer.
+
+This is a non-negotiable architectural constraint. It must be designed into the prompt structure before the retrieval pipeline is built — retrofitting it later is unreliable.
+
 ---
 
 ## Open Questions (to resolve before tech spec)
@@ -115,7 +124,7 @@ Framework materials exist in mixed formats: PDFs, handwritten or typed notes, im
 7. **Auth model** — API key per client (simple, works for automations and watch/voice) vs OAuth + session tokens for web. Token-based auth required if non-browser clients are ever added. Must be decided before any client surfaces are built.
 8. **Prompt injection protection** — Document content must never be passed raw into the system prompt. Ingestion pipeline needs a sanitisation/isolation layer. Must be designed before ingestion pipeline is built.
 9. **Frontend MVP scope** — Needs roadmap/priority work before committing. To be resolved after architecture planning.
-10. **Knowledge retrieval strategy** — What retrieval approach fits the query patterns? Options: pure semantic search (vector similarity), hybrid (semantic + keyword), or re-ranking. The right choice depends on whether queries are conceptual ("what frameworks apply here") vs. specific ("what did I decide about X"). Hybrid retrieval tends to outperform pure semantic for mixed query types. Must be decided before the embedding pipeline is built — it affects chunking strategy, metadata schema, and index design. See `sense-check/playbooks/agent-context-architecture.md` for fuller context on retrieval architectures.
+10. **Knowledge retrieval strategy** — What retrieval approach fits the query patterns? Options: pure semantic search (vector similarity), hybrid (semantic + keyword), or re-ranking. The right choice depends on whether queries are conceptual ("what frameworks apply here") vs. specific ("what did I decide about X"). Hybrid retrieval tends to outperform pure semantic for mixed query types. Must be decided before the embedding pipeline is built — it affects chunking strategy, metadata schema, and index design. See `sense-check/playbooks/agent-context-architecture.md` for fuller context on retrieval architectures. **Constraint:** whichever strategy is chosen, it must support the priming-not-replacement prompt architecture described in the Architectural Principles section — the retrieval strategy and prompt design are coupled decisions.
 11. **Agent model** — Claude API directly, or through a framework (Vercel AI SDK, LangChain, etc.)?
 11. **Voice/watch input** — Is this MVP or later? Shapes whether the API needs a voice-optimised endpoint from the start.
 12. **"Other software" integrations** — Which tools are most valuable as entry points? (Slack, iOS Shortcuts, email, Raycast, etc.)

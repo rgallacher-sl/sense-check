@@ -1,3 +1,7 @@
+---
+type: personal
+---
+
 # Dependency Decisions
 
 When to reach for a third-party package vs build bespoke.

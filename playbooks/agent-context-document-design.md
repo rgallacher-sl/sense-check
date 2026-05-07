@@ -1,7 +1,7 @@
 ---
 name: agent-context-document-design
 description: When to write agent context documents (knowledge files, skills, references, AGENTS.md) — what adds value, what's redundant, what actively degrades performance
-type: playbook
+type: general
 ---
 
 # Agent Context Document Design

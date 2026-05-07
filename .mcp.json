@@ -1,5 +1,9 @@
 {
   "mcpServers": {
+    "knowledge-search": {
+      "command": "python",
+      "args": ["mcp-servers/knowledge-search/server.py"]
+    },
     "sketch": {
       "command": "python",
       "args": ["mcp-servers/sketch/server.py"],

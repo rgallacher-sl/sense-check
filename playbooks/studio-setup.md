@@ -1,3 +1,7 @@
+---
+type: personal
+---
+
 # Studio Setup — Complete Reference
 
 ---

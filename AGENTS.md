@@ -40,6 +40,7 @@ This is a boilerplate — it contains the full set of skills across all project 
 | [skill-creator](skills/skill-creator/SKILL.md) | Creating or updating a skill in this boilerplate |
 | [knowledge-formatting](skills/knowledge-formatting/SKILL.md) | Writing content for agent retrieval — knowledge base entries, memory files, RAG chunks, context documents |
 | [context-eval](skills/context-eval/SKILL.md) | Evaluating whether a proposed context document (knowledge file, skill, or reference) is worth writing — run before creating any new context document |
+| [lint-knowledge](skills/lint-knowledge/SKILL.md) | Auditing the health of the knowledge/ corpus — staleness, duplicate coverage, structural violations, corpus size |
 | [message-review](skills/message-review/SKILL.md) | Reviewing a draft message or communication for tone, rhetorical technique, and strategic positioning |
 | [system-design](skills/system-design/SKILL.md) | Starting a new service, application, or significant subsystem |
 | [redaction](skills/redaction/SKILL.md) | Removing sensitive, personal, or proprietary data from text or documents before storing or sharing |
@@ -67,14 +68,19 @@ Supporting checklists — load alongside the relevant skill when you need concre
 | [source-weighting](references/source-weighting.md) | Always — governs how to weight skills, knowledge base, and training knowledge when forming any opinion or recommendation |
 | [ai-calibration-techniques](references/ai-calibration-techniques.md) | When pressure-testing an answer, surfacing genuine uncertainty, or evaluating model confidence |
 | [epistemic-framing](references/epistemic-framing.md) | When generating options or recommendations — how to activate practitioner-quality reasoning and avoid defaulting to consensus |
+| [evaluating-prompting-advice](references/evaluating-prompting-advice.md) | When assessing a prompting guide, tier list, or AI best practices claim — routes to critique mode, presence checks, and verified citations |
 
 ## Hooks
 
-Five hooks run automatically on every session via `.claude/hooks/`. Do not disable them without good reason.
+Ten hooks run automatically on every session via `.claude/hooks/`. Do not disable them without good reason.
 
 | Hook | Event | Purpose |
 |------|-------|---------|
+| `check-skills.py` | `UserPromptSubmit` | Injects a skills-table reminder before every prompt — prevents skill loading being skipped when task domain shifts |
 | `structure-check.py` | `PostToolUse` (Write) | Checks written files for depth violations, invalid .md locations, and generic names — prompts agent to correct per `skills/repo-structure/SKILL.md` |
+| `context-eval-check.py` | `PreToolUse` (Write\|Edit) | Fires before any write to `knowledge/` — requires the agent to state its context-eval verdict before proceeding |
+| `reindex-on-write.py` | `PostToolUse` (Write) | Re-indexes the written file into Supabase via `index.py` when it's in `knowledge/` or `examples/` — keeps the search index current without a manual reindex |
+| `spec-front-matter-check.py` | `PostToolUse` (Write) | Fires when `spec.md` is written in a project that uses rg-design-system — prompts to add the required frontmatter block if missing |
 | `session-story.py` | `SessionEnd` | Journals the session to `project-story/` — problem, decisions, files changed |
 | `protect-sensitive.py` | `PreToolUse` (Write/Edit) | Blocks writes to `.env*`, keys, certs, migration files |
 | `bash-guard.py` | `PreToolUse` (Bash) | Blocks destructive shell commands |

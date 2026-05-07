@@ -1,3 +1,7 @@
+---
+type: personal
+---
+
 # Design System Component Build
 
 How to turn existing designs into design-system-ready components.

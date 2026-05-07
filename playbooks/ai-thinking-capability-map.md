@@ -1,3 +1,7 @@
+---
+type: general
+---
+
 # AI Thinking Capability Map
 
 *Last updated: 2026-04-25*

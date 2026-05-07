@@ -1,3 +1,7 @@
+---
+type: personal
+---
+
 # AI-Assisted Creative Thinking
 
 A workflow for using AI as a thinking partner in creative and strategic problems — based on how LLMs actually generate, not how people assume they work.

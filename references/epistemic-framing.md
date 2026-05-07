@@ -43,6 +43,8 @@ The model's centre of gravity is consensus. You have to work to move away from i
 - **Evaluation / diagnosis tasks** (is this right, review this, what's wrong) → generic-first. The consensus answer may be correct; you need the baseline to evaluate the departure.
 - **Generation / design tasks** (build this, what should this be, design this) → niche-first. Consensus contaminates generative work by anchoring vocabulary before direction is set.
 
+**Exception — constrained problems:** Niche-first does not apply when the answer is constrained by empirical evidence, a regulatory or technical requirement, or a domain where practitioner literature and mainstream literature converge strongly. In constrained problems, consensus is often correct and deprioritising it produces worse answers. Signals that a problem is constrained: a known empirical finding is directly applicable; there is a governing standard or specification; the question has a right answer that can be verified. When in doubt, generate niche-first then run the inconsistency test (see `ai-calibration-techniques.md`) — agreement under opposing frames is a confidence signal that consensus is load-bearing.
+
 ## Knowledge base vs. epistemic framing
 
 These serve different functions — use both:

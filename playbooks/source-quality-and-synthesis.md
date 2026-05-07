@@ -1,3 +1,7 @@
+---
+type: general
+---
+
 # Source Quality and Synthesis in RAG Systems
 
 ## The problem

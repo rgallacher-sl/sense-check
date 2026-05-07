@@ -1,3 +1,7 @@
+---
+type: personal
+---
+
 A framework for deciding whether a workflow task calls for rules-based automation, an LLM classifier, or a genuine agentic system. Derived from procurement workflow analysis.
 
 ---

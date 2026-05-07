@@ -1,3 +1,7 @@
+---
+type: general
+---
+
 # Concept Fidelity Probe
 
 ## The problem

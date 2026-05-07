@@ -1,3 +1,7 @@
+---
+type: general
+---
+
 # Agent Design Primer
 
 A reference for thinking about when and how to use AI agents in product and engineering contexts.

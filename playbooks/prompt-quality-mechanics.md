@@ -1,12 +1,12 @@
 ---
 name: prompt-quality-mechanics
-description: Two tier lists — techniques that shift AI reasoning quality, and physical prompt mechanics that govern what the model attends to
-type: playbook
+description: Two tier lists for producing good prompts, plus a checklist for evaluating prompting advice you receive — techniques by reasoning quality, physical prompt mechanics, and common gaps in practitioner guides
+type: general
 ---
 
 # Prompt Quality and Mechanics
 
-Two complementary tier lists. The first covers *what you ask for* — techniques ranked by impact on reasoning quality. The second covers *where and how content sits in context* — physical mechanics that determine what the model actually attends to.
+Two complementary tier lists and an evaluation checklist. The first covers *what you ask for* — techniques ranked by impact on reasoning quality. The second covers *where and how content sits in context* — physical mechanics that determine what the model actually attends to. The third is for when someone hands you a prompting guide and you want to know if it's any good.
 
 ---
 
@@ -90,6 +90,46 @@ Ranked by impact on what the model actually attends to, based on how the archite
 | 12 | **Order within the middle section** — if content is already in the "lost in the middle" zone, shuffling its internal order has minimal effect. Fix placement first. | 12 |
 
 **The actionable read:** Start and end matter most. Middle is a graveyard. System prompt outranks user turn. Cache your stable prefix. Everything else is secondary.
+
+---
+
+## Evaluating prompting advice you receive
+
+Use when someone hands you a tier list, guide, or "best practices" doc. Default model behaviour is to engage and build on it — this section routes to critique mode.
+
+### Required presence checks
+
+If any of these are absent, the guide has a significant gap regardless of what else it contains.
+
+| Missing technique | Why it matters |
+|-------------------|---------------|
+| Chain-of-thought | Strongest empirically backed technique (Wei et al. 2022) — absence or sub-B ranking means the guide isn't research-grounded |
+| System-level controls (temperature, max_tokens, stop sequences) | Deterministic and more reliable than text equivalents — guides that omit them are scoped to text prompting only without saying so |
+| Few-shot examples | Established in Brown et al. (2020) — low ranking relative to vague techniques signals poor calibration |
+| Self-consistency | Wang et al. (2022) — acceptable to omit in beginner guides, but should appear in any comprehensive list |
+
+### Quick verdict signals
+
+| Signal | What it means |
+|--------|--------------|
+| Numeric scores without stated methodology | Opinion formatted as data — tier labels communicate the same thing honestly |
+| All techniques treated as equally backed | Conflating empirical (named research) with consensus with anecdotal |
+| Role prompting at D-tier or below | Undercalibrated — it's C-tier weak, not zero |
+| Role prompting at A-tier or above | Overcalibrated — shifts register, not reasoning quality |
+| "Effort signal", "passive drift awareness", or politeness as named techniques | List is inflated with non-techniques |
+| No ownership column (who should automate vs. do manually) | Guide is harder to operationalise as-is |
+
+### Evidence labels to apply
+
+| Label | Meaning |
+|-------|---------|
+| Empirical | Named published research with replicable results |
+| Consensus | Strong practitioner agreement, no single defining paper |
+| Anecdotal | Observed but not systematically tested |
+
+Unlabelled rankings treat all three as equivalent — they aren't.
+
+**The non-obvious read:** The two most common gaps in practitioner guides are chain-of-thought (the most empirically grounded technique) and system-level controls (the most reliably deterministic). Their absence is a stronger signal than anything the guide includes.
 
 ---
 
