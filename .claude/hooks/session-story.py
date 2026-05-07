@@ -59,6 +59,19 @@ CORRECTION_SIGNALS = re.compile(
 # Explicit feedback — user prefixes with "feedback:" to flag something for capture
 EXPLICIT_FEEDBACK = re.compile(r"^\s*feedback:\s*(.+)", re.IGNORECASE | re.MULTILINE)
 
+# Named frameworks/methodologies in assistant responses — specificity signal
+METHODOLOGY_SIGNALS = re.compile(
+    r"\b(jobs.to.be.done|JTBD|double diamond|five whys?|SWOT|RICE|MoSCoW|Kano|"
+    r"HEART|AARRR|SPIN|MECE|Porter'?s|BCG matrix|Wardley map|OODA|cynefin|"
+    r"pre.mortem|second.order thinking|inversion|first.principles|mental model|"
+    r"Thinkertoys|de Bono|six hats|SCAMPER|Value Proposition Canvas|"
+    r"Business Model Canvas|OKR|assumption map|impact.effort|effort.impact|"
+    r"priority matrix|stakeholder map|empathy map|journey map|service blueprint|"
+    r"lean canvas|north star metric|activation funnel|Eisenhower|"
+    r"opportunity solution tree|outcome.driven innovation)\b",
+    re.IGNORECASE,
+)
+
 # User signalling satisfaction or acceptance
 ACCEPTANCE_SIGNALS = re.compile(
     r"\b(perfect|exactly|great|good|yes,|yes\.|thanks|that's it|that works|"
@@ -126,10 +139,13 @@ def parse_transcript(messages):
     files_changed = set()
     commands_run = []
     correction_messages = []
+    correction_turn_indices = []
     explicit_feedback = []
     acceptance_count = 0
     late_acceptance_count = 0
     user_turn_count = 0
+    methodology_hits = 0
+    followup_lengths = []
 
     for i, msg in enumerate(messages):
         inner = msg.get("message", msg)
@@ -144,6 +160,9 @@ def parse_transcript(messages):
                     metrics.extend(extract_metric_sentences(text))
                     if CORRECTION_SIGNALS.search(text):
                         correction_messages.append(text)
+                        correction_turn_indices.append(user_turn_count)
+                    if user_turn_count > 1:
+                        followup_lengths.append(len(text))
                     for match in EXPLICIT_FEEDBACK.finditer(text):
                         explicit_feedback.append(match.group(1).strip())
                     if ACCEPTANCE_SIGNALS.search(text):
@@ -164,6 +183,8 @@ def parse_transcript(messages):
                             decisions.extend(extract_decision_sentences(text))
                             pivots.extend(extract_pivot_sentences(text))
                             metrics.extend(extract_metric_sentences(text))
+                            if METHODOLOGY_SIGNALS.search(text):
+                                methodology_hits += 1
 
                     elif block.get("type") == "tool_use":
                         tool = block.get("name", "")
@@ -200,10 +221,14 @@ def parse_transcript(messages):
         acceptance_count,
         late_acceptance_count,
         user_turn_count,
+        correction_turn_indices,
+        methodology_hits,
+        followup_lengths,
     )
 
 
-def infer_session_quality(correction_messages, acceptance_count, late_acceptance_count, pivots, user_turn_count):
+def infer_session_quality(correction_messages, acceptance_count, late_acceptance_count, pivots,
+                          user_turn_count, correction_turn_indices, methodology_hits, followup_lengths):
     """Infer steering effort and outcome from signal counts.
 
     Uses correction rate (corrections/turns) rather than absolute count so that
@@ -243,7 +268,30 @@ def infer_session_quality(correction_messages, acceptance_count, late_acceptance
     else:
         outcome = "partial"
 
-    return steering, outcome, clustering, rate
+    # Session convergence: corrections front-loaded = calibration; spread = persistent misalignment
+    convergence = "n/a"
+    if len(correction_turn_indices) >= 2 and user_turn_count >= 4:
+        midpoint = user_turn_count / 2
+        early = sum(1 for t in correction_turn_indices if t <= midpoint)
+        convergence = "converging" if early >= len(correction_turn_indices) * 0.7 else "flat"
+    elif len(correction_turn_indices) == 0 and user_turn_count >= 3:
+        convergence = "no corrections"
+
+    methodology = methodology_hits  # raw count — interpretation depends on task type
+
+    # Follow-on depth: short follow-ups (<80 chars) signal reactive engagement
+    followon_depth = "n/a"
+    if followup_lengths:
+        short = sum(1 for length in followup_lengths if length < 80)
+        ratio = short / len(followup_lengths)
+        if ratio >= 0.4:
+            followon_depth = "deep"
+        elif len(followup_lengths) >= 3:
+            followon_depth = "moderate"
+        else:
+            followon_depth = "shallow"
+
+    return steering, outcome, clustering, rate, convergence, methodology, followon_depth
 
 
 def truncate(text, length=220):
@@ -252,10 +300,12 @@ def truncate(text, length=220):
 
 
 def build_feedback_entry(session_id, user_prompts, correction_messages, explicit_feedback,
-                          acceptance_count, late_acceptance_count, pivots, user_turn_count, files_changed):
+                          acceptance_count, late_acceptance_count, pivots, user_turn_count, files_changed,
+                          correction_turn_indices, methodology_hits, followup_lengths):
     now = datetime.now()
-    steering, outcome, clustering, rate = infer_session_quality(
-        correction_messages, acceptance_count, late_acceptance_count, pivots, user_turn_count
+    steering, outcome, clustering, rate, convergence, methodology, followon_depth = infer_session_quality(
+        correction_messages, acceptance_count, late_acceptance_count, pivots, user_turn_count,
+        correction_turn_indices, methodology_hits, followup_lengths,
     )
 
     session_type = "mixed" if files_changed else "conversational"
@@ -276,6 +326,9 @@ def build_feedback_entry(session_id, user_prompts, correction_messages, explicit
         "",
         f"**Steering effort:** {steering} ({correction_detail})",
         f"**Outcome:** {outcome}",
+        f"**Convergence:** {convergence}",
+        f"**Named frameworks invoked:** {methodology}",
+        f"**Follow-on depth:** {followon_depth}",
         "",
     ]
 
@@ -377,6 +430,9 @@ def main():
         acceptance_count,
         late_acceptance_count,
         user_turn_count,
+        correction_turn_indices,
+        methodology_hits,
+        followup_lengths,
     ) = parse_transcript(messages)
 
     repo_root = Path(cwd)
@@ -395,10 +451,35 @@ def main():
             session_id, user_prompts, correction_messages, explicit_feedback,
             acceptance_count, late_acceptance_count, pivots,
             user_turn_count, files_changed,
+            correction_turn_indices, methodology_hits, followup_lengths,
         )
 
         with open(feedback_path, "w", encoding="utf-8") as f:
             f.write(feedback)
+
+        # Append one structured record to the running metrics log
+        steering, outcome, clustering, rate, convergence, methodology, followon_depth = infer_session_quality(
+            correction_messages, acceptance_count, late_acceptance_count, pivots,
+            user_turn_count, correction_turn_indices, methodology_hits, followup_lengths,
+        )
+        metrics_path = feedback_dir / "metrics.jsonl"
+        record = {
+            "date": datetime.now().strftime("%Y-%m-%d"),
+            "time": datetime.now().strftime("%H:%M"),
+            "session_id": session_id[:8],
+            "turns": user_turn_count,
+            "steering": steering,
+            "correction_rate": round(rate, 3),
+            "correction_count": len(correction_messages),
+            "correction_clustering": clustering,
+            "outcome": outcome,
+            "convergence": convergence,
+            "frameworks_invoked": methodology_hits,
+            "followon_depth": followon_depth,
+            "session_type": "mixed" if files_changed else "conversational",
+        }
+        with open(metrics_path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(record) + "\n")
 
         # Index into knowledge search if infrastructure is available
         if index_script.exists() and env_file.exists():
