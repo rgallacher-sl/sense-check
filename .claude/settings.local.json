@@ -126,7 +126,8 @@
       "mcp__playwright__browser_take_screenshot",
       "mcp__sketch__get_sketch",
       "mcp__figma__whoami",
-      "mcp__figma__generate_diagram"
+      "mcp__figma__generate_diagram",
+      "PowerShell(claude mcp list 2>&1)"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",

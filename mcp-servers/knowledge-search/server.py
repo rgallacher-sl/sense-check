@@ -9,6 +9,7 @@ Requires: VOYAGE_API_KEY, SUPABASE_URL, SUPABASE_KEY in .env
 Run index.py first to populate the database.
 """
 
+import asyncio
 import os
 import time
 from pathlib import Path
@@ -25,7 +26,7 @@ _vo = None
 _sb = None
 
 
-def _clients():
+def _init_clients():
     global _vo, _sb
     if _vo is None or _sb is None:
         import voyageai
@@ -36,16 +37,9 @@ def _clients():
     return _vo, _sb
 
 
-@mcp.tool()
-def search_knowledge(query: str, top_k: int = 5) -> str:
-    """Search the knowledge base for content relevant to a query.
-
-    Returns the top matching chunks with their source file path and section
-    heading. Use this before forming any opinion or recommendation — it surfaces
-    cross-domain material that wouldn't fire from training knowledge alone.
-    """
+def _do_search(query: str, top_k: int) -> str:
     t0 = time.monotonic()
-    vo, sb = _clients()
+    vo, sb = _init_clients()
     t_clients = time.monotonic() - t0
 
     t1 = time.monotonic()
@@ -74,6 +68,18 @@ def search_knowledge(query: str, top_k: int = 5) -> str:
     chunk_count = len(rows)
     header = f"*{chunk_count} chunk(s) retrieved — clients:{t_clients:.2f}s embed:{t_embed:.2f}s rpc:{t_rpc:.2f}s*\n\n"
     return header + "\n\n---\n\n".join(output)
+
+
+@mcp.tool()
+async def search_knowledge(query: str, top_k: int = 5) -> str:
+    """Search the knowledge base for content relevant to a query.
+
+    Returns the top matching chunks with their source file path and section
+    heading. Use this before forming any opinion or recommendation — it surfaces
+    cross-domain material that wouldn't fire from training knowledge alone.
+    """
+    loop = asyncio.get_running_loop()
+    return await loop.run_in_executor(None, _do_search, query, top_k)
 
 
 @mcp.tool()

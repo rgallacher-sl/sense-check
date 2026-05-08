@@ -2,11 +2,11 @@
   "mcpServers": {
     "knowledge-search": {
       "command": "python",
-      "args": ["mcp-servers/knowledge-search/server.py"]
+      "args": ["-u", "mcp-servers/knowledge-search/server.py"]
     },
     "sketch": {
       "command": "python",
-      "args": ["mcp-servers/sketch/server.py"],
+      "args": ["-u", "mcp-servers/sketch/server.py"],
       "env": { "SKETCHES_DIR": "./sketches" }
     },
     "context7": {
