@@ -10,6 +10,7 @@ Run index.py first to populate the database.
 """
 
 import os
+import time
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -20,14 +21,19 @@ load_dotenv(REPO_ROOT / ".env")
 
 mcp = FastMCP("knowledge-search")
 
+_vo = None
+_sb = None
+
 
 def _clients():
-    import voyageai
-    from supabase import create_client
+    global _vo, _sb
+    if _vo is None or _sb is None:
+        import voyageai
+        from supabase import create_client
 
-    vo = voyageai.Client(api_key=os.environ["VOYAGE_API_KEY"])
-    sb = create_client(os.environ["SUPABASE_URL"], os.environ["SUPABASE_KEY"])
-    return vo, sb
+        _vo = voyageai.Client(api_key=os.environ["VOYAGE_API_KEY"])
+        _sb = create_client(os.environ["SUPABASE_URL"], os.environ["SUPABASE_KEY"])
+    return _vo, _sb
 
 
 @mcp.tool()
@@ -38,19 +44,25 @@ def search_knowledge(query: str, top_k: int = 5) -> str:
     heading. Use this before forming any opinion or recommendation — it surfaces
     cross-domain material that wouldn't fire from training knowledge alone.
     """
+    t0 = time.monotonic()
     vo, sb = _clients()
+    t_clients = time.monotonic() - t0
 
+    t1 = time.monotonic()
     result = vo.embed([query], model="voyage-3-lite", input_type="query")
     embedding = result.embeddings[0]
+    t_embed = time.monotonic() - t1
 
+    t2 = time.monotonic()
     response = sb.rpc(
         "match_knowledge_chunks",
         {"query_embedding": embedding, "match_count": top_k},
     ).execute()
+    t_rpc = time.monotonic() - t2
 
     rows = response.data
     if not rows:
-        return "No results found."
+        return f"No results found. (clients:{t_clients:.2f}s embed:{t_embed:.2f}s rpc:{t_rpc:.2f}s)"
 
     output = []
     for row in rows:
@@ -60,7 +72,7 @@ def search_knowledge(query: str, top_k: int = 5) -> str:
         )
 
     chunk_count = len(rows)
-    header = f"*{chunk_count} chunk(s) retrieved*\n\n"
+    header = f"*{chunk_count} chunk(s) retrieved — clients:{t_clients:.2f}s embed:{t_embed:.2f}s rpc:{t_rpc:.2f}s*\n\n"
     return header + "\n\n---\n\n".join(output)
 
 

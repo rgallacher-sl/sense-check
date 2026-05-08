@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 PostToolUse hook (Write matcher)
-Re-indexes a knowledge/ file into ChromaDB when it is written.
+Re-indexes a knowledge/ file into Supabase when it is written.
 Runs silently — failures do not block the write.
 """
 
