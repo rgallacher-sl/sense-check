@@ -42,12 +42,10 @@ def _do_search(query: str, top_k: int, path_prefix: str | None = None) -> str:
     embedding = result.embeddings[0]
     t_embed = time.monotonic() - t1
 
-    # Fetch extra rows to compensate for client-side prefix filtering
-    fetch_count = top_k * 3 if path_prefix else top_k
     t2 = time.monotonic()
     response = _sb.rpc(
         "match_knowledge_chunks",
-        {"query_embedding": embedding, "match_count": fetch_count},
+        {"query_embedding": embedding, "match_count": top_k * 3},
     ).execute()
     t_rpc = time.monotonic() - t2
 
