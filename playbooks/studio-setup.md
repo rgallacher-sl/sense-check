@@ -2,7 +2,77 @@
 type: personal
 ---
 
-# Studio Setup — Complete Reference
+# Studio Setup — Draft Plan (nothing decided yet)
+
+---
+
+## What We Know
+
+### Room
+- ~3.5m × 5m
+- Desk positioned on the third rule for acoustics
+- Island position — space on all sides
+- Left side must stay clear (path to ensuite)
+- Right side: guitar rack (5-way Hercules), then bass trap, then wall
+- Behind desk: weights bench, not much clearance
+
+### Desk
+- 160cm wide × 80cm deep
+- Dell monitors on a pillar clamp at the back, centred
+- KRKs on IsoAcoustics at back left and right corners
+- PC under desk to the left
+- Macbook centre front — fixed, can't move without breaking stereo image or monitor sightlines
+
+### Current desk surface (left to right)
+- Dining placemat (far left)
+- MOTU + Captor 8 + Stream Deck + Reamp stacked on top
+- Palette 62 modular case
+- FATSO + Workhorse + RNDI stacked on top
+- BSP + DFAM in front
+- Macbook + keyboard
+- Notebook + pen (far right)
+
+### Gear inventory (all owned)
+- MOTU Ultralite MK4
+- Empirical Labs FATSO
+- API Workhorse 500-series lunchbox + Elysia Skulpter 500
+- KRK Rokit 5 x2
+- Moog Palette 62 modular case
+- Moog DFAM
+- Neve Designs RNDI
+- Radial Reamp box
+- Two Notes Captor 8
+- Komplete Kontrol A61
+- Beatstep Pro (BSP)
+- Guitar amp (in living room — casual playing, not recording)
+- Guitars on 5-way Hercules rack (right of desk)
+- Chase Bliss Thermae
+- EarthQuaker overdrive
+- Stream Deck
+
+### Goals
+- Minimise friction between idea and execution
+- Easy to start and resume sessions
+- No wasted space, every component feeds the end goal
+- Better separation between work mode and music mode (same desk, same room)
+
+### What needs to be in arm's reach
+- BSP, DFAM, Palette 62 — played/patched directly
+- Macbook — calls and work
+- Komplete Kontrol A61 — playing keys
+- Stream Deck — macro commands
+- Notebook + pen
+
+### Set and forget (don't need to be on desk surface)
+- MOTU, FATSO, Workhorse/Skulpter, RNDI, Radial Reamp, Captor 8
+
+### Open questions
+- Where does the set-and-forget gear go (under desk rack, side rack, other)?
+- Patchbay: buy it, where does it live?
+- KVM switch: buy it, simplifies Macbook/PC monitor sharing
+- How to create a mode switch feeling when the physical setup can't change much
+- Ableton template: needs building properly
+- Pedal integration: Thermae + EarthQuaker overdrive, no board, routing TBD
 
 ---
 
@@ -53,7 +123,7 @@ type: personal
 | 3 | Modular L | Palette 62 out L → long cable → MOTU In 3 |
 | 4 | Modular R | Palette 62 out R → long cable → MOTU In 4 |
 | 5 | DFAM | DFAM audio out → long cable → MOTU In 5 |
-| 6 | Pedal return | Pedal board out → MOTU In 6 |
+| 6 | Pedal return (TBC) | Pedal out → MOTU In 6 — routing TBD |
 | 7 | FATSO return L | FATSO out L → MOTU In 7 |
 | 8 | FATSO return R | FATSO out R → MOTU In 8 |
 
@@ -67,7 +137,7 @@ type: personal
 | 4 | Headphones R | MOTU Out 4 → headphones |
 | 5 | FATSO send L | MOTU Out 5 → FATSO in L |
 | 6 | FATSO send R | MOTU Out 6 → FATSO in R |
-| 7 | Reamp/pedal send | MOTU Out 7 → Radial Reamp → Pedal board in |
+| 7 | Reamp send (TBC) | MOTU Out 7 → Radial Reamp → pedal in — routing TBD |
 | 8 | Spare | — |
 
 ### Hardware Insert Loops
@@ -78,11 +148,11 @@ MOTU Out 5/6 → FATSO in L/R → FATSO out L/R → MOTU In 7/8
 ```
 Always patched. Engaged or bypassed via External Audio Effect on Ableton master.
 
-**Pedal loop (reamp):**
+**Pedal loop (reamp) — TBD:**
 ```
-MOTU Out 7 → Radial Reamp → Pedal board in → Pedal board out → MOTU In 6
+MOTU Out 7 → Radial Reamp → pedal in → pedal out → MOTU In 6
 ```
-Always patched. Any channel or bus in Ableton can route through it via External Audio Effect on Return A.
+Pedals owned: Chase Bliss Thermae, EarthQuaker overdrive (TBC which one). Interested in expanding for guitar and synth use — both direct and reamped. No pedalboard yet; routing and signal chain not decided.
 
 **Guitar recording chain:**
 ```
@@ -140,11 +210,11 @@ Top row = sources (outputs from gear). Bottom row = destinations (inputs to gear
 - RNDI out → MOTU In 2
 - Modular out L/R → MOTU In 3/4
 - DFAM out → MOTU In 5
-- Pedal board return → MOTU In 6
+- Pedal return → MOTU In 6 (TBD)
 - FATSO out L/R → MOTU In 7/8
 - MOTU Out 5/6 → FATSO in L/R
-- MOTU Out 7 → Radial Reamp in
-- Radial Reamp out → Pedal board in
+- MOTU Out 7 → Radial Reamp in (TBD)
+- Radial Reamp out → pedal in (TBD)
 
 ---
 
@@ -241,7 +311,7 @@ One button press switches monitors, mouse, and keyboard between Macbook (work) a
 
 | Item | Purpose | Approx cost |
 |------|---------|-------------|
-| Cioks DC7 or Strymon Zuma | Isolated pedal power, replaces all wall warts | £150–200 |
+| Cioks DC7 or Strymon Zuma | Isolated pedal power if pedal setup grows | £150–200 |
 | Neutrik NYS-SPP-L 48-point patchbay | Permanent patch, clean cable management | £60–80 |
 | Two-tier keyboard stand | Jam station — BSP on top, Palette 62 + DFAM on shelf | £40–60 |
 | Ableton Move | Sketching away from desk | £350 |
