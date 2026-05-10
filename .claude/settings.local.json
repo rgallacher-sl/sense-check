@@ -127,7 +127,18 @@
       "mcp__sketch__get_sketch",
       "mcp__figma__whoami",
       "mcp__figma__generate_diagram",
-      "PowerShell(claude mcp list 2>&1)"
+      "PowerShell(claude mcp list 2>&1)",
+      "PowerShell(python -c \"import voyageai; print\\('ok'\\)\" 2>&1)",
+      "PowerShell(python -c \"import mcp; print\\('ok'\\)\" 2>&1)",
+      "PowerShell(python -c \"from mcp.server.fastmcp import FastMCP; print\\('fastmcp ok'\\)\" 2>&1)",
+      "PowerShell(Get-ChildItem \"$env:LOCALAPPDATA\\\\Claude\" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 20 FullName)",
+      "PowerShell(Get-ChildItem \"$env:USERPROFILE\\\\.claude\\\\\" -ErrorAction SilentlyContinue | Select-Object Name, FullName)",
+      "PowerShell(Get-ChildItem -Path \"$env:USERPROFILE\\\\.claude\\\\\" -Force | Select-Object Name, FullName)",
+      "PowerShell(Test-Path \"$env:USERPROFILE\\\\.claude\" ; dir \"$env:USERPROFILE\\\\.claude\" -Force 2>&1)",
+      "PowerShell(Get-ChildItem \"$env:APPDATA\\\\Code\\\\User\\\\\" -Filter \"settings.json\" -ErrorAction SilentlyContinue | Select-Object FullName; Select-String -Path \"$env:APPDATA\\\\Code\\\\User\\\\settings.json\" -Pattern \"knowledge-search\" -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-ChildItem \"$env:LOCALAPPDATA\\\\Claude\\\\\" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 20 FullName)",
+      "PowerShell(python -c \"import anyio; print\\(anyio.__version__\\); import anyio.to_thread; print\\('anyio.to_thread ok'\\)\" 2>&1)",
+      "PowerShell(python -c \"import anyio.to_thread; print\\(dir\\(anyio.to_thread\\)\\)\" 2>&1)"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",
