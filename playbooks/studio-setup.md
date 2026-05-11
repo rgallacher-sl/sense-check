@@ -76,6 +76,62 @@ type: personal
 
 ---
 
+## Ableton Workflow (nothing decided yet)
+
+### Context
+- Ableton Live 10 Suite (upgrade to 12 makes sense before building anything on top)
+- Primarily Arrangement View, uses Session View too
+- One active project at a time — always the most recent
+- Sessions get slow around 30 tracks, mostly sample-based instruments
+- No naming, colour coding, or organisation system currently
+- Hardware inputs need manual arming each session
+
+### Principles
+- AI and automation handle the admin, creative decisions stay with the user
+- Goal is zero friction around the creative work, not creative assistance
+
+### Valuable automation (via AbletonOSC / Max for Live + Stream Deck)
+
+**On open / session prep**
+- Auto-arm hardware inputs
+- Configure external audio effects routing
+- Freeze inactive but unfrozen tracks
+
+**During a session**
+- One button to freeze all CPU-heavy tracks
+- Auto-save on a timer
+
+**Organisation**
+- Auto colour code tracks by type
+- Auto name tracks consistently
+- Group and collapse tracks by type
+
+**On close / export prep**
+- Collect and save project assets
+- Timestamped backup to separate location
+
+**Browser / presets**
+- Tag and surface go-to sounds
+- Flag presets used in finished tracks to avoid repetition
+
+**Session state**
+- Notes attached to a session — where you were, what needs doing next
+- Version snapshots at key points
+
+**Mixing**
+- Gain staging checks — flag tracks that are too hot
+- Loudness metering against a target
+
+**Arrangement**
+- Consistent section markers across projects (intro, drop, outro etc.)
+- Template arrangement with placeholder sections
+
+**File hygiene**
+- Flag unused samples and clips
+- Enforce consistent project folder structure
+
+---
+
 ## Power
 
 **Socket 1 (audio side) → Belkin 1:**
