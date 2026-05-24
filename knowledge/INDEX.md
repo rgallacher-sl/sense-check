@@ -17,6 +17,9 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [linear-thinkertoys-analysis.md](creative-thinking/linear-thinkertoys-analysis.md) — Tug-of-War (force field), Idea Box (morphological analysis), FCB Grid, Lotus Blossom, Phoenix CIA checklist (30+ questions), Key Word Matrix, Future Fruit scenarios
 - [intuitive-thinkertoys.md](creative-thinking/intuitive-thinkertoys.md) — 12 right-brain techniques: Chilling Out, Blue Roses, Three B's incubation, Rattlesnakes and Roses (analogies), Stone Soup (fantasy questions), Janusian Thinking, Dreamscape, Da Vinci's, Dali's hypnagogic technique, Not Kansas, The Shadow, Book of the Dead
 - [group-creative-facilitation.md](creative-thinking/group-creative-facilitation.md) — Koinonia group unity principles, Orthodox brainstorming procedure, Brainwriting/Gallery Method, SIL (Successive Integration), Murder Board stress-testing, PMI evaluation framework
+- [beautiful-constraint-mindset.md](creative-thinking/beautiful-constraint-mindset.md) — Three attitudinal stages (Victim/Neutralizer/Transformer) and path dependence techniques — diagnosing and shifting how teams respond to constraints
+- [propelling-questions.md](creative-thinking/propelling-questions.md) — Propelling Questions (bold ambition + fixed constraint) and six Can-If launch pads for constraint-driven ideation — Audi Le Mans and Citizen M examples
+- [constraint-abundance.md](creative-thinking/constraint-abundance.md) — Resource Quadrant Map for trading with external partners, Fertile Zero tactics for zero-budget impact, mental contrasting, and traits of constraint-driven cultures
 
 ---
 
@@ -86,7 +89,16 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [research-data-collection.md](service-design/research-data-collection.md) — Field research methods: Contextual Interview, In-Depth Interview, Focus Groups, Ethnography, Cultural Probes — with duration, participants, and pitfalls
 - [research-visualization-synthesis.md](service-design/research-visualization-synthesis.md) — Synthesis methods: Research Walls, Key Insights, Jobs-To-Be-Done, Personas, Journey Maps, User Stories, Research Reports
 - [administrative-burden-reduction.md](service-design/administrative-burden-reduction.md) — Three burden cost types (learning/compliance/psychological), four reduction patterns (once-only, proactive, real-time, notifications), and Universal Credit failure mode analysis
+- [stakeholder-discovery-product-kickoff.md](service-design/stakeholder-discovery-product-kickoff.md) — Role-specific inquiry lines for marketing, engineering, sales, and SME interviews at product kickoff; identifying hidden veto holders (torpedoes)
 - [public-service-platform-architecture.md](service-design/public-service-platform-architecture.md) — Five-layer platform anatomy, rules-as-code, data-as-infrastructure vs data-sharing, designing the seams, and accountability requirements for automated decisions
+- [delivery-mechanisms-communication.md](service-design/delivery-mechanisms-communication.md) — Web portal, mobile app, email, SMS, rich messaging (WhatsApp/RCS), push, QR, NFC, calendar invite, post — when-to-use, pitfalls, scalability, and maturity
+- [delivery-mechanisms-support.md](service-design/delivery-mechanisms-support.md) — Chatbot/IVR (rule-based and LLM), live agent, phone call, remote video assist, co-browsing, community forum — when-to-use, pitfalls, and maturity
+- [delivery-mechanisms-identity.md](service-design/delivery-mechanisms-identity.md) — Local login, SSO, passkeys (WebAuthn), MFA options (SMS/TOTP/hardware key), biometrics, digital wallet, vouching, identity proofing — when-to-use and maturity
+- [delivery-mechanisms-physical-digital.md](service-design/delivery-mechanisms-physical-digital.md) — Contactless tap access, self-service kiosks, smart lockers, digital keys, vending/ticket machines — when-to-use, pitfalls, and maturity
+- [delivery-mechanisms-payments.md](service-design/delivery-mechanisms-payments.md) — PSP gateway, POS terminal, contactless wallet, subscription billing, bank transfer and open banking — when-to-use, pitfalls, and maturity
+- [delivery-mechanisms-automation.md](service-design/delivery-mechanisms-automation.md) — Workflow engines, RPA, webhooks, iPaaS, AI-assisted automation, document upload, third-party API integration — when-to-use, pitfalls, and maturity
+- [delivery-mechanisms-human-review.md](service-design/delivery-mechanisms-human-review.md) — Queued verification, follow-up comms, escalation, audit archiving, support ticketing — when-to-use, pitfalls, and maturity
+- [delivery-mechanisms-emerging.md](service-design/delivery-mechanisms-emerging.md) — Wearables, voice interfaces, gesture/proximity, geofencing, multilingual translation, personal data vaults, predictive services — when-to-use and maturity
 
 ---
 

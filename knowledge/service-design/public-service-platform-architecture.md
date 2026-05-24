@@ -75,6 +75,14 @@ Public services shift accountability risk when they automate decisions.
 
 ---
 
+## See also
+
+- [delivery-mechanisms-communication.md](delivery-mechanisms-communication.md) — channel options for the components layer (messaging, notifications)
+- [delivery-mechanisms-identity.md](delivery-mechanisms-identity.md) — credential and identity mechanism options for the credentials layer
+- [delivery-mechanisms-automation.md](delivery-mechanisms-automation.md) — automation patterns for the rules and components layers
+
+---
+
 ## Beyond "start with user needs"
 
 "Start with user needs" (GDS era framing) is insufficient for complex public services.

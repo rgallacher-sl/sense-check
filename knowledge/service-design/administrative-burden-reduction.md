@@ -56,3 +56,10 @@ Universal Credit (UK) demonstrates that digital transformation can simultaneousl
 - "Spare room" penalty assumptions were embedded in eligibility logic.
 
 **Design implication:** Most burden in digital services originates from policy assumptions baked into code, not from interface failures. Service teams must interrogate the assumptions underlying eligibility rules, not just the UX of the form.
+
+---
+
+## See also
+
+- [delivery-mechanisms-communication.md](delivery-mechanisms-communication.md) — channel selection for proactive notifications and once-only data delivery
+- [delivery-mechanisms-automation.md](delivery-mechanisms-automation.md) — automation patterns for proactive and real-time services

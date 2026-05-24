@@ -176,7 +176,7 @@ When new information, documentation, or research arrives — use this table to d
 | Reusable AI workflow playbooks | `playbooks/` in the sense-check repo | Always write here regardless of which repo you're working in — path is `playbooks/` when inside sense-check, `sense-check/playbooks/` when referenced from another repo |
 | Research or external articles | `references/` | Summarise key points and relevance — don't just link |
 | Sketch files and behaviour briefs | `sketches/` | Excalidraw `.excalidraw` files + `.md` briefs — read by sketch MCP server or directly by any agent. `brief.md` = project-wide context; `sketch-name.md` = sketch-specific notes |
-| Session case studies | `examples/` | Agent-readable case studies — problem type, steering that was needed, prompt that worked. Retrieved by knowledge-search. Do not write narrative; write for retrieval. |
+| Session case studies | `examples/` (in sense-check), `C:\Users\Ryan\Documents\GitHub\sense-check\examples\` (from other repos) | Agent-readable case studies — problem type, steering that was needed, prompt that worked. Retrieved by knowledge-search. Do not write narrative; write for retrieval. |
 | Sensitive config, secrets, env vars | `.env` (never committed) | See `protect-sensitive.py` hook |
 
 **Rules:**
