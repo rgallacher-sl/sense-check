@@ -1,13 +1,13 @@
 ---
 name: delivery-mechanisms-human-review
-description: Human review and support closure mechanisms — queued verification, follow-up communication, escalation, audit archiving, support ticketing — when-to-use, pitfalls, and infrastructure maturity
+description: Human review and support closure mechanisms — queued verification, follow-up communication, escalation, audit archiving, support ticketing — when-to-use, pitfalls, and infrastructure maturity. Load at mechanism selection stage, after the review or closure need is defined — not during problem diagnosis.
 type: knowledge
 last_verified: 2026-05-24
 ---
 
 # Delivery Mechanisms — Human Review & Support Closure
 
-Reference table for mechanisms that close cases through human judgement, communication, or record-keeping. One row per mechanism. Ratings reflect May 2026 maturity.
+Reference table for mechanisms that close cases through human judgement, communication, or record-keeping. One row per mechanism. Ratings reflect May 2026 maturity. Curated reference — supplement with model knowledge; not exhaustive.
 
 ---
 

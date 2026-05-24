@@ -1,13 +1,13 @@
 ---
 name: delivery-mechanisms-physical-digital
-description: Physical-digital convergence mechanisms — contactless tap access, self-service kiosks, smart lockers, digital keys, vending and ticket machines — when-to-use, pitfalls, and infrastructure maturity
+description: Physical-digital convergence mechanisms — contactless tap access, self-service kiosks, smart lockers, digital keys, vending and ticket machines — when-to-use, pitfalls, and infrastructure maturity. Load at mechanism selection stage, after the physical touchpoint need is defined — not during problem diagnosis.
 type: knowledge
 last_verified: 2026-05-24
 ---
 
 # Delivery Mechanisms — Physical–Digital Convergence
 
-Reference table for mechanisms that bridge physical presence and digital services. One row per mechanism. Ratings reflect May 2026 maturity.
+Reference table for mechanisms that bridge physical presence and digital services. One row per mechanism. Ratings reflect May 2026 maturity. Curated reference — supplement with model knowledge; not exhaustive.
 
 ---
 

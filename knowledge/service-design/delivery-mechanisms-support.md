@@ -1,13 +1,13 @@
 ---
 name: delivery-mechanisms-support
-description: Which assistance and support mechanisms to use — chatbot, IVR, live agent, phone call, video assist, co-browsing, community forum — when-to-use, pitfalls, and infrastructure maturity
+description: Which assistance and support mechanisms to use — chatbot, IVR, live agent, phone call, video assist, co-browsing, community forum — when-to-use, pitfalls, and infrastructure maturity. Load at channel selection stage, after the support need is defined — not during problem diagnosis.
 type: knowledge
 last_verified: 2026-05-24
 ---
 
 # Delivery Mechanisms — Assistance & Support
 
-Reference table for selecting support and assistance channels. One row per mechanism. Ratings reflect May 2026 maturity.
+Reference table for selecting support and assistance channels. One row per mechanism. Ratings reflect May 2026 maturity. Curated reference — supplement with model knowledge; not exhaustive.
 
 **Chatbot note:** Rule-based chatbots (intent classification, decision trees) and LLM-powered assistants are distinct products with different failure modes. The row below covers both — the pitfalls differ significantly.
 

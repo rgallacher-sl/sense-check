@@ -1,13 +1,13 @@
 ---
 name: delivery-mechanisms-identity
-description: Which identity and access mechanisms to use — local login, SSO, passkeys, MFA options, biometrics, digital wallets, vouching, identity proofing — when-to-use, pitfalls, and infrastructure maturity
+description: Which identity and access mechanisms to use — local login, SSO, passkeys, MFA options, biometrics, digital wallets, vouching, identity proofing — when-to-use, pitfalls, and infrastructure maturity. Load at mechanism selection stage, after the identity requirement is defined — not during problem diagnosis.
 type: knowledge
 last_verified: 2026-05-24
 ---
 
 # Delivery Mechanisms — Identity & Access
 
-Reference table for selecting identity and authentication mechanisms. One row per mechanism. Ratings reflect May 2026 maturity.
+Reference table for selecting identity and authentication mechanisms. One row per mechanism. Ratings reflect May 2026 maturity. Curated reference — supplement with model knowledge; not exhaustive.
 
 See also: [hosting-and-security.md](../architecture/hosting-and-security.md) — auth implementation decisions, encryption, and data residency considerations that must be resolved early.
 

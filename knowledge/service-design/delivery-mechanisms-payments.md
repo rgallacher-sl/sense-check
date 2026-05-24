@@ -1,13 +1,13 @@
 ---
 name: delivery-mechanisms-payments
-description: Which payment mechanisms to use — PSP gateway, POS terminal, contactless wallet, subscriptions, bank transfer and open banking — when-to-use, pitfalls, and infrastructure maturity
+description: Which payment mechanisms to use — PSP gateway, POS terminal, contactless wallet, subscriptions, bank transfer and open banking — when-to-use, pitfalls, and infrastructure maturity. Load at mechanism selection stage, after the payment requirement is defined — not during problem diagnosis.
 type: knowledge
 last_verified: 2026-05-24
 ---
 
 # Delivery Mechanisms — Transactions & Payments
 
-Reference table for selecting payment and transaction mechanisms. One row per mechanism. Ratings reflect May 2026 maturity.
+Reference table for selecting payment and transaction mechanisms. One row per mechanism. Ratings reflect May 2026 maturity. Curated reference — supplement with model knowledge; not exhaustive.
 
 ---
 

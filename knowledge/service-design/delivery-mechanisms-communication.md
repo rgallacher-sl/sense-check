@@ -1,13 +1,13 @@
 ---
 name: delivery-mechanisms-communication
-description: Which communication and discovery channels to use for a digital service — web portal, mobile app, email, SMS, push, QR, NFC, rich messaging, calendar, post — when-to-use, pitfalls, scalability, and infrastructure maturity
+description: Which communication and discovery channels to use for a digital service — web portal, mobile app, email, SMS, push, QR, NFC, rich messaging, calendar, post — when-to-use, pitfalls, scalability, and infrastructure maturity. Load at channel selection stage, after the delivery need is defined — not during problem diagnosis.
 type: knowledge
 last_verified: 2026-05-24
 ---
 
 # Delivery Mechanisms — Communication & Discovery
 
-Reference table for selecting communication and discovery channels. One row per mechanism. Ratings reflect May 2026 maturity.
+Reference table for selecting communication and discovery channels. One row per mechanism. Ratings reflect May 2026 maturity. Curated reference — supplement with model knowledge; not exhaustive.
 
 See also: [administrative-burden-reduction.md](administrative-burden-reduction.md) — proactive notification patterns map directly to the push, SMS, and email rows below.
 

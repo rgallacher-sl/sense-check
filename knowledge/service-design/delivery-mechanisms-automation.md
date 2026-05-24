@@ -1,13 +1,13 @@
 ---
 name: delivery-mechanisms-automation
-description: Which automation and integration mechanisms to use — workflow engines, RPA, webhooks, iPaaS, AI-assisted automation, document upload, third-party API integration — when-to-use, pitfalls, and infrastructure maturity
+description: Which automation and integration mechanisms to use — workflow engines, RPA, webhooks, iPaaS, AI-assisted automation, document upload, third-party API integration — when-to-use, pitfalls, and infrastructure maturity. Load at mechanism selection stage, after the automation opportunity is identified — not during problem diagnosis.
 type: knowledge
 last_verified: 2026-05-24
 ---
 
 # Delivery Mechanisms — Automation & Integration
 
-Reference table for selecting automation and integration patterns. One row per mechanism. Ratings reflect May 2026 maturity.
+Reference table for selecting automation and integration patterns. One row per mechanism. Ratings reflect May 2026 maturity. Curated reference — supplement with model knowledge; not exhaustive.
 
 See also: [automation-vs-ai-opportunity.md](../../playbooks/automation-vs-ai-opportunity.md) — rules-based vs LLM classifier vs genuine agent decision table. Load before choosing the AI-Assisted Automation row.
 See also: [automation-candidate-discovery.md](../../playbooks/automation-candidate-discovery.md) — 20-dimension scoring for identifying which processes to target.

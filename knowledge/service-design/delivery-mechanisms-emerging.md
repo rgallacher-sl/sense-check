@@ -1,13 +1,13 @@
 ---
 name: delivery-mechanisms-emerging
-description: Emerging and ambient interface mechanisms — wearables, voice, gesture, geofencing, multilingual translation, personal data vaults, predictive services — when-to-use, pitfalls, and infrastructure maturity
+description: Emerging and ambient interface mechanisms — wearables, voice, gesture, geofencing, multilingual translation, personal data vaults, predictive services — when-to-use, pitfalls, and infrastructure maturity. Load at mechanism selection stage, after the delivery need is defined — not during problem diagnosis.
 type: knowledge
 last_verified: 2026-05-24
 ---
 
 # Delivery Mechanisms — Emerging & Ambient Interfaces
 
-Reference table for ambient, sensor-driven, and emerging interaction mechanisms. One row per mechanism. Ratings reflect May 2026 maturity.
+Reference table for ambient, sensor-driven, and emerging interaction mechanisms. One row per mechanism. Ratings reflect May 2026 maturity. Curated reference — supplement with model knowledge; not exhaustive.
 
 ---
 

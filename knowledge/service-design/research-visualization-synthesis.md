@@ -194,6 +194,42 @@ type: project
 
 ---
 
+## Prioritizing JTBD Outcomes: Opportunity Scoring
+
+**Use when:** You have a set of desired outcome statements and need to identify which unmet needs to target for development.
+
+**Source:** Ulwick, A.W. (2016). *Competing Against Luck*; GoToMeeting case in Kalbach, J. (2016). *Mapping Experiences.*
+
+**Opportunity score formula:** `Importance + (Importance − Satisfaction)`
+
+- Rate each outcome on Importance (1–10) and current Satisfaction (1–10).
+- Scores above ~10 indicate underserved needs — high importance, low satisfaction.
+- Scores below ~5 indicate overserved needs — low importance, high satisfaction.
+
+**What the score reveals:**
+
+| Score range | Interpretation | Action |
+| --- | --- | --- |
+| Above 10 | Underserved — high importance, low satisfaction | Prioritize for development |
+| 5–10 | Appropriately served | Maintain |
+| Below 5 | Overserved — low importance, high satisfaction | Reduce investment |
+
+**GoToMeeting applied process:**
+
+1. Conduct 40+ on-site interviews — expect ~1,500 pages of transcript for full mental model fidelity.
+2. Build a Mental Model of the target domain (e.g., "work collaboration") — see [[mental-model-methodology]].
+3. Derive desired outcome statements from the mental model's behavior towers.
+4. Survey users: rate each outcome on Importance and Satisfaction (1–10).
+5. Calculate Opportunity Score per outcome.
+6. Rank by score — prioritize development on the highest scorers (underserved needs).
+
+**Nuances:**
+
+- Outcome statements must be in JTBD language: "When [situation], I want to [outcome], so I can [result]." Generic statements score inaccurately.
+- Combine with the mental model to ensure outcome statements cover the full behavioral landscape, not just the obvious ones.
+
+---
+
 ## Compiling Research Reports
 
 **Use when:** Justifying budget, securing buy-in, or creating a compendium for reuse.

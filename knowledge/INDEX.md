@@ -67,6 +67,10 @@ Load this file first. Identify which files are relevant to your task, then read 
 
 - [workshop-tactics/index.md](facilitation/workshop-tactics/index.md) — Curated workshop tactics deck organised by purpose with pre-sequenced sessions and individual tactics including duration, prerequisites, and steps
 - [visual-facilitation-patterns.md](facilitation/visual-facilitation-patterns.md) — Visual canvas and sketch patterns for product/strategy facilitation: Empathy Map, Journey Map, Value Proposition Canvas, SWAM, PESTLE, Experience Canvas, Team Purpose Map, Build-a-Bridge, Goal Barriers, Superhero Booth, Concept Modeling — sections and facilitation steps
+- [meeting-design-cognitive-constraints.md](facilitation/meeting-design-cognitive-constraints.md) — Memory stage durations (working ~30s, intermediate 2–3h), cognitive dissonance rule for slides, manipulatives, and the 30-minute biology limit — Hoffman
+- [meeting-design-agenda-architecture.md](facilitation/meeting-design-agenda-architecture.md) — Points-of-agreement formula (N×(N-1)/2), 7-person efficiency ceiling, 6-and-90 rule, pacing arithmetic (5 ideas per 10 mins), meeting cost formula — Hoffman
+- [meeting-design-facilitation-roles.md](facilitation/meeting-design-facilitation-roles.md) — Four facilitation roles (Doyle/Strauss), convergent/divergent pattern rules, divergence-only error, Humble vs Proud Inquiry question types — Hoffman
+- [meeting-design-templates.md](facilitation/meeting-design-templates.md) — Structured formats: Quickoff, KJ Method brainstorm, ARCI kickoff workshop, Daily Scrum, Blameless Postmortem, Golden Tickets technique — Hoffman
 
 ---
 
@@ -99,6 +103,9 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [delivery-mechanisms-automation.md](service-design/delivery-mechanisms-automation.md) — Workflow engines, RPA, webhooks, iPaaS, AI-assisted automation, document upload, third-party API integration — when-to-use, pitfalls, and maturity
 - [delivery-mechanisms-human-review.md](service-design/delivery-mechanisms-human-review.md) — Queued verification, follow-up comms, escalation, audit archiving, support ticketing — when-to-use, pitfalls, and maturity
 - [delivery-mechanisms-emerging.md](service-design/delivery-mechanisms-emerging.md) — Wearables, voice interfaces, gesture/proximity, geofencing, multilingual translation, personal data vaults, predictive services — when-to-use and maturity
+- [alignment-diagram-selection.md](service-design/alignment-diagram-selection.md) — Which alignment diagram to use: service blueprint vs customer journey map vs experience map vs mental model vs spatial map — selection rules and confusable pairs
+- [mental-model-methodology.md](service-design/mental-model-methodology.md) — Indi Young's mental model framework: task-based audience segmentation, behaviour towers, gap analysis, Three C's strategic advantages, and 10-year roadmap continuity
+- [non-directed-interviewing.md](service-design/non-directed-interviewing.md) — Indi Young's non-directed interview technique: six rules, inner three-year-old method, and 60–120 behaviour extraction per participant
 
 ---
 
