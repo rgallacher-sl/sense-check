@@ -53,13 +53,15 @@ High per-instance effort = high value per automation. Distinguish *doing* time f
 
 ### 3. Interrupt Cost and Flow Disruption
 
-Agents are asynchronous. Tasks that repeatedly pull skilled people out of deep work carry a hidden cost far beyond handling time.
+Agents are asynchronous. Tasks that repeatedly pull skilled people out of deep work carry a hidden cost far beyond handling time. Agents also have no off-hours — work queued on Friday completes by Monday rather than waiting for someone to open their laptop. Tasks currently bottlenecked on human availability (time-of-day, day-of-week) are strong candidates.
 
 **Discovery questions:**
 - How does this work get initiated — scheduled, ad-hoc, triggered by someone asking?
 - Who does it land on, and what were they doing when it arrived?
 - How often does someone get pulled into this mid-task on something else?
 - What does it cost when this is delayed by a day because someone was busy?
+- Does this work sit waiting overnight or over the weekend? What would change if it didn't?
+- Are there tasks that only happen during business hours because that's when a human is available — not because the task requires it?
 
 ---
 

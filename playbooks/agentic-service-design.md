@@ -108,6 +108,7 @@ Agentic systems have capabilities that humans structurally cannot replicate. Wit
 
 Core agentic capabilities to reason from:
 - Monitor continuously across all channels without fatigue or distraction
+- Operate without time boundaries — work doesn't wait for business hours or the next working day
 - Act proactively before being triggered — anticipate rather than respond
 - Apply policy instantly and consistently at any volume
 - Match and correlate information across systems simultaneously
