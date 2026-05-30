@@ -96,6 +96,17 @@ def index_file(file_path: Path, vo, sb) -> int:
     return len(rows)
 
 
+def prune_deleted(sb, live_paths: set[str]):
+    """Remove Supabase rows whose file_path no longer exists on disk."""
+    response = sb.table("knowledge_chunks").select("file_path").execute()
+    indexed_paths = {row["file_path"] for row in response.data}
+    stale = indexed_paths - live_paths
+    for path in stale:
+        sb.table("knowledge_chunks").delete().eq("file_path", path).execute()
+        print(f"  pruned: {path}")
+    return len(stale)
+
+
 def index_all():
     vo, sb = _clients()
 
@@ -105,6 +116,9 @@ def index_all():
     examples_files = sorted(EXAMPLES_DIR.rglob("*.md")) if EXAMPLES_DIR.exists() else []
 
     files = knowledge_files + examples_files
+    live_paths = {
+        str(f.relative_to(REPO_ROOT)).replace("\\", "/") for f in files
+    }
 
     total_chunks = 0
     for f in files:
@@ -113,7 +127,8 @@ def index_all():
         print(f"  {rel}: {n} chunks")
         total_chunks += n
 
-    print(f"\nDone: {len(files)} files, {total_chunks} chunks indexed.")
+    pruned = prune_deleted(sb, live_paths)
+    print(f"\nDone: {len(files)} files, {total_chunks} chunks indexed, {pruned} stale file(s) pruned.")
 
 
 if __name__ == "__main__":

@@ -92,6 +92,16 @@
         ]
       },
       {
+        "matcher": "mcp__knowledge-search__search_knowledge",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/log-knowledge-access.py 2>/dev/null || python .claude/hooks/log-knowledge-access.py",
+            "timeout": 5
+          }
+        ]
+      },
+      {
         "matcher": "Write",
         "hooks": [
           {

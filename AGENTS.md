@@ -38,6 +38,7 @@ This is a boilerplate — it contains the full set of skills across all project 
 | [composition-patterns](skills/composition-patterns/SKILL.md) | Refactoring components with boolean prop proliferation or designing reusable component APIs |
 | [copilot-sdk](skills/copilot-sdk/SKILL.md) | Building applications powered by GitHub Copilot programmatically |
 | [skill-creator](skills/skill-creator/SKILL.md) | Creating or updating a skill in this boilerplate |
+| [capture](skills/capture/SKILL.md) | Ryan says "capture this", "note that", or flags a steering moment or wrong assumption |
 | [knowledge-formatting](skills/knowledge-formatting/SKILL.md) | Writing content for agent retrieval — knowledge base entries, memory files, RAG chunks, context documents |
 | [context-eval](skills/context-eval/SKILL.md) | Evaluating whether a proposed context document (knowledge file, skill, or reference) is worth writing — run before creating any new context document |
 | [lint-knowledge](skills/lint-knowledge/SKILL.md) | Auditing the health of the knowledge/ corpus — staleness, duplicate coverage, structural violations, corpus size |
@@ -80,6 +81,7 @@ Ten hooks run automatically on every session via `.claude/hooks/`. Do not disabl
 | `structure-check.py` | `PostToolUse` (Write) | Checks written files for depth violations, invalid .md locations, and generic names — prompts agent to correct per `skills/repo-structure/SKILL.md` |
 | `context-eval-check.py` | `PreToolUse` (Write\|Edit) | Fires before any write to `knowledge/` — requires the agent to state its context-eval verdict before proceeding |
 | `reindex-on-write.py` | `PostToolUse` (Write) | Re-indexes the written file into Supabase via `index.py` when it's in `knowledge/` or `examples/` — keeps the search index current without a manual reindex |
+| `log-knowledge-access.py` | `PostToolUse` (mcp__knowledge-search__search_knowledge) | Logs every search_knowledge call to `examples/access-log.jsonl` — query, files returned, scores — for corpus health analysis |
 | `spec-front-matter-check.py` | `PostToolUse` (Write) | Fires when `spec.md` is written in a project that uses rg-design-system — prompts to add the required frontmatter block if missing |
 | `session-story.py` | `SessionEnd` | Journals the session to `project-story/` — problem, decisions, files changed |
 | `protect-sensitive.py` | `PreToolUse` (Write/Edit) | Blocks writes to `.env*`, keys, certs, migration files |
