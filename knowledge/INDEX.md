@@ -77,6 +77,8 @@ Load this file first. Identify which files are relevant to your task, then read 
 ## persuasion-and-influence
 
 - [pre-suasion.md](persuasion-and-influence/pre-suasion.md) — Engineering receptivity before a message lands: privileged moments, single-chute questioning, focal-is-causal mechanism, environmental priming, and ethical constraints
+- [influence-without-authority-framework.md](persuasion-and-influence/influence-without-authority-framework.md) — Cohen-Bradford six-step model for lateral influence: ally assumption, world diagnosis, currency identification, the exchange — plus stakeholder diagnostics, failure modes, and the Negative Attribution Cycle
+- [influence-currencies.md](persuasion-and-influence/influence-currencies.md) — 20-currency taxonomy for organisational influence: inspiration, task, position, relationship, and personal currencies — lookup table for what to offer a stakeholder
 
 ---
 
@@ -118,6 +120,8 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [corporate-innovation-metrics.md](strategy-and-investment/corporate-innovation-metrics.md) — Vanity vs actionable metrics, pre-defined benchmark thresholds for 90/10 decisions, and data as political shield against HiPPO resistance
 - [decision-audit-protocol.md](strategy-and-investment/decision-audit-protocol.md) — Seven-step checklist for reducing cognitive bias in strategic decisions: seek disconfirmation, ignore sunk costs, challenge authority, demand verifiable milestones
 - [measurement-under-uncertainty.md](strategy-and-investment/measurement-under-uncertainty.md) — Hubbard methodology for quantifying intangibles: Applied Information Economics, calibration techniques, Rule of Five, Fermi decomposition, Monte Carlo simulation
+- [portfolio-map-framework.md](strategy-and-investment/portfolio-map-framework.md) — Osterwalder dual-portfolio model: explore vs exploit operating logic, risk metrics (Expected Return, Innovation Risk, Death & Disruption Risk), four innovation risk types, trajectories, and governance
+- [metered-funding-vc-heuristics.md](strategy-and-investment/metered-funding-vc-heuristics.md) — VC failure rate statistics (64.8% lose money, 0.4% return 50x), metered funding phase structure, and innovation funnel data from Bosch, Amazon, Ping An, and Gore
 
 ---
 
