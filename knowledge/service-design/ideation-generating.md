@@ -6,6 +6,8 @@ type: project
 
 # Ideation: Generating Techniques
 
+Part of the ideation arc: [[ideation-framing]] → this file → [[ideation]] (sorting and deciding).
+
 ## Brainstorming
 
 **Use when:** Quantity of ideas is needed or group-wide water-testing is required.

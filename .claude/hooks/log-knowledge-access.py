@@ -18,16 +18,29 @@ LOG_PATH = REPO_ROOT / "examples" / "access-log.jsonl"
 
 data = json.load(sys.stdin)
 tool_input = data.get("tool_input", {})
-tool_response = data.get("tool_response") or data.get("tool_result") or ""
+raw_response = data.get("tool_response") or data.get("tool_result") or ""
 
 query = tool_input.get("query", "")
 if not query:
     sys.exit(0)
 
+# tool_response is a JSON string wrapping {"result": "..."} — unwrap it
+tool_response = raw_response
+if isinstance(tool_response, str):
+    try:
+        parsed = json.loads(tool_response)
+        if isinstance(parsed, dict):
+            tool_response = parsed.get("result", "") or str(parsed)
+    except (json.JSONDecodeError, TypeError):
+        pass
+
+# Em-dash (U+2014) is transmitted as CP1252 mojibake â€" — normalise before matching
+tool_response = str(tool_response).replace("â€”", "—")
+
 # Extract file paths and scores from response string
 # Format: **knowledge/path/file.md — Section** (score: 0.xxx)
 file_pattern = re.compile(r'\*\*([^\*]+\.md) — [^\*]+\*\* \(score: ([0-9.]+)\)')
-matches = file_pattern.findall(str(tool_response))
+matches = file_pattern.findall(tool_response)
 files = [{"path": m[0], "score": float(m[1])} for m in matches]
 
 session_id = os.environ.get("CLAUDE_SESSION_ID", "unknown")[:8]

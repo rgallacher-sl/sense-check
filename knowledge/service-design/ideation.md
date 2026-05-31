@@ -8,7 +8,15 @@ last_verified: 2026-05-31
 
 # Ideation Techniques — Index
 
-Each technique is in its own file. Load the file that matches the task.
+Ideation runs in three phases. Load the file that matches the current phase.
+
+| Phase | File | When |
+| ----- | ---- | ---- |
+| Frame | [[ideation-framing]] | Before generating — challenge is too broad, abstract, or not yet grounded in research |
+| Generate | [[ideation-generating]] | Divergent phase — producing quantity of ideas via brainstorming, brainwriting, bodystorming |
+| Sort, rank, decide | this file | Convergent phase — techniques below |
+
+If the challenge is already well-framed and the team has ideas to work with, load the technique below that matches the task.
 
 | Technique | When to load |
 | --------- | ------------ |

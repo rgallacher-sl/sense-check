@@ -8,7 +8,9 @@ last_verified: 2026-05-31
 
 # Ideation Framing Techniques — Index
 
-Each technique is in its own file. Load the file that matches the task.
+Framing precedes idea generation. After framing, load [[ideation-generating]] for the divergent phase, then [[ideation]] for sorting and deciding.
+
+Each framing technique is in its own file. Load the file that matches the task.
 
 | Technique | When to load |
 | --------- | ------------ |
