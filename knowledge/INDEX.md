@@ -79,6 +79,9 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [pre-suasion.md](persuasion-and-influence/pre-suasion.md) — Engineering receptivity before a message lands: privileged moments, single-chute questioning, focal-is-causal mechanism, environmental priming, and ethical constraints
 - [influence-without-authority-framework.md](persuasion-and-influence/influence-without-authority-framework.md) — Cohen-Bradford six-step model for lateral influence: ally assumption, world diagnosis, currency identification, the exchange — plus stakeholder diagnostics, failure modes, and the Negative Attribution Cycle
 - [influence-currencies.md](persuasion-and-influence/influence-currencies.md) — 20-currency taxonomy for organisational influence: inspiration, task, position, relationship, and personal currencies — lookup table for what to offer a stakeholder
+- [choice-architecture-biases.md](persuasion-and-influence/choice-architecture-biases.md) — Decoy effect, anchoring/arbitrary coherence, zero cost effect — how framing and option structure distort perceived value; load when designing pricing tiers, proposals, or any context where how choices are presented affects which gets picked
+- [social-vs-market-norms.md](persuasion-and-influence/social-vs-market-norms.md) — Two incompatible exchange modes (social vs. market), collision rules, why removing a fine doesn't restore guilt, and design implications for incentives, pricing, culture, and stakeholder relationships
+- [hot-states-and-self-control.md](persuasion-and-influence/hot-states-and-self-control.md) — Hot-cold empathy gap, procrastination mechanisms, precommitment device design — load when designing behaviour change interventions, accountability structures, or diagnosing why intentions don't translate to action
 
 ---
 
@@ -108,6 +111,7 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [alignment-diagram-selection.md](service-design/alignment-diagram-selection.md) — Which alignment diagram to use: service blueprint vs customer journey map vs experience map vs mental model vs spatial map — selection rules and confusable pairs
 - [mental-model-methodology.md](service-design/mental-model-methodology.md) — Indi Young's mental model framework: task-based audience segmentation, behaviour towers, gap analysis, Three C's strategic advantages, and 10-year roadmap continuity
 - [non-directed-interviewing.md](service-design/non-directed-interviewing.md) — Indi Young's non-directed interview technique: six rules, inner three-year-old method, and 60–120 behaviour extraction per participant
+- [quantitative-ux-analysis.md](service-design/quantitative-ux-analysis.md) — Statistical heuristics for usability testing: 5-user problem discovery probability, adjusted-Wald CIs for completion rates, log-transform rule for task times, test selection by data type, and severity framework
 
 ---
 
@@ -122,6 +126,7 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [measurement-under-uncertainty.md](strategy-and-investment/measurement-under-uncertainty.md) — Hubbard methodology for quantifying intangibles: Applied Information Economics, calibration techniques, Rule of Five, Fermi decomposition, Monte Carlo simulation
 - [portfolio-map-framework.md](strategy-and-investment/portfolio-map-framework.md) — Osterwalder dual-portfolio model: explore vs exploit operating logic, risk metrics (Expected Return, Innovation Risk, Death & Disruption Risk), four innovation risk types, trajectories, and governance
 - [metered-funding-vc-heuristics.md](strategy-and-investment/metered-funding-vc-heuristics.md) — VC failure rate statistics (64.8% lose money, 0.4% return 50x), metered funding phase structure, and innovation funnel data from Bosch, Amazon, Ping An, and Gore
+- [resulting-and-probabilistic-reasoning.md](strategy-and-investment/resulting-and-probabilistic-reasoning.md) — Why outcome quality misleads on decision quality (resulting), motivated reasoning + the intelligence trap, "Wanna bet?" as a facilitation heuristic, and luck/skill sorting in retrospectives
 
 ---
 

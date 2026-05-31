@@ -6,6 +6,36 @@ type: personal
 
 ---
 
+## What We Actually Know (confirmed)
+
+### Power
+
+- 2 wall sockets left side, 2 wall sockets right side
+- Belkin 8-way strip with 2x USB-A ports
+- Belkin 8-way strip with 2x USB-C ports
+- Basic 4-way strip
+- Both Belkin strips currently taped under desk, running to left wall
+- Stream Deck powered via USB from PC — no mains plug needed
+- Google Home not in active use
+- Concern: noise isolation — ideally all audio gear on same circuit. Left wall sockets likely same circuit (not confirmed). Splitting across walls risks ground potential difference and hum.
+
+### Gear — connector facts confirmed
+
+- MOTU Ultralite MK4: 2x combo XLR/TRS mic/instrument inputs (front), 6x TRS line in (rear), 10x TRS line out (rear), 1x TRS headphone jack — 18 in / 22 out total including digital
+- FATSO EL7X: 2x XLR in, 2x TRS in, 2x XLR out, 2x TRS out (rear) — plus sidechain insert per channel and external link jacks
+- Skulpter 500: can be used as outboard insert, not just an input pre
+
+### Open questions (carried forward)
+
+- Are left wall sockets on a different circuit to right wall sockets? (check fuse box)
+- MOTU output assignment — not decided
+- FATSO insert routing — not decided
+- Skulpter insert routing — not decided (tracking pre vs mix insert vs both)
+- Patchbay: not purchased yet
+- Pedal routing: TBD
+
+---
+
 ## What We Know
 
 ### Room
