@@ -2,6 +2,7 @@
 name: agentic-rag
 description: When should I use basic RAG vs agentic RAG, and what are the implementation patterns for query decomposition, retrieval verification, iterative deepening, and source triangulation?
 type: reference
+last_verified: 2026-05-31
 ---
 
 # Agentic RAG

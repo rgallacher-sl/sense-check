@@ -2,6 +2,7 @@
 name: agent-memory-and-context
 description: What are the four types of agent memory, how do context management strategies compare, and which storage option should I use for different retrieval needs?
 type: reference
+last_verified: 2026-05-31
 ---
 
 # Agent Memory and Context

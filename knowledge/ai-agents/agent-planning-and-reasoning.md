@@ -2,6 +2,7 @@
 name: agent-planning-and-reasoning
 description: What planning strategies do agents use, how does plan-then-execute compare to ReAct, and what are the specific countermeasures for common agent failure modes?
 type: reference
+last_verified: 2026-05-31
 ---
 
 # Agent Planning and Reasoning

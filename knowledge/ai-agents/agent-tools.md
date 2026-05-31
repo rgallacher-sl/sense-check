@@ -2,6 +2,7 @@
 name: agent-tools
 description: What is function calling, how should tools be designed for agents, when should tool calls run in parallel vs sequentially, and how should errors be handled?
 type: reference
+last_verified: 2026-05-31
 ---
 
 # Agent Tools

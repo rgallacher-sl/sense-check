@@ -2,6 +2,7 @@
 name: agent-evaluation
 description: What dimensions should I evaluate agents on, what metrics matter per dimension, how does LLM-as-judge work and what are its limits, and what makes a good eval suite?
 type: reference
+last_verified: 2026-05-31
 ---
 
 # Agent Evaluation

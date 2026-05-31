@@ -2,6 +2,7 @@
 name: agent-safety
 description: What is the safety checklist for agent design, implementation, and testing, what are the main attack vectors and their mitigations, and what guardrail categories apply to agents?
 type: reference
+last_verified: 2026-05-31
 ---
 
 # Agent Safety

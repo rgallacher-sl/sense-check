@@ -2,6 +2,7 @@
 name: agent-protocols
 description: What are MCP and A2A, when should I use MCP vs A2A, what are the security considerations for each, and how do they work together?
 type: reference
+last_verified: 2026-05-31
 ---
 
 # Agent Protocols: MCP and A2A

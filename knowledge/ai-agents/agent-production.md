@@ -2,6 +2,7 @@
 name: agent-production
 description: What are the production readiness dimensions for agents, what are the key decision points for moving from prototype to production, and what are the common failure modes in production agents?
 type: reference
+last_verified: 2026-05-31
 ---
 
 # Agent Production Readiness

@@ -2,6 +2,7 @@
 name: multi-agent-systems
 description: When should I use a multi-agent system vs a single agent, what coordination architectures exist, and what are the key coordination challenges and how do I mitigate them?
 type: reference
+last_verified: 2026-05-31
 ---
 
 # Multi-Agent Systems

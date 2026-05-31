@@ -2,6 +2,7 @@
 name: agent-orchestration
 description: What are the orchestration patterns for multi-agent systems, when should each be used, and how do I choose between a framework and a custom orchestrator?
 type: reference
+last_verified: 2026-05-31
 ---
 
 ## What an orchestrator does
