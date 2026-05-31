@@ -71,7 +71,7 @@ def index_file(file_path: Path, vo, sb) -> int:
         for heading, text in chunks
     ]
 
-    result = vo.embed(texts, model="voyage-3-lite", input_type="document")
+    result = vo.embed(texts, model="voyage-3", input_type="document")
 
     rows = []
     seen_ids: dict[str, int] = {}

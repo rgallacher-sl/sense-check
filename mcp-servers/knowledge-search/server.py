@@ -38,7 +38,7 @@ def _log(msg: str):
 def _do_search(query: str, top_k: int, path_prefix: str | None = None) -> str:
     _log(f"search called: {query!r} prefix={path_prefix!r}")
     t1 = time.monotonic()
-    result = _vo.embed([query], model="voyage-3-lite", input_type="query")
+    result = _vo.embed([query], model="voyage-3", input_type="query")
     embedding = result.embeddings[0]
     t_embed = time.monotonic() - t1
 

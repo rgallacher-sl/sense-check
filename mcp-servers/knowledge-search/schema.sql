@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS knowledge_chunks (
   section     TEXT NOT NULL,
   file_name   TEXT NOT NULL,
   content     TEXT NOT NULL,
-  embedding   vector(512),               -- voyage-3-lite dimension
+  embedding   vector(1024),              -- voyage-3 dimension
   indexed_at  TIMESTAMPTZ DEFAULT now()
 );
 
@@ -21,7 +21,7 @@ ALTER TABLE knowledge_chunks ENABLE ROW LEVEL SECURITY;
 
 -- Similarity search function called by the MCP server.
 CREATE OR REPLACE FUNCTION match_knowledge_chunks(
-  query_embedding vector(512),
+  query_embedding vector(1024),
   match_count     int DEFAULT 5
 )
 RETURNS TABLE (
