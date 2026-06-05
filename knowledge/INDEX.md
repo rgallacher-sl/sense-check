@@ -67,6 +67,17 @@ Load this file first. Identify which files are relevant to your task, then read 
 
 - [workshop-tactics/index.md](facilitation/workshop-tactics/index.md) — Curated workshop tactics deck organised by purpose with pre-sequenced sessions and individual tactics including duration, prerequisites, and steps
 - [visual-facilitation-patterns.md](facilitation/visual-facilitation-patterns.md) — Visual canvas and sketch patterns for product/strategy facilitation: Empathy Map, Journey Map, Value Proposition Canvas, SWAM, PESTLE, Experience Canvas, Team Purpose Map, Build-a-Bridge, Goal Barriers, Superhero Booth, Concept Modeling — sections and facilitation steps
+- [liberating-structures-overview.md](facilitation/liberating-structures-overview.md) — All 43 Liberating Structures indexed by use-case trigger; routing file to thematic detail files; sequencing combinations
+- [liberating-structures-conversation-sensemaking.md](facilitation/liberating-structures-conversation-sensemaking.md) — 12 LS methods for dialogue and reflection: 1-2-4-All, Impromptu Networking, 9 Whys, W3, Conversation Café, User Experience Fishbowl, Drawing Together, Celebrity Interview, Mad Tea/Calm Tea, Spiral Journal, Folding Spectrogram
+- [liberating-structures-problem-solving-creativity.md](facilitation/liberating-structures-problem-solving-creativity.md) — 13 LS methods for problem-solving and creativity: Wicked Questions, Appreciative Interviews, TRIZ/Creative Destruction, 15% Solutions, Troika Consulting, DAD, 25/10 Crowdsourcing, Wise Crowds, Min Specs, Improv Prototyping, Options Place, Agreement and Certainty, Simple Ethnography
+- [liberating-structures-strategy-planning.md](facilitation/liberating-structures-strategy-planning.md) — 8 LS methods for strategy and futures: Critical Uncertainties, Ecocycle Planning, Panarchy, Purpose-to-Practice, Shift & Share, Design Storyboards, Future~Present, Strategy Knotworking
+- [liberating-structures-relationships-networks.md](facilitation/liberating-structures-relationships-networks.md) — 8 LS methods for relationships and networks: Helping Heuristics, Social Network Webbing, WINFY, Generative Relationships STAR, Integrated~Autonomy, Positive Gossip, Principles Walk-Around, Network Relationship Patterns
+- [liberating-structures-transitions-emotions.md](facilitation/liberating-structures-transitions-emotions.md) — 3 LS methods for difficult transitions and emotional processing: Heard Seen Respected, Grief Walking, Talking with Pixies
+- [event-scoping-objectives.md](facilitation/event-scoping-objectives.md) — Objectives vs outcomes vs deliverables, storyboard-the-TOC scoping technique, scope management, collaboration vs participation spectrum — Newman
+- [event-preparation-and-sponsors.md](facilitation/event-preparation-and-sponsors.md) — Sponsor team composition, six sponsor jobs, two-thirds time rule, client interview technique, knowledge input strategy, logistics requirements — Newman
+- [event-design-principles.md](facilitation/event-design-principles.md) — Iteration vs recursion in agenda design, metaphor and theme technique, teaching vs facilitating distinction, emergence, Cynefin diagnostic — Newman
+- [event-delivery-facilitation.md](facilitation/event-delivery-facilitation.md) — Constructive disruption (4 types), making it new techniques, storytelling, terms-of-art exercise, music as facilitation tool, sniper vs terrorist participant types — Newman
+- [event-value-capture.md](facilitation/event-value-capture.md) — Post-event signal/noise separation, work product creation, 24h/72h deliverable rule, ongoing momentum, virtual event constraints — Newman
 - [meeting-design-cognitive-constraints.md](facilitation/meeting-design-cognitive-constraints.md) — Memory stage durations (working ~30s, intermediate 2–3h), cognitive dissonance rule for slides, manipulatives, and the 30-minute biology limit — Hoffman
 - [meeting-design-agenda-architecture.md](facilitation/meeting-design-agenda-architecture.md) — Points-of-agreement formula (N×(N-1)/2), 7-person efficiency ceiling, 6-and-90 rule, pacing arithmetic (5 ideas per 10 mins), meeting cost formula — Hoffman
 - [meeting-design-facilitation-roles.md](facilitation/meeting-design-facilitation-roles.md) — Four facilitation roles (Doyle/Strauss), convergent/divergent pattern rules, divergence-only error, Humble vs Proud Inquiry question types — Hoffman
@@ -122,6 +133,8 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [bets-risk-checklist.md](strategy-and-investment/bets-risk-checklist.md) — Twelve failure dimensions to audit before committing resources, with failure modes and metric attachment rules
 - [bets-roadmapping-and-metrics.md](strategy-and-investment/bets-roadmapping-and-metrics.md) — Honest strategic roadmaps with increasing resolution, three roadmap types, and metrics as Minimally Viable Measurements for decision support
 - [corporate-innovation-metrics.md](strategy-and-investment/corporate-innovation-metrics.md) — Vanity vs actionable metrics, pre-defined benchmark thresholds for 90/10 decisions, and data as political shield against HiPPO resistance
+- [bulletproof-problem-solving-framework.md](strategy-and-investment/bulletproof-problem-solving-framework.md) — Bulletproof 7-step problem-solving cycle with failure modes at each step, One-Day Answer pattern, Elevator Test, and synthesis vs summarization principles — Conn & McLean
+- [logic-tree-disaggregation.md](strategy-and-investment/logic-tree-disaggregation.md) — MECE logic trees, the Cleaving Frame technique (Sydney Asthma case), heuristics as early-stage tools, counterfactual failure (Challenger), and prioritization after disaggregation — Conn & McLean
 - [decision-audit-protocol.md](strategy-and-investment/decision-audit-protocol.md) — Seven-step checklist for reducing cognitive bias in strategic decisions: seek disconfirmation, ignore sunk costs, challenge authority, demand verifiable milestones
 - [measurement-under-uncertainty.md](strategy-and-investment/measurement-under-uncertainty.md) — Hubbard methodology for quantifying intangibles: Applied Information Economics, calibration techniques, Rule of Five, Fermi decomposition, Monte Carlo simulation
 - [portfolio-map-framework.md](strategy-and-investment/portfolio-map-framework.md) — Osterwalder dual-portfolio model: explore vs exploit operating logic, risk metrics (Expected Return, Innovation Risk, Death & Disruption Risk), four innovation risk types, trajectories, and governance
@@ -138,6 +151,14 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [rml-systems-models.md](software-requirements/rml-systems-models.md) — Ecosystem Map, System Flow, UI Flow, Display-Action-Response, Decision Table, Decision Tree, System Interface Table — templates, when to use, when not to use, common mistakes
 - [rml-data-models.md](software-requirements/rml-data-models.md) — Business Data Diagram, Data Flow Diagram, Data Dictionary, State Table, State Diagram, Report Table — templates, when to use, when not to use, common mistakes
 - [rml-model-selection.md](software-requirements/rml-model-selection.md) — Which RML model to use by project phase (Envision/Plan/Develop/Launch/Measure) and project type (greenfield, COTS, enhancement, UI-heavy, workflow, mobile, analytics, etc.)
+
+---
+
+## research-methods
+
+- [qualitative-paradigms.md](research-methods/qualitative-paradigms.md) — Naturalism vs. Constructionism: when to use each, failure modes (Oprah effect, actor's point of view trap), and lens selection logic — Silverman
+- [qualitative-method-selection.md](research-methods/qualitative-method-selection.md) — Method-Question Fit Diagnostic, naturally occurring vs. researcher-provoked data tradeoff, and the Missing Phenomenon reasoning pattern for surfacing spurious correlations
+- [qualitative-credibility-analysis.md](research-methods/qualitative-credibility-analysis.md) — Reliability and validity frameworks, athematic counting heuristic, grounded theory and narrative analysis, and eight practitioner reminders for high-potential qualitative research
 
 ---
 
