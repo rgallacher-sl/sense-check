@@ -162,6 +162,12 @@ Load this file first. Identify which files are relevant to your task, then read 
 
 ---
 
+## ai-engineering
+
+- [production-prompt-patterns.md](ai-engineering/production-prompt-patterns.md) — Six verbatim production system prompts from Brex, Cursor, Grab, Pinterest, Thoughtworks, Whatnot — patterns: context injection, JSX priority composition (Priompt), taxonomy with false-positive guards, parameterised SQL with failure path, dual JSON schema, probability-scored moderation
+
+---
+
 ## use-cases
 
 - [document-analysis.md](use-cases/document-analysis.md) — Use case intent, privacy tradeoffs for document ingestion, legal position, risks (transmission, interpretation, injection, storage, reliance), and design requirements

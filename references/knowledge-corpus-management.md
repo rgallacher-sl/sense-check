@@ -6,9 +6,9 @@ description: Corpus architecture principles for the sense-check knowledge base �
 
 ## Target scale
 
-- **~100 sources** is the operating target for this corpus.
-- Below this: retrieval has enough signal to be precise. Curation is manageable for a single-person tool.
-- Above this: introduce source-aware ranking (authoritative sources ranked above supplementary ones) before adding more. Do not exceed ~150 sources without freshness scoring in place.
+- **Quantity first, synthesis second.** Add sources liberally in the growth phase. Periodic synthesis and cutting passes are how the corpus matures — not pre-emptive limits.
+- Corpus audits (`/lint-knowledge`) are the pruning mechanism. Run one when retrieval quality degrades, not on a file-count threshold.
+- Source-aware ranking and freshness scoring are useful at scale but should not block ingestion. Add them when precision measurably drops.
 
 ## Retrieval architecture
 
@@ -84,7 +84,7 @@ For domain knowledge and file contents: store lightweight identifiers (file path
 
 **Do not add a source when:** The domain is already covered and the new source overlaps significantly with existing chunks. Consolidate instead.
 
-**Stop and reassess when:** You are approaching ~100 sources. Audit precision before continuing. If retrieval quality is high, proceed cautiously. If quality has drifted, clean before adding.
+**Stop and reassess when:** Retrieval quality measurably degrades — wrong files surfacing, relevant files missed, or contradictory answers from duplicate coverage. Run `/lint-knowledge` to diagnose before adding more.
 
 ## Why this corpus exists and what belongs in it
 
