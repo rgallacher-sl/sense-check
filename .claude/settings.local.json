@@ -148,7 +148,17 @@
       "PowerShell(Copy-Item \"c:\\\\Users\\\\Ryan\\\\Documents\\\\GitHub\\\\sense-check\\\\scripts\\\\capture.py\" \"C:\\\\Users\\\\Ryan\\\\tools\\\\capture\\\\capture.py\")",
       "PowerShell(Copy-Item \"c:\\\\Users\\\\Ryan\\\\Documents\\\\GitHub\\\\sense-check\\\\scripts\\\\capture-requirements.txt\" \"C:\\\\Users\\\\Ryan\\\\tools\\\\capture\\\\requirements.txt\")",
       "PowerShell(Copy-Item \"c:\\\\Users\\\\Ryan\\\\Documents\\\\GitHub\\\\sense-check\\\\scripts\\\\capture-setup.md\" \"C:\\\\Users\\\\Ryan\\\\tools\\\\capture\\\\setup.md\")",
-      "PowerShell(Get-Process -Name python -ErrorAction SilentlyContinue)"
+      "PowerShell(Get-Process -Name python -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-Process -Id 31084 -ErrorAction SilentlyContinue)",
+      "PowerShell(& \"C:\\\\Users\\\\Ryan\\\\tools\\\\capture\\\\.venv\\\\Scripts\\\\python.exe\" -c \"import torch; print\\(torch.cuda.is_available\\(\\), torch.cuda.get_device_name\\(0\\) if torch.cuda.is_available\\(\\) else 'no cuda'\\)\" 2>&1)",
+      "PowerShell(& \"C:\\\\Users\\\\Ryan\\\\tools\\\\capture\\\\.venv\\\\Scripts\\\\python.exe\" -c \"import ctranslate2; print\\(ctranslate2.__version__\\); print\\(ctranslate2.get_supported_compute_types\\('cuda'\\)\\)\" 2>&1)",
+      "PowerShell(& \"C:\\\\Users\\\\Ryan\\\\tools\\\\capture\\\\.venv\\\\Scripts\\\\python.exe\" -c \"from plyer import notification; notification.notify\\(title='Test', message='Plyer working', timeout=5\\)\")",
+      "PowerShell(& \"C:\\\\Users\\\\Ryan\\\\tools\\\\capture\\\\.venv\\\\Scripts\\\\pip.exe\" install win10toast -q)",
+      "PowerShell(& \"C:\\\\Users\\\\Ryan\\\\tools\\\\capture\\\\.venv\\\\Scripts\\\\python.exe\" -c \"from win10toast import ToastNotifier; t = ToastNotifier\\(\\); t.show_toast\\('Test', 'Notifications working', duration=5, threaded=True\\)\")",
+      "PowerShell(& \"C:\\\\Users\\\\Ryan\\\\tools\\\\capture\\\\.venv\\\\Scripts\\\\pip.exe\" install setuptools -q)",
+      "PowerShell(& \"C:\\\\Users\\\\Ryan\\\\tools\\\\capture\\\\.venv\\\\Scripts\\\\python.exe\" -c \"from win10toast import ToastNotifier; t = ToastNotifier\\(\\); t.show_toast\\('Test', 'Notifications working', duration=5, threaded=True\\); import time; time.sleep\\(6\\)\")",
+      "PowerShell(& \"C:\\\\Users\\\\Ryan\\\\tools\\\\capture\\\\.venv\\\\Scripts\\\\pip.exe\" install setuptools --force-reinstall -q)",
+      "PowerShell(& \"C:\\\\Users\\\\Ryan\\\\tools\\\\capture\\\\.venv\\\\Scripts\\\\python.exe\" -c \"import pkg_resources; print\\('ok'\\)\")"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",
