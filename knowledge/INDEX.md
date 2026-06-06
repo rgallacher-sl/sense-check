@@ -82,6 +82,8 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [meeting-design-agenda-architecture.md](facilitation/meeting-design-agenda-architecture.md) — Points-of-agreement formula (N×(N-1)/2), 7-person efficiency ceiling, 6-and-90 rule, pacing arithmetic (5 ideas per 10 mins), meeting cost formula — Hoffman
 - [meeting-design-facilitation-roles.md](facilitation/meeting-design-facilitation-roles.md) — Four facilitation roles (Doyle/Strauss), convergent/divergent pattern rules, divergence-only error, Humble vs Proud Inquiry question types — Hoffman
 - [meeting-design-templates.md](facilitation/meeting-design-templates.md) — Structured formats: Quickoff, KJ Method brainstorm, ARCI kickoff workshop, Daily Scrum, Blameless Postmortem, Golden Tickets technique — Hoffman
+- [co-design-canvas.md](facilitation/co-design-canvas.md) — Co-Design Canvas 8-card framework (Context/Purpose/Stakeholders/Impact/Results/Focus/Setting/Activities) and WHY→WHO/WHAT/HOW iterative navigation — Smeenk et al., SISCODE 2020
+- [co-design-canvas-facilitation-guide.md](facilitation/co-design-canvas-facilitation-guide.md) — How to run a Co-Design Canvas session: timing, roles, session steps, and full stakeholder interests/knowledge/power analysis framework
 
 ---
 
@@ -123,6 +125,19 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [mental-model-methodology.md](service-design/mental-model-methodology.md) — Indi Young's mental model framework: task-based audience segmentation, behaviour towers, gap analysis, Three C's strategic advantages, and 10-year roadmap continuity
 - [non-directed-interviewing.md](service-design/non-directed-interviewing.md) — Indi Young's non-directed interview technique: six rules, inner three-year-old method, and 60–120 behaviour extraction per participant
 - [quantitative-ux-analysis.md](service-design/quantitative-ux-analysis.md) — Statistical heuristics for usability testing: 5-user problem discovery probability, adjusted-Wald CIs for completion rates, log-transform rule for task times, test selection by data type, and severity framework
+- [mandatory-services-user-needs.md](service-design/mandatory-services-user-needs.md) — Why user needs matter in mandatory services: enforcement cost pairing, friction tolerance mechanism, and the compliance cost argument — Downe
+- [deliberate-bad-service-design.md](service-design/deliberate-bad-service-design.md) — Five patterns of intentionally poor service design (volume limiting, type filtering, revenue manipulation), identification signals, hidden costs, and four-step resolution — Downe
+- [service-design-organisational-commitments.md](service-design/service-design-organisational-commitments.md) — Five-level commitment hierarchy (advocacy → permission → time → people → money), the commitment gap, and service literacy prerequisites — Downe
+- [service-design-leadership-types.md](service-design/service-design-leadership-types.md) — Four leadership types (Idea/Technical/People/Delivery), eight areas of organisational influence, and failure modes from missing types — Downe
+- [products-vs-services.md](service-design/products-vs-services.md) — Product vs service definitions, product-heavy vs service-heavy imbalance patterns, and specific remedies for each — Downe
+- [building-service-design-capability.md](service-design/building-service-design-capability.md) — Skills vs beliefs distinction, five-step capability campaign framework, dual audience design (specialists + organisational literacy) — Downe
+- [service-design-test-and-learn.md](service-design/service-design-test-and-learn.md) — Five-step test and learn: what vs how scoping, hypothesis format, fidelity selection, riskiest assumption first, green shoots measurement — Drummond
+- [bathroom-organisational-culture-indicators.md](service-design/bathroom-organisational-culture-indicators.md) — Reading organisational culture from bathroom design: soap dispensers, emergency alarms, signage as delivery vs operations priority signals — Downe
+- [service-ideation-prerequisites-and-techniques.md](service-design/service-ideation-prerequisites-and-techniques.md) — Four ideation prerequisites, comparative services technique ("What if IKEA delivered X"), what-if cards, and cautions on HMW — Drummond
+- [service-design-business-case.md](service-design/service-design-business-case.md) — Cost displacement concept, demand management through honest design, five-step business case framework — Downe
+- [austerity-vs-scarcity-service-design.md](service-design/austerity-vs-scarcity-service-design.md) — Austerity service design patterns, vicious cycle mechanism, scarcity-era reframe, five strategies for resource-constrained contexts — Downe
+- [closing-a-service.md](service-design/closing-a-service.md) — Impact gap in service closure, decision framework (leadership/staff/user levels), what good closure looks like — Drummond
+- [service-user-needs-hierarchy.md](service-design/service-user-needs-hierarchy.md) — Fundamental vs macro vs micro user needs, what vs how service scoping, when to address accessibility, prioritisation as a business model question — Drummond
 
 ---
 
@@ -165,6 +180,21 @@ Load this file first. Identify which files are relevant to your task, then read 
 ## ai-engineering
 
 - [production-prompt-patterns.md](ai-engineering/production-prompt-patterns.md) — Six verbatim production system prompts from Brex, Cursor, Grab, Pinterest, Thoughtworks, Whatnot — patterns: context injection, JSX priority composition (Priompt), taxonomy with false-positive guards, parameterised SQL with failure path, dual JSON schema, probability-scored moderation
+
+---
+
+## business-development
+
+- [enterprise-sales-decision-maker-mindset.md](business-development/enterprise-sales-decision-maker-mindset.md) — Corporate buyer psychology: status quo as competitor, trigger events, overload problem, research techniques, and language that resonates with execs
+- [enterprise-sales-value-propositions.md](business-development/enterprise-sales-value-propositions.md) — Value proposition definition, tangible vs intangible value, worked examples, customer research questions, elevator speech formulas
+- [enterprise-sales-contact-strategy.md](business-development/enterprise-sales-contact-strategy.md) — 7–12 contact rule with example sequence, voicemail formula (credibility + curiosity), email subject lines, phone conduct, objection scripts
+- [enterprise-sales-discovery-meetings.md](business-development/enterprise-sales-discovery-meetings.md) — Meeting opening, four question types (situation/problem/impact/value), and scripts for handling price, product, and pitch-drift scenarios
+- [consulting-hourly-billing-problems.md](business-development/consulting-hourly-billing-problems.md) — Why hourly billing is structurally broken: punishes efficiency, caps income, misaligns incentives, and trains clients to buy time not judgment — Jonathan Stark
+- [consulting-value-based-pricing.md](business-development/consulting-value-based-pricing.md) — Value-based pricing vs cost-plus, price vs price point, justifiable vs acceptable, and how to price productized services — Jonathan Stark
+- [consulting-sales-discovery.md](business-development/consulting-sales-discovery.md) — Solution last, scope last, lead with the problem, the prospect convinces you principle, zombie retainers — Jonathan Stark
+- [consulting-positioning.md](business-development/consulting-positioning.md) — Niche specialisation, positioning fear reflex, how few clients you need, expert definition as outcome-getter not skill-holder — Jonathan Stark
+- [consulting-authority-building.md](business-development/consulting-authority-building.md) — Trust chain, daily publishing, asymmetric intimacy, what builds credibility with a niche audience — Jonathan Stark
+- [consulting-client-outcomes.md](business-development/consulting-client-outcomes.md) — 15 universal client outcomes, diagnostic edge vs AI, clients vs customers distinction, the ROI test — Jonathan Stark
 
 ---
 
