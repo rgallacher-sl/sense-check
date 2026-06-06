@@ -158,7 +158,14 @@
       "PowerShell(& \"C:\\\\Users\\\\Ryan\\\\tools\\\\capture\\\\.venv\\\\Scripts\\\\pip.exe\" install setuptools -q)",
       "PowerShell(& \"C:\\\\Users\\\\Ryan\\\\tools\\\\capture\\\\.venv\\\\Scripts\\\\python.exe\" -c \"from win10toast import ToastNotifier; t = ToastNotifier\\(\\); t.show_toast\\('Test', 'Notifications working', duration=5, threaded=True\\); import time; time.sleep\\(6\\)\")",
       "PowerShell(& \"C:\\\\Users\\\\Ryan\\\\tools\\\\capture\\\\.venv\\\\Scripts\\\\pip.exe\" install setuptools --force-reinstall -q)",
-      "PowerShell(& \"C:\\\\Users\\\\Ryan\\\\tools\\\\capture\\\\.venv\\\\Scripts\\\\python.exe\" -c \"import pkg_resources; print\\('ok'\\)\")"
+      "PowerShell(& \"C:\\\\Users\\\\Ryan\\\\tools\\\\capture\\\\.venv\\\\Scripts\\\\python.exe\" -c \"import pkg_resources; print\\('ok'\\)\")",
+      "PowerShell(Get-Process -Id 2396 -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-PSDrive -PSProvider FileSystem | Select-Object Name, @{N=\"Free\\(GB\\)\";E={[math]::Round\\($_.Free/1GB,1\\)}}, @{N=\"Used\\(GB\\)\";E={[math]::Round\\($_.Used/1GB,1\\)}}, @{N=\"Total\\(GB\\)\";E={[math]::Round\\(\\($_.Free+$_.Used\\)/1GB,1\\)}})",
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\Ryan\\\\.cache\\\\huggingface\\\\hub\\\\\" -ErrorAction SilentlyContinue | Select-Object Name, @{N=\"Size\\(GB\\)\";E={[math]::Round\\(\\(Get-ChildItem $_.FullName -Recurse -ErrorAction SilentlyContinue | Measure-Object Length -Sum\\).Sum/1GB,2\\)}})",
+      "PowerShell(Get-PhysicalDisk | Select-Object FriendlyName, MediaType, @{N=\"Size\\(GB\\)\";E={[math]::Round\\($_.Size/1GB,0\\)}})",
+      "PowerShell(Get-Partition | Select-Object DiskNumber, DriveLetter, @{N=\"Size\\(GB\\)\";E={[math]::Round\\($_.Size/1GB,0\\)}} | Where-Object DriveLetter | Sort-Object DriveLetter)",
+      "PowerShell(Get-PhysicalDisk | Select-Object DeviceId, FriendlyName, MediaType, @{N=\"Size\\(GB\\)\";E={[math]::Round\\($_.Size/1GB,0\\)}} | Sort-Object DeviceId)",
+      "PowerShell(\\([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent\\(\\)\\).IsInRole\\([Security.Principal.WindowsBuiltInRole]::Administrator\\))"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",
@@ -167,7 +174,8 @@
       "c:\\Users\\Ryan\\Documents\\GitHub\\agentic-dev-boilerplate",
       "C:\\Users\\Ryan\\Documents\\GitHub\\ai-practice",
       "C:\\Users\\Ryan",
-      "C:\\Users\\Ryan\\tools\\capture"
+      "C:\\Users\\Ryan\\tools\\capture",
+      "E:\\"
     ]
   }
 }
