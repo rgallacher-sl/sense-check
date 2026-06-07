@@ -23,6 +23,8 @@ Agreement complexity scales non-linearly with participant count. Formula: `(N ×
 
 **The 6 and 90 rule:** Conversations lose depth beyond 6 participants. Conversations run out of productive energy after 90 minutes. Design meeting size and duration against these limits, not around them.
 
+**Splitting large groups:** A single group of 12 requires 66 points of agreement. Two groups of 6 require 15 points each (30 total). One shared summary point connects the groups. Total: 31 points — a 53% reduction in alignment complexity for the same decision output. When a group exceeds 6, split before the session starts and reconvene for a single synthesis point, not during it.
+
 ---
 
 ## Agenda Math

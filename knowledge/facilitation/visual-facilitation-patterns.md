@@ -190,6 +190,32 @@ Each pattern is a large-format sketch or canvas done on a whiteboard or wall, us
 
 ---
 
+## Graphic Gameplan
+
+Source: David Sibbet, *Visual Meetings*
+
+**Use when:** Providing a spatial strategy map that the group validates and corrects in real time during a workshop or planning session.
+
+**Purpose:** Creates a "group memory" — a visible record of decisions that participants can point to, correct, and verify, preventing post-meeting action mismatches.
+
+**Five components:**
+
+1. **Stages** — phases of the work or project
+2. **Tasks** — specific actions within each stage
+3. **Objectives** — the goal each stage works toward
+4. **Success Factors** — what must be true for each objective to be achieved
+5. **Challenges** — known obstacles or risks per stage
+
+**Steps:**
+
+1. Build the map on a large public surface during the session, not before it.
+2. Participants correct the map in real time — the act of correction is the validation.
+3. At close of session, the Graphic Gameplan is the group's agreed record of intent.
+
+**Difference from other canvases:** Maps temporal strategy (what happens when) rather than relational structure (how elements relate). Use for project or initiative planning, not for customer understanding or product ideation.
+
+---
+
 ## Concept Modeling
 
 **Use when:** Communicating how an entire system works in simple terms before going into detail; explaining an unfamiliar system by using a well-understood metaphor.

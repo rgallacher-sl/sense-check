@@ -93,11 +93,15 @@ Not a status meeting. Milestone tracking and dependency resolution require decis
 
 **Principle ("just culture"):** Do not identify bad actors. Investigate the timeline of events, assumptions made, and expectations held — not who was responsible.
 
-**Structure:**
-1. Reconstruct the timeline of events in sequence
-2. Name the assumptions held at each decision point
-3. Identify where assumptions diverged from reality
-4. Define what systemic change would prevent recurrence
+**Five-step structure:**
+
+1. **Actions** — all parties describe the specific actions they took
+2. **Effects** — describe exactly what was observed following those actions
+3. **Expectations** — what each actor intended to happen
+4. **Assumptions** — the underlying beliefs that informed each action
+5. **Timeline** — construct a shared, objective chronology from the above inputs
+
+**Why this order matters:** Starting with Actions and Effects (observable facts) before Expectations and Assumptions prevents backward-rationalization. Timeline construction from agreed facts surfaces systemic gaps rather than assigning individual blame.
 
 **What this produces:** Learning that travels across the team. Blame produces silence; blameless process produces the information needed to improve.
 

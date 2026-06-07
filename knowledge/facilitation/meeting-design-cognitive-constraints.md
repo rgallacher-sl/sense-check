@@ -35,6 +35,16 @@ The primary design constraint for any meeting is human memory.
 
 ---
 
+## The 90-Minute Cognitive Ceiling
+
+Intermediate memory accuracy degrades after 90 minutes of sustained focus. Neural metabolic load causes "fuzziness" in action items — participants misremember or misrecord decisions made in the second half of long sessions.
+
+**Rule:** Hard-limit sessions to 90 minutes. If more time is required, schedule a 20-minute refractory break before resuming. A 4-hour session must be structured as two 90-minute blocks with a break between them — not a continuous run.
+
+**Failure mode:** Participants appear engaged but decision quality and task transcription accuracy degrade. Post-meeting action items from the second half of a long session are measurably less reliable than those from the first.
+
+---
+
 ## The 30-Minute Biology Limit
 
 Heart rates decline during passive listening. Energy drops measurably after 20–30 minutes of uninterrupted passive content.
