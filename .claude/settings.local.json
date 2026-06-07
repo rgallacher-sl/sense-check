@@ -165,7 +165,8 @@
       "PowerShell(Get-PhysicalDisk | Select-Object FriendlyName, MediaType, @{N=\"Size\\(GB\\)\";E={[math]::Round\\($_.Size/1GB,0\\)}})",
       "PowerShell(Get-Partition | Select-Object DiskNumber, DriveLetter, @{N=\"Size\\(GB\\)\";E={[math]::Round\\($_.Size/1GB,0\\)}} | Where-Object DriveLetter | Sort-Object DriveLetter)",
       "PowerShell(Get-PhysicalDisk | Select-Object DeviceId, FriendlyName, MediaType, @{N=\"Size\\(GB\\)\";E={[math]::Round\\($_.Size/1GB,0\\)}} | Sort-Object DeviceId)",
-      "PowerShell(\\([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent\\(\\)\\).IsInRole\\([Security.Principal.WindowsBuiltInRole]::Administrator\\))"
+      "PowerShell(\\([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent\\(\\)\\).IsInRole\\([Security.Principal.WindowsBuiltInRole]::Administrator\\))",
+      "PowerShell(robocopy \"C:\\\\Users\\\\Ryan\\\\Spitfire\" \"E:\\\\Spitfire\" /E /MOVE /R:3 /W:5)"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",
