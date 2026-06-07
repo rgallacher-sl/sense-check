@@ -84,6 +84,8 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [meeting-design-templates.md](facilitation/meeting-design-templates.md) — Structured formats: Quickoff, KJ Method brainstorm, ARCI kickoff workshop, Daily Scrum, Blameless Postmortem, Golden Tickets technique — Hoffman
 - [co-design-canvas.md](facilitation/co-design-canvas.md) — Co-Design Canvas 8-card framework (Context/Purpose/Stakeholders/Impact/Results/Focus/Setting/Activities) and WHY→WHO/WHAT/HOW iterative navigation — Smeenk et al., SISCODE 2020
 - [co-design-canvas-facilitation-guide.md](facilitation/co-design-canvas-facilitation-guide.md) — How to run a Co-Design Canvas session: timing, roles, session steps, and full stakeholder interests/knowledge/power analysis framework
+- [gathering-purpose-and-curation.md](facilitation/gathering-purpose-and-curation.md) — Category vs purpose distinction, Drill Baby Drill purpose interrogation, strategic exclusion (Kindness of Exclusion, Bobs test), magic group sizes (6/12-15/30/150) — Parker
+- [gathering-environment-and-authority.md](facilitation/gathering-environment-and-authority.md) — Château Principle, displacement, density parameters (sq ft/guest), generous authority vs chill, protect/equalize/connect mandates, pop-up rules vs etiquette, Law of Two Feet — Parker
 
 ---
 
@@ -112,6 +114,9 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [research-visualization-synthesis.md](service-design/research-visualization-synthesis.md) — Synthesis methods: Research Walls, Key Insights, Jobs-To-Be-Done, Personas, Journey Maps, User Stories, Research Reports
 - [administrative-burden-reduction.md](service-design/administrative-burden-reduction.md) — Three burden cost types (learning/compliance/psychological), four reduction patterns (once-only, proactive, real-time, notifications), and Universal Credit failure mode analysis
 - [stakeholder-discovery-product-kickoff.md](service-design/stakeholder-discovery-product-kickoff.md) — Role-specific inquiry lines for marketing, engineering, sales, and SME interviews at product kickoff; identifying hidden veto holders (torpedoes)
+- [gdd-project-scoping.md](service-design/gdd-project-scoping.md) — Goal-Directed Design project scoping: Five-Axis Parameter Scale, Design Leverage principle, minimalist MRD format, and stakeholder involvement matrix
+- [gdd-persona-and-requirements.md](service-design/gdd-persona-and-requirements.md) — GDD technique for constructing personas from behavioral variables and deriving functional requirements via context scenarios; latent problem extraction
+- [gdd-design-team-roles.md](service-design/gdd-design-team-roles.md) — GDD team structure: Generator/Synthesizer duality, design engineer role, COGS mismatch failure mode
 - [public-service-platform-architecture.md](service-design/public-service-platform-architecture.md) — Five-layer platform anatomy, rules-as-code, data-as-infrastructure vs data-sharing, designing the seams, and accountability requirements for automated decisions
 - [delivery-mechanisms-communication.md](service-design/delivery-mechanisms-communication.md) — Web portal, mobile app, email, SMS, rich messaging (WhatsApp/RCS), push, QR, NFC, calendar invite, post — when-to-use, pitfalls, scalability, and maturity
 - [delivery-mechanisms-support.md](service-design/delivery-mechanisms-support.md) — Chatbot/IVR (rule-based and LLM), live agent, phone call, remote video assist, co-browsing, community forum — when-to-use, pitfalls, and maturity
@@ -138,6 +143,9 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [austerity-vs-scarcity-service-design.md](service-design/austerity-vs-scarcity-service-design.md) — Austerity service design patterns, vicious cycle mechanism, scarcity-era reframe, five strategies for resource-constrained contexts — Downe
 - [closing-a-service.md](service-design/closing-a-service.md) — Impact gap in service closure, decision framework (leadership/staff/user levels), what good closure looks like — Drummond
 - [service-user-needs-hierarchy.md](service-design/service-user-needs-hierarchy.md) — Fundamental vs macro vs micro user needs, what vs how service scoping, when to address accessibility, prioritisation as a business model question — Drummond
+- [experience-orchestration-principles.md](service-design/experience-orchestration-principles.md) — Why channel silos fail, Horizontal Servitude model, the 90-Degree Rule, and seven heuristics for cross-channel experience alignment
+- [channel-and-touchpoint-architecture.md](service-design/channel-and-touchpoint-architecture.md) — Three-Facet Channel Analysis (interaction/information/context), touchpoint four dimensions, Featured/Bridge/Repair role taxonomy, intent vs execution separation
+- [touchpoint-inventory-method.md](service-design/touchpoint-inventory-method.md) — Touchpoint Inventory matrix structure (channels × journey stages), attribute cataloging, Quick-and-Dirty workshop process, and "out of tune" diagnostic signals
 
 ---
 
@@ -155,6 +163,7 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [portfolio-map-framework.md](strategy-and-investment/portfolio-map-framework.md) — Osterwalder dual-portfolio model: explore vs exploit operating logic, risk metrics (Expected Return, Innovation Risk, Death & Disruption Risk), four innovation risk types, trajectories, and governance
 - [metered-funding-vc-heuristics.md](strategy-and-investment/metered-funding-vc-heuristics.md) — VC failure rate statistics (64.8% lose money, 0.4% return 50x), metered funding phase structure, and innovation funnel data from Bosch, Amazon, Ping An, and Gore
 - [resulting-and-probabilistic-reasoning.md](strategy-and-investment/resulting-and-probabilistic-reasoning.md) — Why outcome quality misleads on decision quality (resulting), motivated reasoning + the intelligence trap, "Wanna bet?" as a facilitation heuristic, and luck/skill sorting in retrospectives
+- [lean-analytics-business-models.md](strategy-and-investment/lean-analytics-business-models.md) — Business model archetypes (e-commerce/SaaS/mobile/media/UGC/marketplace) with data signatures, systemic failure modes, OMTM rotation triggers, and data-driven vs. data-informed distinction
 
 ---
 
