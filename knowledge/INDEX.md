@@ -164,6 +164,9 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [metered-funding-vc-heuristics.md](strategy-and-investment/metered-funding-vc-heuristics.md) — VC failure rate statistics (64.8% lose money, 0.4% return 50x), metered funding phase structure, and innovation funnel data from Bosch, Amazon, Ping An, and Gore
 - [resulting-and-probabilistic-reasoning.md](strategy-and-investment/resulting-and-probabilistic-reasoning.md) — Why outcome quality misleads on decision quality (resulting), motivated reasoning + the intelligence trap, "Wanna bet?" as a facilitation heuristic, and luck/skill sorting in retrospectives
 - [lean-analytics-business-models.md](strategy-and-investment/lean-analytics-business-models.md) — Business model archetypes (e-commerce/SaaS/mobile/media/UGC/marketplace) with data signatures, systemic failure modes, OMTM rotation triggers, and data-driven vs. data-informed distinction
+- [degap-prioritization-process.md](strategy-and-investment/degap-prioritization-process.md) — DEGAP® five-phase process (Decide/Engage/Gather/Arrange/Prioritize), Go/No-Go decision logic, organizational dissonance model, situation checklist, and temporal variation taxonomy — Harry Max
+- [degap-mental-models.md](strategy-and-investment/degap-mental-models.md) — Cross-domain heuristics from DEGAP®: Spotter (public safety/hazmat), Rapid Unplanned Disassembly (aerospace), Keystone Problem, Meta-Outcome Search, and Timebox — applied to organizational prioritization
+- [eisenhower-matrix-failure-modes.md](strategy-and-investment/eisenhower-matrix-failure-modes.md) — Named failure modes per Eisenhower quadrant: Tyranny of the Urgent (Q1), Kudzu Vine effect (Q2), Oxygen Depletion (Q3), false urgency identification filters, and connection to DEGAP® Phase 1
 
 ---
 
