@@ -2,7 +2,7 @@
 name: resulting-and-probabilistic-reasoning
 description: Why outcome quality is a misleading signal of decision quality — resulting, motivated reasoning, and luck/skill sorting. Load when evaluating a past decision, running a retrospective, reviewing team or individual performance, or diagnosing why a group is drawing wrong lessons from experience.
 tags: [decision-making, cognitive-bias, strategy, retrospectives, probabilistic-thinking, annie-duke]
-last_verified: 2026-05-31
+last_verified: 2026-06-08
 source: Annie Duke, Thinking in Bets
 ---
 
@@ -26,6 +26,18 @@ Outcomes are noisy signals. In any environment with uncertainty, a good decision
 
 ---
 
+## Life as Poker, Not Chess (Information Gap Model)
+
+Chess has perfect information — every piece is visible and outcomes correlate tightly with skill. Poker (and strategic leadership) has hidden information and a non-zero luck variable that cannot be removed, only managed.
+
+**Implication:** Treating a poker-like environment as chess — assuming total control, taking full credit for wins, assigning full blame for losses — is the root of resulting. The "chess player's delusion" is over-crediting skill and under-crediting variance.
+
+**John von Neumann's framing:** Real life consists of "bluffing, of little tactics of deception" rather than pure computation. Game theory originated from recognising that hidden information changes the structure of optimal strategy.
+
+**Diagnostic:** Before attributing an outcome to a decision, ask — was this an environment with hidden variables and luck? If yes, you're playing poker, not chess.
+
+---
+
 ## Belief Formation and Motivated Reasoning
 
 Default belief formation is optimised for efficiency, not accuracy:
@@ -41,6 +53,8 @@ Default belief formation is optimised for efficiency, not accuracy:
 **The intelligence trap:** Higher cognitive ability does not reduce motivated reasoning. It increases it. Smarter people are better at constructing complex narratives that rationalise data to fit pre-existing worldviews. This is counter-intuitive and load-bearing: assuming analytical rigour protects against bias is itself a bias.
 
 **Blind-spot bias:** People are better at recognising motivated reasoning in others than in themselves. Applies symmetrically — including to the person making this observation.
+
+**Named case study — "They Saw a Game" (1951):** Researchers showed footage of a violent Dartmouth-Princeton football game to students from each school and asked them to count infractions. Princeton students saw twice as many Dartmouth penalties as Princeton penalties. Dartmouth students saw them as roughly equal. Same footage; different pre-existing allegiances produce different perceptions. Motivated reasoning operates on perception, not just on analysis.
 
 ---
 
@@ -59,6 +73,8 @@ It forces an inventory of:
 3. Prevents binary right/wrong attribution — an unlikely outcome isn't a wrong prediction, it's an update.
 
 Useful as a facilitation prompt in strategy sessions or investment reviews: "If you had to bet on it, what odds would you give?"
+
+**Confidence scaling in practice:** Stating beliefs as percentages rather than binaries ("I'm 60% sure Citizen Kane won Best Picture" vs. "It won") allows belief updating without social cost. When the answer turns out to be wrong (*How Green Was My Valley* won), you adjust 10% of a belief, not 100%. This lowers the ego cost of being wrong and makes teams more likely to update when evidence arrives.
 
 ---
 

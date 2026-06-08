@@ -1,7 +1,8 @@
 ---
 name: measurement-under-uncertainty
-description: Hubbard methodology for measuring intangibles — calibrated estimation, Rule of Five, Fermi decomposition, Monte Carlo simulation, and the information value filter. Load when a business factor is labelled "intangible", when quantifying uncertainty in a business case, or when deciding what to measure.
-tags: [strategy, measurement, uncertainty, decision-making, quantification, business-case, risk, intangibles]
+description: Hubbard/AIE methodology for measuring intangibles — calibrated estimation, COM Diagnostic, Alien Scientist technique, EOL calculation, Rule of Five, Fermi decomposition, Monte Carlo simulation, and the information value filter. Load when a business factor is labelled "intangible", when quantifying uncertainty in a business case, or when deciding what to measure.
+tags: [strategy, measurement, uncertainty, decision-making, quantification, business-case, risk, intangibles, calibration, monte-carlo, information-economics]
+last_verified: 2026-06-08
 ---
 
 # Measurement Under Uncertainty (Hubbard Methodology)
@@ -16,6 +17,37 @@ Three reasons business factors are labelled "intangible":
 - Ignorance of empirical methods (small-sample statistics, controlled experiments)
 
 **Clarification Chain:** If it matters → it is detectable. If detectable → it can be detected as a range. If detectable as a range → it can be measured.
+
+---
+
+## COM Diagnostic — Measurement Bottleneck
+
+Three reasons measurement stalls, diagnosed in sequence:
+
+1. **Concept** — belief that measurement requires certainty (not reduction). Correct first.
+2. **Object** — the thing is poorly defined; no observable consequence identified. Correct second.
+3. **Method** — only after Concept and Object are resolved, choose sampling or experimental technique.
+
+**Rule:** Most "we can't measure this" problems are Object failures, not Method failures. Obsessing over Method before fixing Object is the most common measurement failure mode.
+
+---
+
+## Alien Scientist Thought Experiment
+
+Use when a concept is too vague to observe directly.
+
+1. Clone the organisation into an identical Test and Control group.
+2. Give the Test group more of the intangible in question (e.g. "more innovation").
+3. Ask: what would you actually see, hear, or record differently in the Test group?
+4. Each observable difference becomes a proxy measure.
+
+**If you cannot imagine a difference, the variable has zero impact on reality and zero measurement value.**
+
+Proxy identification examples:
+
+- "Innovation" → project duration, decisions reversed, novel patents filed
+- "Employee morale" → turnover rate, output per person, absenteeism
+- "Strategic alignment" → % of projects surviving to next funding gate
 
 ---
 
@@ -89,9 +121,36 @@ Use when multiple uncertain variables compound into an output:
 In a typical business case, only 1–4 variables justify the cost of measurement. Apply this before measuring anything.
 
 **High measurement value requires both:**
+
 1. High uncertainty — wide range of possible values
 2. High cost of being wrong — significant consequences if actual value diverges from expected; a breakeven threshold exists
 
 **Iterate until:** cost of further measurement exceeds expected benefit of the uncertainty reduction it will produce.
 
 **Risk Paradox:** Organisations measure what they already understand well (costs) while ignoring the most uncertain variables (benefits), because benefits appear "intangible." This is the reverse of where measurement effort should go.
+
+---
+
+## Expected Opportunity Loss (EOL)
+
+**EOL = Probability of being wrong × Cost of that wrong decision.**
+
+Use to set the maximum justifiable spend on any measurement:
+
+- Decision: Go or No-Go on a project with 40% failure risk and $12M average loss → EOL = 0.4 × $12M = **$4.8M**.
+- $4.8M is the upper bound on measurement spend before the information becomes uneconomic.
+
+**Epiphany Equation:** Measurement value = (expected value of decision *with* measurement) − (expected value of decision *without* measurement). If the measurement result cannot change the decision, its value is exactly zero — stop measuring.
+
+---
+
+## Monte Carlo: Distribution Shapes
+
+| Shape | Mental model | Use when |
+| ----- | ----------- | -------- |
+| Normal (bell) | Symmetric around mean | Labor savings, symmetric variance |
+| Uniform | No central tendency | Hard bounds exist but no clustering |
+| Binary (Bernoulli) | Yes/No event | Lawsuit win, market entry success |
+| Lognormal | Skewed right, cannot go negative | Project costs, market sizes |
+
+**Never use a single point estimate** as an input — it implies zero standard deviation, which is never true of empirical data.
