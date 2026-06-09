@@ -29,7 +29,7 @@ type: reference
 
 | Type | Why it fails |
 |------|-------------|
-| Leading | Embeds an assumption or suggested answer. Contaminates the response. |
+| Leading | Embeds an assumption or suggested answer. Six sub-types: embedded assumption (implies the respondent was present), associated ideas (links to previously mentioned data to force a connection), cause-and-effect (implies necessary consequences), explicit agreement (asks respondent to confirm your premise), danglers ("isn't it?", "don't you?"), bullying (hierarchy used to dictate an answer). All contaminate the response. |
 | Negative | "Is this not true?" — confusing construction that produces unreliable answers. |
 | Vague | Respondent cannot identify what information is actually being sought. |
 | Compound | Multiple questions at once. Respondent answers selectively or not at all. |
@@ -42,3 +42,7 @@ Organise elicited information into these categories to identify patterns and gap
 - **Places** — locations. If the respondent lacks visual memory, use landmarks and street names.
 - **Things** — objects. Explore purpose and mechanism, not just description.
 - **Events in time** — past and future. Use the *forward and backward pass*: ask about events out of chronological order to test consistency and toggle memory.
+
+## Session note-taking
+
+Maintain one physical sheet per discovery area (People, Places, Things, Events in time). Record elicited information on the corresponding sheet as the session runs. Gaps are visible in real-time — an empty sheet is the prompt for the next line of questioning.

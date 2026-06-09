@@ -15,7 +15,7 @@ Respondents fall into one of four types. Identifying the type shapes how to prob
 | Integrator | Considers answers carefully. May clarify based on your reactions. Reliable but slow. |
 | Dictator | Delivers definitive answers. May present opinions as objective facts — verify independently. |
 | Commentator | Comprehensive, sometimes over-elaborate responses. Rich in detail; filter for signal. |
-| Evader | Avoids answering directly. Common in people who want to avoid unpleasant truths. Requires persistent questioning. |
+| Evader | Avoids answering directly. The *Idealist* sub-type is the most dangerous: prioritises harmony, sells a pleasant narrative, and withholds uncomfortable facts to avoid conflict while appearing cooperative. Requires persistent questioning. |
 
 ## Sorting styles
 

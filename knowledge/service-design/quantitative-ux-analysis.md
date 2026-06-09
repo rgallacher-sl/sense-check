@@ -1,9 +1,9 @@
 ---
 name: quantitative-ux-analysis
-description: Statistical heuristics for quantitative UX research — sample sizes, confidence intervals for completion rates, test selection by data type, and problem discovery probability. Load when planning a usability study, analysing completion rates or task times, choosing a statistical test, or answering "how many participants do I need?"
-tags: [ux-research, statistics, usability-testing, sample-size, completion-rates, confidence-intervals, sauro-lewis]
-last_verified: 2026-05-31
-source: Jeff Sauro & James Lewis, Quantifying the User Experience
+description: Statistical heuristics for quantitative UX research — sample sizes, confidence intervals for completion rates, test selection by data type, problem discovery probability, SUS/NPS interpretation, problem prioritisation methods, experimental design validity, and sampling strategy. Load when planning a usability study, analysing completion rates or task times, choosing a statistical test, interpreting a SUS or NPS score, prioritising UI problems, or answering "how many participants do I need?"
+tags: [ux-research, statistics, usability-testing, sample-size, completion-rates, confidence-intervals, sus, nps, sauro-lewis]
+last_verified: 2026-06-09
+source: Jeff Sauro & James Lewis, Quantifying the User Experience; ISO 9241-11
 ---
 
 # Quantitative UX Analysis
@@ -111,3 +111,95 @@ To estimate a completion rate within ±10% at 95% confidence: approximately 96 p
 To estimate within ±5%: approximately 385 participants.
 
 **In practice:** Most formative UX studies use 5–10 participants for problem discovery, not for precise parameter estimation. Summative benchmarking studies require 20–50+ participants to produce reliable metrics.
+
+---
+
+## SUS Scoring: Normative Benchmarking
+
+A SUS score is not a percentage grade. The population mean is 68. A score of 70 is just above average.
+
+**Why this matters:** Reporting a SUS score of 70 as "70%" implies the product is near-failing. It is actually slightly above average. Without the normative anchor, scores are uninterpretable.
+
+**Normative benchmarks (Sauro & Lewis):**
+
+| SUS score | Percentile | Grade |
+| --------- | ---------- | ----- |
+| 85+ | ~90th | A |
+| 72–84 | ~70th | B |
+| 68–71 | ~50th | C (average) |
+| 51–67 | ~25th | D |
+| <51 | <10th | F |
+
+**Home-grown scales do not have this baseline.** A 4/5 on a custom "difficulty" scale is impossible to benchmark — "4/5" on a usefulness scale means something entirely different. Use SUS when cross-product or time-series comparison is needed.
+
+**Cross-domain bridge:** SUS normative scoring is structurally identical to standardised psychometric instruments in clinical psychology — the score only gains meaning against a population distribution.
+
+---
+
+## NPS: Segmentation Score, Not a Mean
+
+NPS is computed by subtracting % Detractors from % Promoters. It is a segmentation score, not an average.
+
+**Segments:**
+
+- Promoters (9–10): growth drivers — recommend the product
+- Passives (7–8): satisfied but vulnerable to competitor switching
+- Detractors (0–6): create negative word-of-mouth
+
+**Do not use:** standard mean statistics on NPS. The distribution is trimodal and bounded — applying a mean treats a 7 (Passive) and a 3 (Detractor) as equivalent distances from 10, which they are not behaviourally.
+
+**NPS is more volatile than satisfaction means.** Small sample fluctuations produce large swings. Confidence intervals are required before reporting a change as significant.
+
+---
+
+## Problem Prioritisation: Arithmetic vs Multiplication
+
+Two scoring methods produce fundamentally different priority lists.
+
+**Arithmetic (Rubin):** Impact (1–4) + Frequency (1–4). Max = 8.
+
+**Multiplication (Lewis):** % Frequency × Impact Score.
+
+**Why multiplication is better:** Arithmetic produces Middle-Weighted Gridlock. When most problems are "Moderate Impact / Occasional Frequency," they all score 5–6, creating a flat list that paralyses stakeholders.
+
+**Multiplication creates spread:**
+
+- Problem A: 100% frequency × Minor impact (1) = Score 100
+- Problem B: 1% frequency × Critical impact (4) = Score 4
+
+Problem A is clearly prioritised, despite lower per-instance severity. This forces explicit, data-driven trade-offs rather than gut-feel sequencing.
+
+**When to use arithmetic:** Only if frequency data is unavailable and you need a rough severity rank from expert estimates alone.
+
+---
+
+## Experimental Design: Internal vs External Validity
+
+Three study architectures, each with a different validity trade-off.
+
+**Experimental (A/B test):** Random assignment to conditions. Highest internal validity — the design change caused the observed difference. Use when you need to prove causation to sceptical stakeholders.
+
+**Quasi-experimental:** Naturally segmented groups (e.g. users in different regions, early adopters vs late majority). High external validity — you are observing users in real conditions. Weak internal validity — group differences may cause the outcome, not the design. Use for generalisability; do not claim causation.
+
+**Correlational:** Identifies relationships without manipulation (e.g. higher SUS correlates with higher NPS). Does not establish causation — a brand halo effect could drive both. Use to identify variables worth testing experimentally, not to claim design fixes.
+
+**Cross-domain bridge:** This validity trade-off triangle maps directly to clinical trial design — RCT (experimental), observational cohort (quasi-experimental), epidemiological survey (correlational).
+
+---
+
+## Sampling: Representativeness Over Size
+
+A large unrepresentative sample is less valuable than a small representative one.
+
+**Case study — Literary Digest 1936 poll:** 2.4 million responses predicted Landon over Roosevelt. Roosevelt won 46 of 48 states. The sample came from telephone directories and car registrations — biased toward wealthy voters in a Depression-era population. Sample size did not compensate for sampling bias.
+
+**Rule:** 5 Arctic explorers outperform a random sample of 1,000 surfers for snowshoe design. Representativeness is the primary lever; size is secondary.
+
+**Sampling plan — four questions (Gordon & Langmaid):**
+
+1. Variable audit: what are the key variables (experience, domain, role, geography)?
+2. Prioritisation: which variable most likely affects results? Experience level typically dominates over age.
+3. Ideal cross-section: what does a representative sample look like?
+4. Consolidation: where can groups be combined without losing signal? Intermediate and experienced users often can be merged to focus study effort on novice friction.
+
+**Stratified sampling beats random sampling** when a known variable (e.g. experience level) strongly influences the outcome — random selection risks underrepresenting critical subgroups.

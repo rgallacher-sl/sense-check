@@ -24,6 +24,8 @@ Categorize potential partners across two axes: shared agenda and tradable value.
 
 **ColaLife example:** Needed medicine distribution in Africa. Identified Coca-Cola as a resource owner. Designed a pack fitting unused space between bottle necks in Coke crates. Traded corporate goodwill for distribution access. Quadrant A.
 
+To move a partner from Quadrant B or D, use **Asset Reframing**: list your literal assets (planes, data, employees, physical space), then reframe each as a different kind of value (catwalks, consumer insight, brand ambassadors, experiential venues). The reframed description may unlock a trade that the literal description wouldn't.
+
 ## The Fertility Zero
 
 Extreme budget constraints force impact through non-standard means. Zero budget is not zero possibility — it activates different creative approaches.
@@ -51,9 +53,13 @@ The cognitive dissonance between these two states motivates action to resolve th
 
 ## Constraint-Driven Culture Traits
 
-Organizations that sustain constraint-as-advantage (IKEA, Unilever, Nike) share:
+Organizations that sustain constraint-as-advantage (IKEA, Unilever, Nike) share six traits. Use these as a leadership audit:
 
-- **Top-down empowerment:** Leadership drives the constraint agenda and integrates it into every executive's responsibilities — it is not delegated to innovation labs.
-- **Boring consistency:** Objectives do not change annually. Sustained pressure on the same constraint yields compounding results; frequent objective-switching dissipates it.
-- **Perpetual interrogation:** Existing partnerships, processes, and assumptions are regularly questioned, not protected.
-- **The Infinity Loop:** Abundance leads to new forms of scarcity; unlocking constraints generates new abundance. Constraint-seeking is a permanent operating mode, not a crisis response.
+- **Bold ambition with strong intent:** Propelling Questions are authorized from the top and carry genuine legitimacy — not delegated as an innovation side project.
+- **Top-down empowerment:** Leadership drives the constraint agenda and integrates it into every executive's responsibilities, not into innovation labs alone.
+- **Center-stage status:** The constraint is on every executive's daily agenda, not siloed.
+- **Boring consistency:** Objectives do not change annually. Sustained pressure on the same constraint yields compounding results; frequent objective-switching dissipates them.
+- **Willingness to interrogate:** The organization regularly unbundles its Holy Grails — the core assumptions — to check if they are still valid.
+- **Faith in virtuous circles:** Leadership trusts that constraint-driven solutions will eventually generate systemic abundance, not just efficiency gains.
+
+**The Infinity Loop:** Abundance leads to new forms of scarcity; unlocking constraints generates new abundance. Constraint-seeking is a permanent operating mode, not a crisis response.

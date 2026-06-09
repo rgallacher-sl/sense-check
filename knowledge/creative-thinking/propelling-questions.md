@@ -15,6 +15,32 @@ A Propelling Question links a **bold ambition** with a **significant constraint*
 
 **Audi Le Mans example:** Instead of "how do we build a faster car?", the Chief Engineer asked: "How could we win Le Mans if our car could go no faster than anyone else's?" The focus shifted to fuel efficiency → diesel technology (R10 TDI) → three consecutive Le Mans wins via fewer pit stops.
 
+## Families of Ambition and Constraint
+
+Use these to construct the two halves of a Propelling Question.
+
+### Families of Ambition
+
+| Type | What it targets |
+| ---- | --------------- |
+| Growth | Profit, customer volume, or category reach |
+| Impact | Mission-driven goal serving a specific population |
+| Quality | A new bar for performance, durability, or reliability |
+| Superiority | Outperforming a market leader on a specific dimension |
+| Experience | Transforming the user's relationship with the category |
+
+### Families of Constraint
+
+| Type | What creates the limit |
+| ---- | ---------------------- |
+| Foundation | No physical infrastructure (no store, no factory) |
+| Resource | Limited budget, people, or expertise |
+| Method | Must deliver without using the standard approach |
+| Time | Extreme window for delivery or development |
+| Unreasonable Challenger | Disruptive competitor rewriting category rules |
+
+A well-formed Propelling Question pairs one ambition type with one constraint type. Vague constraints produce weak questions.
+
 ## Characteristics of Effective Propelling Questions
 
 - **Paradoxical frame:** Framing a task as a paradox (e.g. "low-cost AND creative") triggers higher creativity and deeper scrutiny than either/or framing.
@@ -29,7 +55,7 @@ Can-If maintains problem-solving momentum by replacing the phrase "we can't beca
 
 ## Can-If Launch Pads
 
-Six structures for generating Can-If solutions:
+Nine structures for generating Can-If solutions:
 
 | Launch Pad | Form | Example |
 |------------|------|---------|
@@ -39,6 +65,9 @@ Six structures for generating Can-If solutions:
 | Knowledge access | We can if we access the knowledge of... | giffgaff using customer technical support in exchange for bill credits |
 | Substitution | We can if we substitute X for Y | Substituting an airbag for a helmet to protect hair (Hövding) |
 | Alternative funding | We can if we fund it by... | Securing a year's payment upfront from a major customer |
+| Introduce a dimension | We can if we introduce a... | Surf laundry detergent using fragrance as a proxy for cleanliness when "clean" couldn't be demonstrated visually |
+| Mix together | We can if we mix together... | IBM Chef Watson pairing surprising flavor combinations with data on human preference |
+| Resource through persuasion | We can if we resource it by... | A startup persuading fashion designers to supply dress inventory instead of buying it — access over ownership |
 
 ## Facilitation Notes
 

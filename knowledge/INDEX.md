@@ -17,9 +17,10 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [linear-thinkertoys-analysis.md](creative-thinking/linear-thinkertoys-analysis.md) — Tug-of-War (force field), Idea Box (morphological analysis), FCB Grid, Lotus Blossom, Phoenix CIA checklist (30+ questions), Key Word Matrix, Future Fruit scenarios
 - [intuitive-thinkertoys.md](creative-thinking/intuitive-thinkertoys.md) — 12 right-brain techniques: Chilling Out, Blue Roses, Three B's incubation, Rattlesnakes and Roses (analogies), Stone Soup (fantasy questions), Janusian Thinking, Dreamscape, Da Vinci's, Dali's hypnagogic technique, Not Kansas, The Shadow, Book of the Dead
 - [group-creative-facilitation.md](creative-thinking/group-creative-facilitation.md) — Koinonia group unity principles, Orthodox brainstorming procedure, Brainwriting/Gallery Method, SIL (Successive Integration), Murder Board stress-testing, PMI evaluation framework
-- [beautiful-constraint-mindset.md](creative-thinking/beautiful-constraint-mindset.md) — Three attitudinal stages (Victim/Neutralizer/Transformer) and path dependence techniques — diagnosing and shifting how teams respond to constraints
-- [propelling-questions.md](creative-thinking/propelling-questions.md) — Propelling Questions (bold ambition + fixed constraint) and six Can-If launch pads for constraint-driven ideation — Audi Le Mans and Citizen M examples
-- [constraint-abundance.md](creative-thinking/constraint-abundance.md) — Resource Quadrant Map for trading with external partners, Fertile Zero tactics for zero-budget impact, mental contrasting, and traits of constraint-driven cultures
+- [beautiful-constraint-mindset.md](creative-thinking/beautiful-constraint-mindset.md) — Three attitudinal stages (Victim/Neutralizer/Transformer), Path-Breaking Diagnostic (8-step), and Southcentral Foundation case study — diagnosing and shifting how teams respond to constraints
+- [propelling-questions.md](creative-thinking/propelling-questions.md) — Propelling Questions (bold ambition + fixed constraint), Families of Ambition/Constraint taxonomy, and nine Can-If launch pads — Audi Le Mans and Citizen M examples
+- [constraint-abundance.md](creative-thinking/constraint-abundance.md) — Resource Quadrant Map, Asset Reframing, Fertile Zero tactics, mental contrasting, and six-trait leadership audit for constraint-driven cultures
+- [thinkertoys-case-studies.md](creative-thinking/thinkertoys-case-studies.md) — Eight industry cases (Shipping/containerisation, O.M. Scott, McDonald's, Kodak, Cirque du Soleil, Lenox China, Mini-mills, Prudential Home) with operational outcomes and transferable lessons — load for cross-industry precedent on reframing, cost structure disruption, or repositioning
 
 ---
 
@@ -167,6 +168,10 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [degap-prioritization-process.md](strategy-and-investment/degap-prioritization-process.md) — DEGAP® five-phase process (Decide/Engage/Gather/Arrange/Prioritize), Go/No-Go decision logic, organizational dissonance model, situation checklist, and temporal variation taxonomy — Harry Max
 - [degap-mental-models.md](strategy-and-investment/degap-mental-models.md) — Cross-domain heuristics from DEGAP®: Spotter (public safety/hazmat), Rapid Unplanned Disassembly (aerospace), Keystone Problem, Meta-Outcome Search, and Timebox — applied to organizational prioritization
 - [eisenhower-matrix-failure-modes.md](strategy-and-investment/eisenhower-matrix-failure-modes.md) — Named failure modes per Eisenhower quadrant: Tyranny of the Urgent (Q1), Kudzu Vine effect (Q2), Oxygen Depletion (Q3), false urgency identification filters, and connection to DEGAP® Phase 1
+- [gecvmi-product-lifecycle.md](strategy-and-investment/gecvmi-product-lifecycle.md) — GECVMI six-stage product development lifecycle (Goal/Empathy/Creation/Validation/Measurement/Iteration): stage logic, solution-first failure mode, and organisational separation of concerns
+- [product-goal-setting-and-okrs.md](strategy-and-investment/product-goal-setting-and-okrs.md) — Measurable/achievable goal constraints, Magic Wand and Company Target heuristics, Why Drill-Down technique, OKR construction with balanced Acquisition/Revenue/Retention KRs, and five reasons teams fail to reach goals (Wodtke)
+- [user-lifecycle-sieve.md](strategy-and-investment/user-lifecycle-sieve.md) — User lifecycle as a sieve: six stages (Awareness→Education→Engagement→Conversion→Revenue→Recurrence), LTV/CAC breakeven math, Aha moment identification, and industry funnel variations (media vs SaaS)
+- [predictive-persona-and-user-map.md](strategy-and-investment/predictive-persona-and-user-map.md) — Predictive vs descriptive personas, four-quadrant provisional persona, sell-to-ten-people validation rule, Five-and-Five iterative research protocol, User Map four-domain architecture, and validation dating requirements
 
 ---
 
@@ -178,6 +183,10 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [rml-systems-models.md](software-requirements/rml-systems-models.md) — Ecosystem Map, System Flow, UI Flow, Display-Action-Response, Decision Table, Decision Tree, System Interface Table — templates, when to use, when not to use, common mistakes
 - [rml-data-models.md](software-requirements/rml-data-models.md) — Business Data Diagram, Data Flow Diagram, Data Dictionary, State Table, State Diagram, Report Table — templates, when to use, when not to use, common mistakes
 - [rml-model-selection.md](software-requirements/rml-model-selection.md) — Which RML model to use by project phase (Envision/Plan/Develop/Launch/Measure) and project type (greenfield, COTS, enhancement, UI-heavy, workflow, mobile, analytics, etc.)
+- [requirements-taxonomy-and-hierarchy.md](software-requirements/requirements-taxonomy-and-hierarchy.md) — Requirements taxonomy (9-term table), three-level hierarchy (business → user → functional) with when-to-use and failure modes per level, Mind-Reading Fallacy — Wiegers
+- [requirements-scope-and-priority-matrix.md](software-requirements/requirements-scope-and-priority-matrix.md) — Problem-Objective traceability chain, Priority Matrix (Constraint/Driver/Degree-of-Freedom), Gold Plating filter, Scope Choice vs Scope Creep, sign-off as managed baseline — Wiegers
+- [requirements-stakeholder-partnership.md](software-requirements/requirements-stakeholder-partnership.md) — Expectation Gap (exponential without contact points), Requirements Bill of Rights/Responsibilities (10+10), six Decision Architecture modes — Wiegers
+- [requirements-ba-archetypes.md](software-requirements/requirements-ba-archetypes.md) — BA as Creative Inventor vs Scribe, four skill patterns, four background archetypes with failure modes and mitigations, Product Champion pattern — Wiegers
 
 ---
 
@@ -207,6 +216,14 @@ Load this file first. Identify which files are relevant to your task, then read 
 - [consulting-positioning.md](business-development/consulting-positioning.md) — Niche specialisation, positioning fear reflex, how few clients you need, expert definition as outcome-getter not skill-holder — Jonathan Stark
 - [consulting-authority-building.md](business-development/consulting-authority-building.md) — Trust chain, daily publishing, asymmetric intimacy, what builds credibility with a niche audience — Jonathan Stark
 - [consulting-client-outcomes.md](business-development/consulting-client-outcomes.md) — 15 universal client outcomes, diagnostic edge vs AI, clients vs customers distinction, the ROI test — Jonathan Stark
+
+---
+
+## change-management
+
+- [relational-leadership-change.md](change-management/relational-leadership-change.md) — Value Ladder (Deliver→Use→Embed), ghost delivery failure mode, Relational Leaning 40-60% benchmark, Steer into the Skid heuristic, and dis-benefits as change risk
+- [change-engagement-hats.md](change-management/change-engagement-hats.md) — Six Engagement Hats diagnostic routing table (Marketer/Change Agent/Politician/Accountant/Leader/Speculator) — hat selection by problem trigger with descriptions and failure modes
+- [change-stakeholder-mapping.md](change-management/change-stakeholder-mapping.md) — Oshry's System Blindness (Tops/Middles/Bottoms/Customers), Power Mapping arrow technique, Stakeholder Radar priority tiers, WII-FM benefit/dis-benefit ledger, four-segment model, and 13-item Change Readiness Checklist
 
 ---
 
