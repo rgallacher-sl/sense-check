@@ -1,0 +1,33 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]: Plain-English explainer · MCP tool calls
+    - heading "“What repositories do I have?” — follow the question through the whole machine" [level=1] [ref=e5]
+    - paragraph [ref=e6]: One innocent question sets off a relay between six players. Meet the cast, then step through it one move at a time. By the end you'll know exactly who does what — and the two things almost everyone gets wrong.
+  - generic [ref=e7]:
+    - generic [ref=e8]: The cast — a busy hotel
+    - paragraph [ref=e9]: Think of it as a hotel. A guest asks a question at the front desk. The concierge is the only one who actually does things. There's a brilliant advisor in a back office who can think but can't touch anything. And there's a workshop full of tools wired up to the outside world.
+  - generic [ref=e10]:
+    - generic [ref=e11]: Watch it happen — step by step
+    - generic [ref=e12]:
+      - button "← Back" [ref=e13] [cursor=pointer]
+      - button "Next →" [ref=e14] [cursor=pointer]
+      - button "▶ Auto-play" [ref=e15] [cursor=pointer]
+      - button "↻ Restart" [ref=e16] [cursor=pointer]
+      - generic [ref=e17]: 1 / 9
+      - tablist "Jump to step"
+    - generic [ref=e19]:
+      - generic [ref=e20]:
+        - generic [ref=e21]: The story
+        - paragraph
+      - generic [ref=e22]:
+        - generic [ref=e23]: What's really happening
+        - paragraph
+  - generic [ref=e24]:
+    - heading "The two things people get wrong" [level=2] [ref=e25]
+    - generic [ref=e26]: ① The advisor has a brain but no hands. Claude (Cora) can read the question and decide what to do, but it can't call GitHub, run a tool, or touch anything. It can only tell your server “you should run this”. Your server does every real action.
+    - generic [ref=e27]: "② Claude never talks to GitHub — or even to the MCP server. Look at the diagram: there is no arrow between Claude and GitHub. Everything funnels through your server. Claude is consulted twice (once to pick the tool, once to write the final answer) and sits idle in between."
+  - generic [ref=e28]:
+    - heading "Test yourself" [level=2] [ref=e29]
+    - paragraph [ref=e30]: Recalling beats re-reading. Have a go before you open each answer.
+  - paragraph [ref=e32]: "In one sentence: your server is the doer that orchestrates everything; Claude is the thinker it consults twice; the MCP client/server pair is a universal adapter so your server can plug into any tool supplier — swap GitHub for Slack and nothing else has to change."
+  - paragraph [ref=e34]: "🧠 How this page is built to stick: a concrete metaphor and named characters give each abstract box an episodic memory hook; the diagram is revealed one move at a time (chunking + progressive disclosure) and animated in sync with the prose (dual coding); the “predict” prompts and the self-test force active recall; and the gotchas are framed as misconceptions to bust, which sticks better than a flat fact."

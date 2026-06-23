@@ -1,0 +1,135 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]: CCA-F Mock Exam · Scenario S5
+    - heading "Claude Code for Continuous Integration" [level=1] [ref=e5]
+    - paragraph [ref=e6]: Claude Code Configuration · Prompt Engineering / Structured Output — orient yourself with the moving parts
+  - generic [ref=e7]:
+    - text: You are integrating
+    - strong [ref=e8]: Claude Code into your CI/CD pipeline
+    - text: . It runs
+    - strong [ref=e9]: automated code reviews
+    - text: ","
+    - strong [ref=e10]: generates test cases
+    - text: ", and posts"
+    - strong [ref=e11]: feedback on pull requests
+    - text: — with no human at the keyboard. Your job is to design prompts that give actionable feedback while minimising false positives, and to wire the CLI so it runs headless.
+  - generic [ref=e12]:
+    - button "The Map" [ref=e13] [cursor=pointer]
+    - button "The CLI Flags" [ref=e14] [cursor=pointer]
+    - button "The Core Tension" [ref=e15] [cursor=pointer]
+    - button "Report or Skip?" [ref=e16] [cursor=pointer]
+    - button "Test Generation" [ref=e17] [cursor=pointer]
+    - button "The Patterns" [ref=e18] [cursor=pointer]
+    - button "Full Architecture" [ref=e19] [cursor=pointer]
+    - button "Data Flow" [ref=e20] [cursor=pointer]
+  - text: Developer ↓ External ↓ Your pipeline ↓ Your pipeline External ↓ Your pipeline ↓ External ↓ External
+  - generic [ref=e55]:
+    - heading "What actually travels — one PR, hop by hop" [level=2] [ref=e56]
+    - paragraph [ref=e57]:
+      - text: Follow one finding — a missing null-check in
+      - code [ref=e58]: auth.js
+      - text: — from commit to posted comment. Each token is the form the data takes on that hop, and it keeps changing shape. Tap any step to reveal the real payload.
+    - generic [ref=e59]:
+      - generic [ref=e60]: "View:"
+      - button "Technical" [ref=e61] [cursor=pointer]
+      - button "Plain English (analogy)" [active] [ref=e62] [cursor=pointer]
+    - generic [ref=e145]:
+      - text: The story. Friday night, Maya ships a change with a hidden trap 🪤 — a line that crashes when a user isn't found — and never notices. Follow the trap down the pipeline and watch an automated reviewer catch it before she's back on Monday. Each token below is a beat in that story; the colours match the technical view, so you can line the two up.
+      - generic [ref=e146]:
+        - generic [ref=e147]: FRI
+        - generic [ref=e148]: 🪤
+        - generic [ref=e149]: →
+        - generic [ref=e150]: 🔔
+        - generic [ref=e151]: →
+        - generic [ref=e152]: 📋
+        - generic [ref=e153]: →
+        - generic [ref=e154]: 📞
+        - generic [ref=e155]: →
+        - generic [ref=e156]: 🔍
+        - generic [ref=e157]: →
+        - generic [ref=e158]: 📝
+        - generic [ref=e159]: →
+        - generic [ref=e160]: 📌
+        - generic [ref=e161]: →
+        - generic [ref=e162]: ✅
+        - generic [ref=e163]: MON
+    - generic [ref=e63]:
+      - button "▸ Show all payloads" [ref=e64] [cursor=pointer]
+      - generic [ref=e65]: or tap a token below
+    - generic [ref=e66]:
+      - 'button "🪤 THE TRAP 🧑‍💻Friday · Maya sends it She''s left a trap: a line that crashes when no user is found — and never notices. ▸ payload" [ref=e164] [cursor=pointer]':
+        - generic [ref=e68]:
+          - generic [ref=e165]: 🪤
+          - text: THE TRAP
+        - generic [ref=e69]:
+          - generic [ref=e70]: 🧑‍💻Friday · Maya sends it
+          - generic [ref=e71]: "She's left a trap: a line that crashes when no user is found — and never notices."
+        - generic [ref=e72]: ▸ payload
+      - generic [ref=e75]: 🔔the instant it lands, a bell rings
+      - button "🔔 THE BELL 🔔The board rings It sees the change land and rings for a reviewer. Nobody asked it to; it always rings. ▸ payload" [ref=e166] [cursor=pointer]:
+        - generic [ref=e78]:
+          - generic [ref=e167]: 🔔
+          - text: THE BELL
+        - generic [ref=e79]:
+          - generic [ref=e80]: 🔔The board rings
+          - generic [ref=e81]: It sees the change land and rings for a reviewer. Nobody asked it to; it always rings.
+        - generic [ref=e82]: ▸ payload
+      - generic [ref=e85]: 🧑‍🔧so a fresh reviewer is pulled in
+      - 'button "📋 THE BRIEF 🧑‍🔧Sam is called in A fresh proofreader, handed the change + the house rules: flag bugs & security, skip typos. ▸ payload" [ref=e168] [cursor=pointer]':
+        - generic [ref=e88]:
+          - generic [ref=e169]: 📋
+          - text: THE BRIEF
+        - generic [ref=e89]:
+          - generic [ref=e90]: 🧑‍🔧Sam is called in
+          - generic [ref=e91]: "A fresh proofreader, handed the change + the house rules: flag bugs & security, skip typos."
+        - generic [ref=e92]: ▸ payload
+      - generic [ref=e95]: 📞who phones the expert to be sure
+      - button "📞 THE ASK 📞Sam phones the expert He doesn't judge alone — reads it out and asks, in a strict format, “anything dangerous?” ▸ payload" [ref=e170] [cursor=pointer]:
+        - generic [ref=e98]:
+          - generic [ref=e171]: 📞
+          - text: THE ASK
+        - generic [ref=e99]:
+          - generic [ref=e100]: 📞Sam phones the expert
+          - generic [ref=e101]: He doesn't judge alone — reads it out and asks, in a strict format, “anything dangerous?”
+        - generic [ref=e102]: ▸ payload
+      - generic [ref=e105]: 🕵️and the expert spots the trap
+      - button "🔍 THE CATCH 🕵️The expert spots it She spots the trap instantly and dictates it back as one tidy, structured note. ▸ payload" [ref=e172] [cursor=pointer]:
+        - generic [ref=e108]:
+          - generic [ref=e173]: 🔍
+          - text: THE CATCH
+        - generic [ref=e109]:
+          - generic [ref=e110]: 🕵️The expert spots it
+          - generic [ref=e111]: She spots the trap instantly and dictates it back as one tidy, structured note.
+        - generic [ref=e112]: ▸ payload
+      - generic [ref=e115]: 📝Sam copies it to a slip
+      - button "📝 THE SLIP 📝Sam writes it up He copies it onto a slip — binning anything already raised, so Maya isn't nagged twice. ▸ payload" [ref=e174] [cursor=pointer]:
+        - generic [ref=e118]:
+          - generic [ref=e175]: 📝
+          - text: THE SLIP
+        - generic [ref=e119]:
+          - generic [ref=e120]: 📝Sam writes it up
+          - generic [ref=e121]: He copies it onto a slip — binning anything already raised, so Maya isn't nagged twice.
+        - generic [ref=e122]: ▸ payload
+      - generic [ref=e125]: 📌and pins it to the line
+      - button "📌 THE PIN 📌Sam pins it to the line He pins the note to the exact line where the trap lives. ▸ payload" [ref=e176] [cursor=pointer]:
+        - generic [ref=e128]:
+          - generic [ref=e177]: 📌
+          - text: THE PIN
+        - generic [ref=e129]:
+          - generic [ref=e130]: 📌Sam pins it to the line
+          - generic [ref=e131]: He pins the note to the exact line where the trap lives.
+        - generic [ref=e132]: ▸ payload
+      - generic [ref=e135]: 📬where Maya finds it Monday
+      - button "✅ THE FIX 📬Monday · Maya sees it A red note waits on that line, fix included. The trap never reached a user. ▸ payload" [ref=e178] [cursor=pointer]:
+        - generic [ref=e138]:
+          - generic [ref=e179]: ✅
+          - text: THE FIX
+        - generic [ref=e139]:
+          - generic [ref=e140]: 📬Monday · Maya sees it
+          - generic [ref=e141]: A red note waits on that line, fix included. The trap never reached a user.
+        - generic [ref=e142]: ▸ payload
+    - generic [ref=e143]:
+      - text: "The shape-shift to watch: the change starts as a diff, becomes a prompt, then a Messages API JSON request, comes back as a tool_use payload, is printed to stdout as findings JSON, and ends as REST calls that create PR comments. The two design levers live at the JSON hops:"
+      - code [ref=e144]: "--json-schema"
+      - text: / a forced tool guarantees the structure, and explicit "bugs & security only" criteria control which findings travel at all.
+  - contentinfo [ref=e53]: Sourced from the official CCA-F Exam Guide (Scenario 5) — Domain 3 (Claude Code Config & Workflows), Domain 4 (Prompt Engineering & Structured Output).

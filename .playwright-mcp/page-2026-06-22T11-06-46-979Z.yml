@@ -1,0 +1,77 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]: CCA-F Mock Exam · Scenario S6
+    - heading "Structured Data Extraction" [level=1] [ref=e5]
+    - paragraph [ref=e6]: Prompt Engineering / Structured Output · Context Management & Reliability — turn messy documents into trustworthy data
+  - generic [ref=e7]:
+    - text: You are building a
+    - strong [ref=e8]: structured data extraction system
+    - text: using Claude. It pulls fields out of
+    - strong [ref=e9]: unstructured documents
+    - text: ", validates the output against"
+    - strong [ref=e10]: JSON schemas
+    - text: ", and feeds"
+    - strong [ref=e11]: downstream systems
+    - text: . It must stay accurate, handle edge cases gracefully, and never fabricate a value that wasn't there.
+  - generic [ref=e12]:
+    - button "The Map" [ref=e13] [cursor=pointer]
+    - button "Schema is a Form" [ref=e14] [cursor=pointer]
+    - button "Syntax ≠ Truth" [ref=e15] [cursor=pointer]
+    - button "Graceful Failure" [ref=e16] [cursor=pointer]
+    - button "Retry or Flag?" [ref=e17] [cursor=pointer]
+    - button "Reliability at Scale" [ref=e18] [cursor=pointer]
+    - button "Data Flow" [ref=e19] [cursor=pointer]
+  - generic [ref=e143]:
+    - heading "Designing the schema so missing data is representable" [level=2] [ref=e144]
+    - paragraph [ref=e145]: "\"Handle edge cases gracefully\" has a literal meaning: when a value genuinely isn't in the document, the schema must let the model say so — instead of forcing it to fabricate or crash. Same invoice, missing a tax number. Watch the schema design decide the outcome."
+    - generic [ref=e146]:
+      - generic [ref=e147]: "Schema:"
+      - button "All fields required" [ref=e148] [cursor=pointer]
+      - button "Nullable + status" [active] [ref=e149] [cursor=pointer]
+    - generic [ref=e184]:
+      - generic [ref=e185]: "\"tax_id\": { \"type\": [\"string\",\"null\"] } // nullable \"extraction_status\": { \"enum\": [\"complete\",\"partial\",\"failed\"] } \"missing_fields\": { \"type\": \"array\", \"items\": {\"type\":\"string\"} }"
+      - generic [ref=e186]: "Now \"not in the document\" is a thing the model can truthfully say:"
+      - generic [ref=e187]: "{ \"tax_id\": null, \"extraction_status\": \"partial\", \"missing_fields\": [\"tax_id\"] } // ✅ valid, honest, downstream knows what's missing"
+      - generic [ref=e188]: Optional + nullable + a status field = "tell me the truth about what you found." A half-extractable document still produces valid output that flags the gap — no fabrication, no crash.
+    - table [ref=e155]:
+      - rowgroup [ref=e156]:
+        - row "Edge case Schema design move" [ref=e157]:
+          - columnheader "Edge case" [ref=e158]
+          - columnheader "Schema design move" [ref=e159]
+        - row "Field may be absent nullable field → honest null, not a fabricated value" [ref=e160]:
+          - cell "Field may be absent" [ref=e161]
+          - cell "nullable field → honest null, not a fabricated value" [ref=e162]:
+            - code [ref=e163]: nullable
+            - text: field → honest
+            - code [ref=e164]: "null"
+            - text: ", not a fabricated value"
+        - row "Whole doc partly extractable extraction_status enum + missing_fields array" [ref=e165]:
+          - cell "Whole doc partly extractable" [ref=e166]
+          - cell "extraction_status enum + missing_fields array" [ref=e167]:
+            - code [ref=e168]: extraction_status
+            - text: enum +
+            - code [ref=e169]: missing_fields
+            - text: array
+        - row "Ambiguous / open category \"unclear\" and \"other\" enum values + a detail field" [ref=e170]:
+          - cell "Ambiguous / open category" [ref=e171]
+          - cell "\"unclear\" and \"other\" enum values + a detail field" [ref=e172]:
+            - code [ref=e173]: "\"unclear\""
+            - text: and
+            - code [ref=e174]: "\"other\""
+            - text: enum values + a detail field
+        - row "Internal inconsistency calculated_total vs stated_total; conflict_detected boolean" [ref=e175]:
+          - cell "Internal inconsistency" [ref=e176]
+          - cell "calculated_total vs stated_total; conflict_detected boolean" [ref=e177]:
+            - code [ref=e178]: calculated_total
+            - text: vs
+            - code [ref=e179]: stated_total
+            - text: ;
+            - code [ref=e180]: conflict_detected
+            - text: boolean
+    - generic [ref=e181]:
+      - text: "Gotcha: \"add"
+      - code [ref=e182]: "null"
+      - text: to each field's type union" is not the same as the status approach — it conflates "present and genuinely null" with "absent." Use an explicit
+      - code [ref=e183]: extraction_status
+      - text: to keep them distinct.
+  - contentinfo [ref=e45]: Sourced from the official CCA-F Exam Guide (Scenario 6) + course lessons 4.1–4.6, 5.1, 5.5, 5.6 — Domain 4 (Prompt Engineering & Structured Output), Domain 5 (Context Management & Reliability).

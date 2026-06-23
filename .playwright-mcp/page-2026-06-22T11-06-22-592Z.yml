@@ -1,0 +1,77 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]: CCA-F Mock Exam · Scenario S6
+    - heading "Structured Data Extraction" [level=1] [ref=e5]
+    - paragraph [ref=e6]: Prompt Engineering / Structured Output · Context Management & Reliability — turn messy documents into trustworthy data
+  - generic [ref=e7]:
+    - text: You are building a
+    - strong [ref=e8]: structured data extraction system
+    - text: using Claude. It pulls fields out of
+    - strong [ref=e9]: unstructured documents
+    - text: ", validates the output against"
+    - strong [ref=e10]: JSON schemas
+    - text: ", and feeds"
+    - strong [ref=e11]: downstream systems
+    - text: . It must stay accurate, handle edge cases gracefully, and never fabricate a value that wasn't there.
+  - generic [ref=e12]:
+    - button "The Map" [ref=e13] [cursor=pointer]
+    - button "Schema is a Form" [ref=e14] [cursor=pointer]
+    - button "Syntax ≠ Truth" [ref=e15] [cursor=pointer]
+    - button "Graceful Failure" [ref=e16] [cursor=pointer]
+    - button "Retry or Flag?" [ref=e17] [cursor=pointer]
+    - button "Reliability at Scale" [ref=e18] [cursor=pointer]
+    - button "Data Flow" [active] [ref=e19] [cursor=pointer]
+  - generic [ref=e47]:
+    - heading "What actually travels — one invoice, tray to ledger" [level=2] [ref=e48]
+    - paragraph [ref=e49]: Follow one supplier invoice — missing its tax ID — from the inbox to a trusted record. Each token is the form the data takes on that hop, and it keeps changing shape. Tap any step to reveal the real payload.
+    - generic [ref=e50]:
+      - generic [ref=e51]: "View:"
+      - button "Technical" [ref=e52] [cursor=pointer]
+      - button "Plain English (analogy)" [ref=e53] [cursor=pointer]
+    - generic [ref=e54]:
+      - button "▸ Show all payloads" [ref=e55] [cursor=pointer]
+      - generic [ref=e56]: or tap a token below
+    - generic [ref=e57]:
+      - button "DOCUMENT Supplier → Extractor raw unstructured text — no fixed layout ▸ payload" [ref=e58] [cursor=pointer]:
+        - generic [ref=e59]: DOCUMENT
+        - generic [ref=e60]:
+          - generic [ref=e61]: Supplier → Extractor
+          - generic [ref=e62]: raw unstructured text — no fixed layout
+        - generic [ref=e63]: ▸ payload
+      - generic [ref=e66]: wrapped in a forced-tool request with the schema
+      - button "API REQUEST Extractor → Claude API /v1/messages · forced extract tool = structured out ▸ payload" [ref=e68] [cursor=pointer]:
+        - generic [ref=e69]: API REQUEST
+        - generic [ref=e70]:
+          - generic [ref=e71]: Extractor → Claude API
+          - generic [ref=e72]: /v1/messages · forced extract tool = structured out
+        - generic [ref=e73]: ▸ payload
+      - generic [ref=e76]: model returns schema-shaped tool_use — null where absent
+      - button "TOOL_USE Claude API → Extractor fields inside a tool call · honest null, not fabricated ▸ payload" [ref=e78] [cursor=pointer]:
+        - generic [ref=e79]: TOOL_USE
+        - generic [ref=e80]:
+          - generic [ref=e81]: Claude API → Extractor
+          - generic [ref=e82]: fields inside a tool call · honest null, not fabricated
+        - generic [ref=e83]: ▸ payload
+      - generic [ref=e86]: checked for VALUE correctness, not just shape
+      - button "VALIDATE Extractor → Validator semantic checks the schema can't do ▸ payload" [ref=e88] [cursor=pointer]:
+        - generic [ref=e89]: VALIDATE
+        - generic [ref=e90]:
+          - generic [ref=e91]: Extractor → Validator
+          - generic [ref=e92]: semantic checks the schema can't do
+        - generic [ref=e93]: ▸ payload
+      - generic [ref=e96]: routed by what validation found
+      - button "ROUTE Validator → Router pass · retry · or human — never fabricate ▸ payload" [ref=e98] [cursor=pointer]:
+        - generic [ref=e99]: ROUTE
+        - generic [ref=e100]:
+          - generic [ref=e101]: Validator → Router
+          - generic [ref=e102]: pass · retry · or human — never fabricate
+        - generic [ref=e103]: ▸ payload
+      - generic [ref=e106]: verified fields written to the system of record
+      - button "RECORD Router → Finance system a clean, trusted row — gap flagged, not invented ▸ payload" [ref=e108] [cursor=pointer]:
+        - generic [ref=e109]: RECORD
+        - generic [ref=e110]:
+          - generic [ref=e111]: Router → Finance system
+          - generic [ref=e112]: a clean, trusted row — gap flagged, not invented
+        - generic [ref=e113]: ▸ payload
+    - generic [ref=e114]: "The shape-shift to watch: a messy document becomes a forced-tool API request, comes back as a schema-shaped tool_use payload, gets validated for value-correctness, is routed (pass / retry / human), and lands as a trusted record. The two design levers live early: a forced tool + schema guarantees the shape, and nullable fields let the truth (\"no tax ID here\") travel instead of a fabrication."
+  - contentinfo [ref=e45]: Sourced from the official CCA-F Exam Guide (Scenario 6) + course lessons 4.1–4.6, 5.1, 5.5, 5.6 — Domain 4 (Prompt Engineering & Structured Output), Domain 5 (Context Management & Reliability).

@@ -1,0 +1,66 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]: CCA-F Mock Exam · Scenario S5
+    - heading "Claude Code for Continuous Integration" [level=1] [ref=e5]
+    - paragraph [ref=e6]: Claude Code Configuration · Prompt Engineering / Structured Output — orient yourself with the moving parts
+  - generic [ref=e7]:
+    - text: You are integrating
+    - strong [ref=e8]: Claude Code into your CI/CD pipeline
+    - text: . It runs
+    - strong [ref=e9]: automated code reviews
+    - text: ","
+    - strong [ref=e10]: generates test cases
+    - text: ", and posts"
+    - strong [ref=e11]: feedback on pull requests
+    - text: — with no human at the keyboard. Your job is to design prompts that give actionable feedback while minimising false positives, and to wire the CLI so it runs headless.
+  - generic [ref=e12]:
+    - button "The Map" [ref=e13] [cursor=pointer]
+    - button "The CLI Flags" [ref=e14] [cursor=pointer]
+    - button "The Core Tension" [ref=e15] [cursor=pointer]
+    - button "Report or Skip?" [ref=e16] [cursor=pointer]
+    - button "Test Generation" [ref=e17] [cursor=pointer]
+    - button "The Patterns" [ref=e18] [cursor=pointer]
+    - button "Full Architecture" [ref=e19] [cursor=pointer]
+    - button "Data Flow" [ref=e20] [cursor=pointer]
+  - generic [ref=e22]:
+    - heading "How Claude Code runs with no human present" [level=2] [ref=e23]
+    - paragraph [ref=e24]: Interactively you'd type to Claude Code and answer its prompts. In CI there is nobody to answer. The pipeline must invoke it headless, get back machine-parseable output, and act on it automatically.
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+        - text: Pull request opened / updated
+        - generic [ref=e27]: a commit pushed to the branch fires the pipeline
+      - generic [ref=e28]: ↓
+      - generic [ref=e29]:
+        - text: CI runs
+        - code [ref=e30]: claude -p "…"
+        - generic [ref=e31]:
+          - text: the
+          - code [ref=e32]: "-p"
+          - text: /
+          - code [ref=e33]: "--print"
+          - text: flag = non-interactive mode
+      - generic [ref=e34]: ↓
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - text: "no"
+          - code [ref=e37]: "-p"
+          - generic [ref=e38]: waits for input that never comes → job hangs ⛔
+        - generic [ref=e39]:
+          - text: with
+          - code [ref=e40]: "-p"
+          - generic [ref=e41]: prints result to stdout, exits cleanly
+      - generic [ref=e42]: ↓
+      - generic [ref=e43]:
+        - code [ref=e44]: "--output-format json --json-schema"
+        - generic [ref=e45]: structured findings the pipeline can parse
+      - generic [ref=e46]: ↓
+      - generic [ref=e47]: Post as inline PR comments / set the check status
+      - generic [ref=e48]: ↺ on the next commit, feed prior findings back in → report only new / unresolved issues
+    - paragraph [ref=e49]:
+      - text: None of this is automatic on its own — you write a pipeline config once, and its trigger is what runs
+      - code [ref=e50]: claude -p
+      - text: on every PR. Claude Code doesn't watch for PRs; the CI system does.
+    - generic [ref=e51]: "# .github/workflows/review.yml — you author this once on: pull_request # ← the trigger: \"run on every PR\" jobs: review: steps: - uses: actions/checkout@v4 - run: claude -p \"Review this diff\" --output-format json # -p makes it headless; it prints JSON to stdout, # which the next CI step captures and posts as comments"
+    - generic [ref=e52]: "Why this matters for the exam: Scenario 5's primary domains are Claude Code config and prompt engineering — not DevOps plumbing. So the questions are really \"run it headless correctly\" (a few CLI flags) + \"write review prompts that developers trust\" (explicit criteria, not vague 'be conservative')."
+  - text: Developer ↓ External ↓ Your pipeline ↓ Your pipeline External ↓ Your pipeline ↓ External ↓ External
+  - contentinfo [ref=e53]: Sourced from the official CCA-F Exam Guide (Scenario 5) — Domain 3 (Claude Code Config & Workflows), Domain 4 (Prompt Engineering & Structured Output).

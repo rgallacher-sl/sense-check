@@ -1,0 +1,144 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]: CCA-F Mock Exam · Scenario S6
+    - heading "Structured Data Extraction" [level=1] [ref=e5]
+    - paragraph [ref=e6]: Prompt Engineering / Structured Output · Context Management & Reliability — turn messy documents into trustworthy data
+  - generic [ref=e7]:
+    - text: You are building a
+    - strong [ref=e8]: structured data extraction system
+    - text: using Claude. It pulls fields out of
+    - strong [ref=e9]: unstructured documents
+    - text: ", validates the output against"
+    - strong [ref=e10]: JSON schemas
+    - text: ", and feeds"
+    - strong [ref=e11]: downstream systems
+    - text: . It must stay accurate, handle edge cases gracefully, and never fabricate a value that wasn't there.
+  - generic [ref=e12]:
+    - button "The Map" [ref=e13] [cursor=pointer]
+    - button "Who Does What" [active] [ref=e14] [cursor=pointer]
+    - button "Schema is a Form" [ref=e15] [cursor=pointer]
+    - button "Syntax ≠ Truth" [ref=e16] [cursor=pointer]
+    - button "Graceful Failure" [ref=e17] [cursor=pointer]
+    - button "Retry or Flag?" [ref=e18] [cursor=pointer]
+    - button "Reliability at Scale" [ref=e19] [cursor=pointer]
+    - button "Data Flow" [ref=e20] [cursor=pointer]
+  - generic [ref=e48]:
+    - generic [ref=e49]:
+      - heading "Who does what — and why it's not an agent" [level=2] [ref=e50]
+      - paragraph [ref=e51]: "The AI does one narrow job: read the document you hand it and return structured JSON. Everything else is your backend's own code. Nothing here is a coordinator, a subagent, or a model-driven loop — it's a workflow your program controls end to end."
+      - generic [ref=e52]:
+        - generic [ref=e53]: Your backend (plain functions)
+        - generic [ref=e54]: The model (Claude API)
+        - generic [ref=e55]: Declared to the model (the schema)
+      - generic [ref=e56]:
+        - generic [ref=e57]:
+          - text: A trigger fires
+          - generic [ref=e58]: upload · file lands in a bucket · cron · queue · webhook
+          - generic [ref=e59]: Your infra — Claude doesn't watch for docs
+        - generic [ref=e60]: ↓
+        - generic [ref=e61]:
+          - text: Backend reads the document
+          - generic [ref=e62]: file I/O / PDF parser / Files API upload — not a tool, just code
+          - generic [ref=e63]: Your backend
+        - generic [ref=e64]: ↓
+        - generic [ref=e65]:
+          - text: Backend builds the request
+          - generic [ref=e66]:
+            - text: the doc +
+            - code [ref=e67]: tools:[extract_invoice]
+            - text: +
+            - code [ref=e68]: tool_choice
+            - text: forced
+          - generic [ref=e69]: Your backend
+        - generic [ref=e70]: ↓
+        - generic [ref=e71]:
+          - text: Model reads the doc & returns
+          - code [ref=e72]: tool_use
+          - generic [ref=e73]: it reads what's in the request; the "tool" is a schema only — no function runs
+          - generic [ref=e74]: The model
+          - generic [ref=e75]: Schema declared to it
+        - generic [ref=e76]: ↓
+        - generic [ref=e77]:
+          - text: Backend validates the values & routes
+          - generic [ref=e78]: sum check · required-present · then retry / flag / accept
+          - generic [ref=e79]: Your backend (the workflow loop)
+        - generic [ref=e80]: ↓
+        - generic [ref=e81]:
+          - text: Clean record → downstream system
+          - generic [ref=e82]: DB / finance system / next pipeline
+          - generic [ref=e83]: Your backend
+      - table [ref=e84]:
+        - rowgroup [ref=e85]:
+          - row "Step Who Is it a \"tool\"?" [ref=e86]:
+            - columnheader "Step" [ref=e87]
+            - columnheader "Who" [ref=e88]
+            - columnheader "Is it a \"tool\"?" [ref=e89]
+          - row "Trigger (upload / cron / queue) Your infrastructure No — plumbing" [ref=e90]:
+            - cell "Trigger (upload / cron / queue)" [ref=e91]
+            - cell "Your infrastructure" [ref=e92]
+            - cell "No — plumbing" [ref=e93]
+          - row "Read the document Your backend (file I/O) No — just a function the model never sees" [ref=e94]:
+            - cell "Read the document" [ref=e95]
+            - cell "Your backend (file I/O)" [ref=e96]
+            - cell "No — just a function the model never sees" [ref=e97]
+          - row "Hand the doc to the model Your backend (in the request) No — it's request content" [ref=e98]:
+            - cell "Hand the doc to the model" [ref=e99]
+            - cell "Your backend (in the request)" [ref=e100]
+            - cell "No — it's request content" [ref=e101]
+          - row "Understand the document The model —" [ref=e102]:
+            - cell "Understand the document" [ref=e103]
+            - cell "The model" [ref=e104]
+            - cell "—" [ref=e105]
+          - row "Return structured JSON The model, via extract_invoice Yes — a schema declared to the model (no function behind it)" [ref=e106]:
+            - cell "Return structured JSON" [ref=e107]
+            - cell "The model, via extract_invoice" [ref=e108]:
+              - text: The model, via
+              - code [ref=e109]: extract_invoice
+            - cell "Yes — a schema declared to the model (no function behind it)" [ref=e110]
+          - row "Validate / retry / route / write Your backend No — functions / the pipeline" [ref=e111]:
+            - cell "Validate / retry / route / write" [ref=e112]
+            - cell "Your backend" [ref=e113]
+            - cell "No — functions / the pipeline" [ref=e114]
+      - generic [ref=e115]:
+        - text: "\"Tool\" = declared to the model, nothing more."
+        - code [ref=e116]: extract_invoice
+        - text: is a tool because it's in the request's
+        - code [ref=e117]: tools
+        - text: array (it just forces JSON — no code runs for it). Your doc-reading and validation are real code but not tools, because the model never sees them. The test is visibility to the model, not whether code executes.
+      - generic [ref=e118]:
+        - text: Not an agent, not multi-agent. An agentic loop is one the model drives (it keeps choosing tools until
+        - code [ref=e119]: "stop_reason: end_turn"
+        - text: ). Here the only loop is your code's retry — you decide to re-send, not the model. Each extraction is a single, stateless call. So this is a workflow, not an agent.
+      - generic [ref=e120]: Why not a subagent per document? Many docs = parallelise with concurrent calls or the Batch API — infrastructure throughput, not agents. A subagent is for splitting one fuzzy goal into different reasoning. Extraction is the same fixed call repeated, so subagents would add ~15× cost and a coordinator with nothing to coordinate.
+    - generic [ref=e121]:
+      - heading "Where this sits on the complexity ladder" [level=2] [ref=e122]
+      - paragraph [ref=e123]: The exam rewards picking the simplest tier that works. Reaching for an agent (or multi-agent) when a single call + workflow suffices is the over-engineering trap.
+      - table [ref=e124]:
+        - rowgroup [ref=e125]:
+          - row "Tier Loop? Who drives Example" [ref=e126]:
+            - columnheader "Tier" [ref=e127]
+            - columnheader "Loop?" [ref=e128]
+            - columnheader "Who drives" [ref=e129]
+            - columnheader "Example" [ref=e130]
+          - row "Single LLM call none — S6 core extraction ← here" [ref=e131]:
+            - cell "Single LLM call" [ref=e132]
+            - cell "none" [ref=e133]
+            - cell "—" [ref=e134]
+            - cell "S6 core extraction ← here" [ref=e135]
+          - row "Workflow code loop your code S6 validate/retry ← here too" [ref=e136]:
+            - cell "Workflow" [ref=e137]
+            - cell "code loop" [ref=e138]
+            - cell "your code" [ref=e139]
+            - cell "S6 validate/retry ← here too" [ref=e140]
+          - row "Single agent agentic loop the model S1, S2, S4" [ref=e141]:
+            - cell "Single agent" [ref=e142]
+            - cell "agentic loop" [ref=e143]
+            - cell "the model" [ref=e144]
+            - cell "S1, S2, S4" [ref=e145]
+          - row "Multi-agent agentic + coordination coordinator + subagents S3 (research)" [ref=e146]:
+            - cell "Multi-agent" [ref=e147]
+            - cell "agentic + coordination" [ref=e148]
+            - cell "coordinator + subagents" [ref=e149]
+            - cell "S3 (research)" [ref=e150]
+      - generic [ref=e151]: If an S6 answer proposes a coordinator, subagents, agent-to-agent handoffs, or "split into specialised agents," it's almost certainly a distractor. Right answers live in schema design, validation/retry, calibration, and batch/caching.
+  - contentinfo [ref=e47]: Sourced from the official CCA-F Exam Guide (Scenario 6) + course lessons 4.1–4.6, 5.1, 5.5, 5.6 — Domain 4 (Prompt Engineering & Structured Output), Domain 5 (Context Management & Reliability).

@@ -1,0 +1,102 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]: CCA-F Mock Exam · Scenario S5
+    - heading "Claude Code for Continuous Integration" [level=1] [ref=e5]
+    - paragraph [ref=e6]: Claude Code Configuration · Prompt Engineering / Structured Output — orient yourself with the moving parts
+  - generic [ref=e7]:
+    - text: You are integrating
+    - strong [ref=e8]: Claude Code into your CI/CD pipeline
+    - text: . It runs
+    - strong [ref=e9]: automated code reviews
+    - text: ","
+    - strong [ref=e10]: generates test cases
+    - text: ", and posts"
+    - strong [ref=e11]: feedback on pull requests
+    - text: — with no human at the keyboard. Your job is to design prompts that give actionable feedback while minimising false positives, and to wire the CLI so it runs headless.
+  - generic [ref=e12]:
+    - button "The Map" [ref=e13] [cursor=pointer]
+    - button "The CLI Flags" [ref=e14] [cursor=pointer]
+    - button "The Core Tension" [ref=e15] [cursor=pointer]
+    - button "Report or Skip?" [ref=e16] [cursor=pointer]
+    - button "The Patterns" [ref=e17] [cursor=pointer]
+    - button "Full Architecture" [ref=e18] [cursor=pointer]
+    - button "Data Flow" [ref=e19] [cursor=pointer]
+  - text: Developer ↓ External ↓ Your pipeline ↓ Your pipeline External ↓ Your pipeline ↓ External ↓ External
+  - generic [ref=e54]:
+    - heading "What actually travels — one PR, hop by hop" [level=2] [ref=e55]
+    - paragraph [ref=e56]:
+      - text: Follow one finding — a missing null-check in
+      - code [ref=e57]: auth.js
+      - text: — from commit to posted comment. Each token is the form the data takes on that hop, and it keeps changing shape. Tap any step to reveal the real payload.
+    - generic [ref=e58]:
+      - button "▾ Hide all payloads" [active] [ref=e140] [cursor=pointer]
+      - generic [ref=e60]: or tap a token below
+    - generic [ref=e61]:
+      - button "DIFF Developer → Git host the raw code change (a unified diff) ▾ payload" [ref=e141] [cursor=pointer]:
+        - generic [ref=e63]: DIFF
+        - generic [ref=e64]:
+          - generic [ref=e65]: Developer → Git host
+          - generic [ref=e66]: the raw code change (a unified diff)
+        - generic [ref=e67]: ▾ payload
+      - generic [ref=e143]: "diff --git a/src/auth.js b/src/auth.js @@ function login(req) { const u = findUser(req.body.id); // can return null - return u.token; + return u.token; // (no null check added)"
+      - generic [ref=e70]: git host emits a PR event — not the code
+      - button "EVENT JSON Git host → CI runner PR metadata (number + sha), not the code ▾ payload" [ref=e144] [cursor=pointer]:
+        - generic [ref=e73]: EVENT JSON
+        - generic [ref=e74]:
+          - generic [ref=e75]: Git host → CI runner
+          - generic [ref=e76]: PR metadata (number + sha), not the code
+        - generic [ref=e77]: ▾ payload
+      - generic [ref=e146]: "POST /your-ci/webhook { \"action\": \"opened\", \"pull_request\": { \"number\": 412, \"head\": { \"sha\": \"a1b2c3d\" } }, \"repository\": { \"full_name\": \"acme/web\" } }"
+      - generic [ref=e80]: CI assembles the diff + criteria into a prompt
+      - button "PROMPT CI runner → Claude Code diff wrapped in review instructions + headless flags ▾ payload" [ref=e147] [cursor=pointer]:
+        - generic [ref=e83]: PROMPT
+        - generic [ref=e84]:
+          - generic [ref=e85]: CI runner → Claude Code
+          - generic [ref=e86]: diff wrapped in review instructions + headless flags
+        - generic [ref=e87]: ▾ payload
+      - generic [ref=e149]: "claude -p \"Review this diff for BUGS and SECURITY only. Skip style/naming. Return {location, issue, severity, suggested_fix}. --- DIFF --- $(git diff origin/main...HEAD)\" \\ --output-format json --json-schema findings.schema.json"
+      - generic [ref=e90]: serialized into a Messages API request
+      - button "API REQUEST Claude Code → Claude API a /v1/messages call · forced tool/schema = structured out ▾ payload" [ref=e150] [cursor=pointer]:
+        - generic [ref=e93]: API REQUEST
+        - generic [ref=e94]:
+          - generic [ref=e95]: Claude Code → Claude API
+          - generic [ref=e96]: a /v1/messages call · forced tool/schema = structured out
+        - generic [ref=e97]: ▾ payload
+      - generic [ref=e152]: "POST /v1/messages { \"model\": \"claude-opus-4-8\", \"system\": \"You are a code reviewer. <criteria from CLAUDE.md>\", \"messages\": [{ \"role\": \"user\", \"content\": \"Review this diff...<diff>\" }], \"tools\": [{ \"name\": \"report_findings\", \"input_schema\": { ... } }], \"tool_choice\": { \"type\": \"tool\", \"name\": \"report_findings\" } }"
+      - generic [ref=e100]: model returns a tool_use payload
+      - button "TOOL_USE Claude API → Claude Code findings inside a tool call · schema-valid by construction ▾ payload" [ref=e153] [cursor=pointer]:
+        - generic [ref=e103]: TOOL_USE
+        - generic [ref=e104]:
+          - generic [ref=e105]: Claude API → Claude Code
+          - generic [ref=e106]: findings inside a tool call · schema-valid by construction
+        - generic [ref=e107]: ▾ payload
+      - generic [ref=e155]: "{ \"stop_reason\": \"tool_use\", \"content\": [{ \"type\": \"tool_use\", \"name\": \"report_findings\", \"input\": { \"findings\": [{ \"location\": \"src/auth.js:11\", \"issue\": \"findUser may return null; u.token then throws\", \"severity\": \"high\", \"suggested_fix\": \"if (!u) return res.status(401)...\" }] } }] }"
+      - generic [ref=e110]: CLI prints it to stdout; CI captures the stream
+      - button "STDOUT JSON Claude Code → CI runner findings captured from stdout · deduped vs prior runs ▾ payload" [ref=e156] [cursor=pointer]:
+        - generic [ref=e113]: STDOUT JSON
+        - generic [ref=e114]:
+          - generic [ref=e115]: Claude Code → CI runner
+          - generic [ref=e116]: findings captured from stdout · deduped vs prior runs
+        - generic [ref=e117]: ▾ payload
+      - generic [ref=e158]: "out=$(claude -p ... ) # CI captures stdout { \"findings\": [ { \"location\": \"src/auth.js:11\", \"issue\": \"findUser may return null; u.token then throws\", \"severity\": \"high\", \"suggested_fix\": \"if (!u) return res.status(401)...\" } ] }"
+      - generic [ref=e120]: CI turns each finding into a comment call
+      - button "REST CALLS CI runner → Git host one create-comment call per finding + check status ▾ payload" [ref=e159] [cursor=pointer]:
+        - generic [ref=e123]: REST CALLS
+        - generic [ref=e124]:
+          - generic [ref=e125]: CI runner → Git host
+          - generic [ref=e126]: one create-comment call per finding + check status
+        - generic [ref=e127]: ▾ payload
+      - generic [ref=e161]: "POST /repos/acme/web/pulls/412/comments { \"path\": \"src/auth.js\", \"line\": 11, \"body\": \"**HIGH** — findUser may return null; u.token then throws.\\nSuggested fix: if (!u) return res.status(401)...\" }"
+      - generic [ref=e130]: git host renders it in the PR
+      - button "COMMENT Git host → Developer inline comment pinned to the line — actionable feedback ▾ payload" [ref=e162] [cursor=pointer]:
+        - generic [ref=e133]: COMMENT
+        - generic [ref=e134]:
+          - generic [ref=e135]: Git host → Developer
+          - generic [ref=e136]: inline comment pinned to the line — actionable feedback
+        - generic [ref=e137]: ▾ payload
+      - generic [ref=e164]: "▸ src/auth.js line 11 HIGH — findUser may return null; u.token then throws. Suggested fix: if (!u) return res.status(401)..."
+    - generic [ref=e138]:
+      - text: "The shape-shift to watch: the change starts as a diff, becomes a prompt, then a Messages API JSON request, comes back as a tool_use payload, is printed to stdout as findings JSON, and ends as REST calls that create PR comments. The two design levers live at the JSON hops:"
+      - code [ref=e139]: "--json-schema"
+      - text: / a forced tool guarantees the structure, and explicit "bugs & security only" criteria control which findings travel at all.
+  - contentinfo [ref=e52]: Sourced from the official CCA-F Exam Guide (Scenario 5) — Domain 3 (Claude Code Config & Workflows), Domain 4 (Prompt Engineering & Structured Output).

@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CCA-F — Multi-Agent Orchestration (Interactive)</title>
+<style>
+  /* Spacing follows the 4px grid (rg-ui-standards). Palette matches quiz-api-course.html. */
+  :root {
+    --bg: #f0f2f5;
+    --card: #ffffff;
+    --ink: #111827;
+    --muted: #6b7280;
+    --accent: #4f46e5;
+    --accent-soft: #eef2ff;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --line: #cbd5e1;
+    --border: #e5e7eb;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 32px 16px;
+    line-height: 1.5;
+  }
+
+  .shell { width: 100%; max-width: 880px; }
+
+  header { margin-bottom: 24px; }
+  header .tag {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    background: var(--accent-soft); color: var(--accent);
+    padding: 4px 12px; border-radius: 4px; margin-bottom: 12px;
+  }
+  header h1 { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.01em; }
+  header p { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
+
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+    margin-bottom: 16px;
+  }
+
+  .section-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 12px;
+  }
+
+  /* Task picker */
+  .tasks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 640px) { .tasks { grid-template-columns: 1fr; } }
+  .task-btn {
+    text-align: left; cursor: pointer; background: #fff;
+    border: 2px solid var(--border); border-radius: 8px; padding: 16px;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  }
+  .task-btn:hover { border-color: #a5b4fc; background: #f9fafb; }
+  .task-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+  .task-btn .kind { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); }
+  .task-btn .t { font-size: 0.86rem; font-weight: 500; margin-top: 8px; color: var(--ink); }
+
+  /* Controls */
+  .controls { display: flex; gap: 8px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+  button.ctrl {
+    cursor: pointer; font-size: 0.85rem; font-weight: 600;
+    border-radius: 8px; padding: 8px 16px; border: 2px solid var(--accent);
+    background: var(--accent); color: #fff; transition: opacity 0.15s, background 0.15s;
+  }
+  button.ctrl.secondary { background: #fff; color: var(--accent); }
+  button.ctrl:disabled { opacity: 0.4; cursor: not-allowed; }
+  .toggle-rule { margin-left: auto; font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+
+  /* Role badge + narration */
+  .narration { display: flex; gap: 16px; align-items: flex-start; }
+  .role-badge {
+    flex-shrink: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;
+    padding: 8px 12px; border-radius: 8px; text-transform: uppercase;
+    background: var(--border); color: var(--muted); min-width: 132px; text-align: center;
+    transition: background 0.3s, color 0.3s;
+  }
+  .role-badge.coordinator { background: var(--accent); color: #fff; }
+  .role-badge.single { background: var(--green-soft); color: var(--green); }
+  .narration .text { font-size: 0.92rem; color: var(--ink); min-height: 48px; }
+  .narration .text .step-no { color: var(--muted); font-weight: 600; }
+
+  /* Stage */
+  .stage {
+    position: relative; width: 100%; height: 360px; margin-top: 8px;
+    background:
+      radial-gradient(circle at 50% 28%, rgba(79,70,229,0.05), transparent 60%);
+    border-radius: 12px;
+  }
+  .stage svg.connectors { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .stage svg.connectors line { stroke: var(--line); stroke-width: 2; vector-effect: non-scaling-stroke; transition: stroke 0.4s; }
+  .stage svg.connectors line.active { stroke: var(--accent); }
+  .stage svg.connectors line.done { stroke: var(--green); }
+  .stage svg.connectors line.forbidden { stroke: var(--red); stroke-width: 1.5; stroke-dasharray: 4 3; opacity: 0; transition: opacity 0.3s; }
+  .stage svg.connectors line.forbidden.show { opacity: 0.5; }
+
+  .node {
+    position: absolute; transform: translate(-50%, -50%);
+    border-radius: 10px; padding: 12px; text-align: center;
+    background: #fff; border: 2px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    width: 132px; transition: all 0.3s ease;
+  }
+  .node .role { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  .node .name { font-size: 0.84rem; font-weight: 600; margin-top: 4px; }
+  .node .status { font-size: 0.68rem; margin-top: 4px; color: var(--muted); min-height: 14px; }
+
+  .node.hub { border-color: var(--accent); top: 28%; left: 50%; }
+  .node.hub.coordinating { box-shadow: 0 0 0 4px var(--accent-soft); }
+  .node.hub .role { color: var(--accent); }
+
+  .spoke {
+    cursor: pointer; opacity: 0; transform: translate(-50%, -50%) scale(0.6);
+  }
+  .spoke.shown { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .spoke.working { border-color: var(--amber); animation: pulse 1s ease-in-out infinite; }
+  .spoke.done { border-color: var(--green); background: var(--green-soft); }
+  .spoke .check { color: var(--green); font-weight: 700; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(180,83,9,0.0);} 50% { box-shadow: 0 0 0 5px rgba(180,83,9,0.15);} }
+
+  .forbidden-hint { position: absolute; left: 50%; top: 92%; transform: translateX(-50%); font-size: 0.7rem; color: var(--red); opacity: 0; transition: opacity 0.3s; white-space: nowrap; }
+  .forbidden-hint.show { opacity: 1; }
+
+  /* Answer panel */
+  .answer { margin-top: 8px; border-radius: 10px; padding: 16px; font-size: 0.88rem; display: none; }
+  .answer.show { display: block; }
+  .answer.success { background: var(--green-soft); border: 1px solid #a7f3d0; }
+  .answer.incomplete { background: var(--red-soft); border: 1px solid #fecaca; }
+  .answer.plain { background: var(--accent-soft); border: 1px solid #c7d2fe; }
+  .answer .head { font-weight: 700; margin-bottom: 8px; }
+  .answer .covered, .answer .missing { display: inline-block; font-size: 0.74rem; font-weight: 600; padding: 4px 8px; border-radius: 99px; margin: 4px 4px 0 0; }
+  .answer .covered { background: #d1fae5; color: var(--green); }
+  .answer .missing { background: #fee2e2; color: var(--red); }
+  .answer .note { margin-top: 12px; font-size: 0.82rem; color: var(--ink); }
+
+  /* Inspector */
+  .inspector { margin-top: 8px; font-size: 0.82rem; color: var(--muted); border: 1px dashed var(--border); border-radius: 8px; padding: 12px; min-height: 44px; }
+  .inspector strong { color: var(--ink); }
+  .inspector .blank { color: var(--red); font-weight: 600; }
+  .inspector .brief { margin-top: 8px; padding-left: 12px; border-left: 3px solid var(--accent-soft); }
+  .inspector .brief div { margin-top: 2px; }
+
+  .footnote { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+  .footnote b { color: var(--ink); }
+
+  /* Context-access diagram */
+  .ctx-modes { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .ctx-mode-btn, .sl-mode-btn {
+    cursor: pointer; font-size: 0.82rem; font-weight: 600;
+    border: 2px solid var(--border); background: #fff; color: var(--muted);
+    border-radius: 8px; padding: 8px 16px; transition: all 0.15s;
+  }
+  .ctx-mode-btn.active, .sl-mode-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+  .ctx-source { border: 2px solid var(--accent); border-radius: 10px; padding: 16px; background: var(--accent-soft); }
+  .ctx-source .h { font-weight: 700; font-size: 0.86rem; margin-bottom: 8px; color: var(--accent); }
+  .ctx-arrow { text-align: center; font-size: 0.8rem; color: var(--muted); margin: 12px 0; font-weight: 600; }
+  .ctx-arrow b { color: var(--ink); }
+  .ctx-subs { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  .ctx-subs.two { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 640px) { .ctx-subs.two { grid-template-columns: 1fr; } }
+  .ctx-sub { border: 2px solid var(--border); border-radius: 10px; padding: 16px; background: #fff; }
+  .ctx-sub .h { font-weight: 700; font-size: 0.86rem; margin-bottom: 4px; }
+  .ctx-group { margin-top: 12px; }
+  .ctx-group .gh { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .ctx-row { display: flex; align-items: flex-start; gap: 8px; font-size: 0.82rem; padding: 3px 0; line-height: 1.4; }
+  .badge-yes, .badge-no { flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; color: #fff; margin-top: 1px; }
+  .badge-yes { background: var(--green); }
+  .badge-no { background: var(--red); }
+  .ctx-row .lbl small { color: var(--muted); display: block; }
+  .ctx-note { font-size: 0.82rem; color: var(--muted); margin-top: 16px; border-left: 3px solid var(--accent-soft); padding-left: 12px; }
+  .ctx-note b { color: var(--ink); }
+
+  /* Isolation boundary (interactive) */
+  .iso-stage { display: grid; grid-template-columns: 1fr 28px 1fr; gap: 12px; align-items: stretch; margin-top: 8px; }
+  @media (max-width: 640px) { .iso-stage { grid-template-columns: 1fr; } .iso-wall { display: none; } }
+  .iso-col { border: 2px solid var(--border); border-radius: 10px; padding: 12px; background: #fff; }
+  .iso-parent { border-color: var(--accent); background: var(--accent-soft); }
+  .iso-h { font-size: 0.76rem; font-weight: 700; margin-bottom: 8px; }
+  .iso-parent .iso-h { color: var(--accent); }
+  .iso-chips { display: flex; flex-direction: column; gap: 6px; }
+  .iso-empty { font-size: 0.76rem; color: var(--muted); font-style: italic; }
+  .iso-chip { font-size: 0.76rem; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: #fff; display: flex; gap: 6px; align-items: flex-start; transition: background 0.3s, border-color 0.3s, color 0.3s, opacity 0.3s; }
+  .iso-chip .ic { flex-shrink: 0; font-weight: 700; }
+  .iso-chip small { display: block; opacity: 0.75; font-weight: 400; }
+  .iso-chip.pending { opacity: 0.45; }
+  .iso-chip.blocked { background: var(--red-soft); border-color: #fecaca; color: var(--red); animation: shake 0.3s; }
+  .iso-chip.blocked .lbltext { text-decoration: line-through; }
+  .iso-chip.passed { background: var(--green-soft); border-color: #a7f3d0; color: var(--green); }
+  .iso-chip.baked { background: var(--amber-soft); border-color: #fde68a; }
+  .iso-chip.none { background: var(--red-soft); border-color: #fecaca; color: var(--red); }
+  .iso-chip.enter { animation: chipIn 0.3s ease; }
+  @keyframes chipIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .iso-wall { position: relative; }
+  .iso-wall::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 3px dashed var(--red); }
+  .iso-wall span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-90deg); white-space: nowrap; font-size: 0.58rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--red); background: var(--card); padding: 2px 4px; }
+
+  /* Stateless API demo */
+  .sl-stage { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; margin-top: 8px; }
+  @media (max-width: 640px) { .sl-stage { grid-template-columns: 1fr; } }
+  .sl-owner { border: 2px solid var(--accent); border-radius: 10px; padding: 12px; background: #fff; }
+  .sl-owner .h { font-size: 0.78rem; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+  .sl-stack { display: flex; flex-direction: column; gap: 4px; max-height: 240px; overflow-y: auto; transition: box-shadow 0.2s; border-radius: 6px; padding: 4px; }
+  .sl-stack.resending { box-shadow: 0 0 0 3px var(--accent-soft); }
+  .sl-chip { font-size: 0.74rem; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); }
+  .sl-chip.pinned { background: var(--amber-soft); border-color: #fde68a; font-weight: 600; }
+  .sl-chip.user { background: var(--accent-soft); border-color: #c7d2fe; }
+  .sl-chip.assistant { background: var(--green-soft); border-color: #a7f3d0; }
+  .sl-chip .r { font-weight: 700; text-transform: uppercase; font-size: 0.62rem; letter-spacing: 0.04em; opacity: 0.7; }
+  .sl-flow { text-align: center; font-size: 0.74rem; color: var(--muted); font-weight: 600; padding: 0 4px; }
+  .sl-flow .big { font-size: 1.2rem; color: var(--accent); }
+  .sl-api { border: 2px dashed var(--red); border-radius: 10px; padding: 16px; background: var(--red-soft); text-align: center; }
+  .sl-api .h { font-size: 0.84rem; font-weight: 700; color: var(--red); }
+  .sl-api .stamp { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--red); margin-top: 8px; }
+  .sl-api .sub { font-size: 0.74rem; color: var(--muted); margin-top: 8px; }
+  .sl-counter { font-size: 0.78rem; color: var(--ink); font-weight: 600; margin-top: 12px; }
+
+  /* Layer stack — animated calls to one stateless engine */
+  .ly-modes { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .ly-mode-btn { cursor: pointer; font-size: 0.82rem; font-weight: 600; border: 2px solid var(--border); background: #fff; color: var(--muted); border-radius: 8px; padding: 8px 16px; transition: all 0.15s; }
+  .ly-mode-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .ly-callers { display: flex; gap: 32px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+  .ly-caller { width: 220px; }
+  .ly-caller.hidden { display: none; }
+  .ly-box { border: 2px solid var(--border); border-radius: 10px; padding: 12px; background: #fff; text-align: center; transition: border-color 0.3s, background 0.3s; }
+  .ly-box.you { border-color: var(--accent); background: var(--accent-soft); }
+  .ly-box.harness { border-color: var(--green); background: var(--green-soft); }
+  .ly-box .bx-t { font-weight: 700; font-size: 0.84rem; }
+  .ly-box .bx-d { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+  .ly-box .bx-badge { display: inline-block; margin-top: 8px; font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; padding: 3px 8px; border-radius: 99px; }
+  .ly-box.you .bx-badge { background: var(--accent); color: #fff; }
+  .ly-box.harness .bx-badge { background: var(--green); color: #fff; }
+  .ly-conn { height: 56px; width: 4px; margin: 0 auto; position: relative; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .ly-conn .pulse { position: absolute; left: 0; right: 0; height: 14px; border-radius: 2px; background: var(--accent); top: -14px; opacity: 0; }
+  .ly-conn .pulse-up { position: absolute; left: 0; right: 0; height: 14px; border-radius: 2px; background: var(--green); top: 56px; opacity: 0; }
+  .ly-conn.fire .pulse { animation: drop 0.5s ease-in forwards; }
+  .ly-conn.reply .pulse-up { animation: rise 0.5s ease-out forwards; }
+  @keyframes drop { from { top: -14px; opacity: 1; } to { top: 56px; opacity: 1; } }
+  @keyframes rise { from { top: 56px; opacity: 1; } to { top: -14px; opacity: 1; } }
+  .ly-engine { border: 2px solid #cbd5e1; background: #f8fafc; border-radius: 10px; padding: 14px; text-align: center; transition: box-shadow 0.15s, background 0.15s; }
+  .ly-engine.flash { background: #e0e7ff; box-shadow: 0 0 0 4px var(--accent-soft); }
+  .ly-engine .en-t { font-weight: 700; font-size: 0.86rem; }
+  .ly-engine .en-d { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+  .ly-cache { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 0.68rem; font-weight: 700; padding: 5px 10px; border-radius: 99px; border: 1px dashed #cbd5e1; color: var(--muted); transition: background 0.2s, border-color 0.2s, color 0.2s; }
+  .ly-cache.write { background: var(--amber-soft); border-color: #fde68a; color: var(--amber); }
+  .ly-cache.read { background: var(--green-soft); border-color: #a7f3d0; color: var(--green); }
+  .ly-counter { text-align: center; font-size: 0.8rem; color: var(--ink); font-weight: 600; margin-top: 10px; }
+  .ly-caption { font-size: 0.86rem; margin-top: 16px; border-left: 3px solid var(--accent-soft); padding-left: 12px; }
+  .ly-caption b { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <span class="tag">Domain 1 · 1.2 Multi-Agent Orchestration</span>
+    <h1>How an agent decides: work alone, or become a coordinator</h1>
+    <p>Pick a task and step through it. Watch the same agent either answer solo or split the work across subagents — hub-and-spoke, isolated, in parallel.</p>
+  </header>
+
+  <!-- Task picker -->
+  <div class="card">
+    <div class="section-label">1 · Pick a task</div>
+    <div class="tasks" id="tasks"></div>
+    <div class="controls">
+      <button class="ctrl secondary" id="stepBtn" disabled>Step ▸</button>
+      <button class="ctrl" id="runBtn" disabled>▶ Run</button>
+      <button class="ctrl secondary" id="resetBtn" disabled>↺ Reset</button>
+      <label class="toggle-rule"><input type="checkbox" id="ruleToggle" /> show the hub-and-spoke rule</label>
+    </div>
+  </div>
+
+  <!-- Stage + narration -->
+  <div class="card">
+    <div class="section-label">2 · What's happening</div>
+    <div class="narration">
+      <div class="role-badge" id="roleBadge">— no task —</div>
+      <div class="text" id="narration">Choose a task above, then press <b>Step</b> to advance one move at a time, or <b>Run</b> to play it through.</div>
+    </div>
+
+    <div class="stage" id="stage">
+      <svg class="connectors" id="connectors" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <div class="node hub" id="hub">
+        <div class="role">Agent</div>
+        <div class="name">The agent</div>
+        <div class="status" id="hubStatus">waiting…</div>
+      </div>
+      <div class="forbidden-hint" id="forbiddenHint">✗ spokes never talk to each other — only to the hub</div>
+    </div>
+
+    <div class="answer" id="answer"></div>
+    <div class="inspector" id="inspector">When subagents appear, <b>click one</b> to inspect its context and brief.</div>
+  </div>
+
+  <!-- Context access (interactive isolation demo) -->
+  <div class="card">
+    <div class="section-label">3 · What context can a subagent see? — spawn one and watch</div>
+    <div class="ctx-modes">
+      <button class="ctx-mode-btn active" data-mode="sdk">API / SDK</button>
+      <button class="ctx-mode-btn" data-mode="builtin">Claude Code · built-in</button>
+      <button class="ctx-mode-btn" data-mode="custom">Claude Code · custom</button>
+    </div>
+    <div class="iso-stage">
+      <div class="iso-col iso-parent">
+        <div class="iso-h" id="isoParentTitle">Parent</div>
+        <div class="iso-chips" id="isoParent"></div>
+      </div>
+      <div class="iso-wall"><span id="isoWallLabel">isolation boundary</span></div>
+      <div class="iso-col iso-sub">
+        <div class="iso-h" id="isoSubTitle">Subagent</div>
+        <div class="iso-chips" id="isoSub"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="ctrl" id="isoSpawn">▶ Spawn subagent</button>
+      <button class="ctrl secondary" id="isoReset">↺ Reset</button>
+    </div>
+    <p class="ctx-note" id="isoNote"></p>
+  </div>
+
+  <!-- Stateless API / where context lives -->
+  <div class="card">
+    <div class="section-label">4 · Where the transcript lives — the API is stateless</div>
+    <div class="ctx-modes">
+      <button class="sl-mode-btn active" data-mode="sdk">API / Agent SDK app</button>
+      <button class="sl-mode-btn" data-mode="cc">Claude Code setup</button>
+    </div>
+    <div class="sl-stage">
+      <div class="sl-owner">
+        <div class="h" id="slOwnerTitle">Your app owns the transcript</div>
+        <div class="sl-stack" id="slStack"></div>
+      </div>
+      <div class="sl-flow">resends the<br><span class="big">ENTIRE</span><br>array every call →</div>
+      <div class="sl-api">
+        <div class="h">Messages API</div>
+        <div class="stamp">⊘ stateless</div>
+        <div class="sub" id="slApiSub">remembers nothing between calls</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="ctrl" id="slSendBtn">▶ Send next turn</button>
+      <button class="ctrl secondary" id="slResetBtn">↺ Reset transcript</button>
+    </div>
+    <div class="sl-counter" id="slCounter">Turn 0 — press “Send next turn”.</div>
+    <p class="ctx-note" id="slNote"></p>
+  </div>
+
+  <!-- Layer stack: all calls to one stateless engine -->
+  <div class="card">
+    <div class="section-label">5 · It's all calls to one stateless engine — press Run</div>
+    <div class="ly-modes">
+      <button class="ly-mode-btn active" data-mode="sdk">Your own API / SDK app</button>
+      <button class="ly-mode-btn" data-mode="cc">Claude Code (pre-built)</button>
+    </div>
+    <div class="ly-callers">
+      <div class="ly-caller" id="lyMainCaller">
+        <div class="ly-box you" id="lyMainBox">
+          <div class="bx-t">Agent loop</div>
+          <div class="bx-d">the main caller</div>
+          <span class="bx-badge" id="lyMainBadge">You build this</span>
+        </div>
+        <div class="ly-conn" id="lyMainConn"><div class="pulse"></div><div class="pulse-up"></div></div>
+      </div>
+      <div class="ly-caller hidden" id="lySubCaller">
+        <div class="ly-box you" id="lySubBox">
+          <div class="bx-t">Subagent loop</div>
+          <div class="bx-d">a 2nd caller · fresh context</div>
+          <span class="bx-badge" id="lySubBadge">You build this</span>
+        </div>
+        <div class="ly-conn" id="lySubConn"><div class="pulse"></div><div class="pulse-up"></div></div>
+      </div>
+    </div>
+    <div class="ly-engine" id="lyEngine">
+      <div class="en-t">Claude Messages API — the engine (Anthropic's servers)</div>
+      <div class="en-d">forgets your conversation (you resend it every call) — but keeps a short-lived copy of the repeated opening:</div>
+      <div class="ly-cache" id="lyCache">🗄 prefix cache · server-side · ~5 min · empty</div>
+    </div>
+    <div style="text-align:center;font-size:0.74rem;color:var(--muted);margin-top:8px;">🟦 request (your call) goes down &nbsp;·&nbsp; 🟩 the one answer comes back up to that same caller</div>
+    <div class="ly-counter" id="lyCounter">0 API calls — press Run</div>
+    <div class="controls">
+      <button class="ctrl" id="lyRun">▶ Run</button>
+      <button class="ctrl secondary" id="lySpawn">+ Spawn subagent</button>
+      <button class="ctrl secondary" id="lyReset">↺ Reset</button>
+    </div>
+    <p class="ly-caption" id="lyCaption"></p>
+    <p class="footnote" style="margin-top:8px;">The API is the <b>engine</b>; Claude Code is a <b>finished car</b> built around it. Same engine — one comes pre-assembled, the other is a box of parts you wire up.</p>
+  </div>
+
+  <p class="footnote"><b>Reminder:</b> everything here is the same building block — an agent. "Coordinator" and "subagent" are <b>roles</b>, not different things. The agent becomes a coordinator only when it decides to delegate. <b>"Blank" means blank conversation, not blank configuration</b> — an agent still has whatever you baked into it.</p>
+</div>
+
+<script>
+// ---------- Scenarios ----------
+const SCENARIOS = {
+  simple: {
+    kind: "Simple",
+    task: "What is 15% of £240?",
+    delegates: false,
+  },
+  broad: {
+    kind: "Broad (good split)",
+    task: "Research AI's impact across creative industries → cited report",
+    delegates: true,
+    parts: ["Music", "Film", "Writing", "Visual arts"],
+    buggy: false,
+  },
+  trap: {
+    kind: "Broad (the exam trap)",
+    task: "Research AI's impact across creative industries → cited report",
+    delegates: true,
+    parts: ["Digital art", "Graphic design", "Photography"],
+    buggy: true,
+  },
+};
+
+// ---------- DOM ----------
+const tasksEl = document.getElementById('tasks');
+const stepBtn = document.getElementById('stepBtn');
+const runBtn = document.getElementById('runBtn');
+const resetBtn = document.getElementById('resetBtn');
+const ruleToggle = document.getElementById('ruleToggle');
+const roleBadge = document.getElementById('roleBadge');
+const narration = document.getElementById('narration');
+const stage = document.getElementById('stage');
+const connectors = document.getElementById('connectors');
+const hub = document.getElementById('hub');
+const hubStatus = document.getElementById('hubStatus');
+const hubName = hub.querySelector('.name');
+const hubRole = hub.querySelector('.role');
+const answerEl = document.getElementById('answer');
+const inspectorEl = document.getElementById('inspector');
+const forbiddenHint = document.getElementById('forbiddenHint');
+
+const HUB_X = 50, HUB_Y = 28, SPOKE_Y = 70;
+
+let scenario = null;
+let steps = [];
+let idx = -1;
+let playing = false;
+let spokeNodes = [];
+
+// ---------- Build task buttons ----------
+Object.entries(SCENARIOS).forEach(([key, s]) => {
+  const b = document.createElement('button');
+  b.className = 'task-btn';
+  b.dataset.key = key;
+  b.innerHTML = `<div class="kind">${s.kind}</div><div class="t">${s.task}</div>`;
+  b.addEventListener('click', () => selectTask(key));
+  tasksEl.appendChild(b);
+});
+
+// ---------- Step builders ----------
+function buildSteps(s) {
+  if (!s.delegates) {
+    return [
+      { role: 'single', badge: 'Single agent', text: "A task arrives. One agent receives it — nothing is a coordinator yet.", run: () => { hubStatus.textContent = 'reading task…'; } },
+      { role: 'single', badge: 'Single agent', text: "It weighs the SHAPE: small, self-contained, no independent parts. Delegating would just burn ~15× the tokens for nothing.", run: () => { hubStatus.textContent = 'thinking…'; } },
+      { role: 'single', badge: 'Single agent', text: "So it does NOT delegate. It never calls the delegate tool — it just answers. It stayed a single agent the whole time.", run: () => { hubStatus.textContent = 'answering directly'; showAnswer('plain', '£36', "Answered solo — no subagents. <b>'Coordinator' is a role it never had to step into.</b> This is the correct call: spawning a team here would be wasteful."); } },
+    ];
+  }
+  const parts = s.parts;
+  return [
+    { role: 'single', badge: 'Single agent', text: "A task arrives. One agent receives it. Right now it's just an agent — no coordinator role yet.", run: () => { hubStatus.textContent = 'reading task…'; } },
+    { role: 'coordinator', badge: 'Coordinator', text: "It judges the SHAPE: broad, breadth-first, bigger than one context. Worth delegating. (This is 'decompose & select'.)", run: () => { becomeCoordinator(); hubStatus.textContent = 'decomposing…'; } },
+    { role: 'coordinator', badge: 'Coordinator',
+      text: s.buggy
+        ? `It splits the topic — but TOO NARROWLY: only visual-arts subtopics. It calls delegate() ${parts.length}× in one turn → they run in parallel.`
+        : `It splits the topic into ${parts.length} parts and calls delegate() ${parts.length}× in a single turn → they run in parallel.`,
+      run: () => { spawnSpokes(parts); hubStatus.textContent = `delegating ${parts.length}×`; } },
+    { role: 'coordinator', badge: 'Coordinator', text: "Each subagent starts BLANK — no history, no peers' results, no memory. The brief carries everything. (Click a subagent to inspect it.)", run: () => { setSpokes('working', 'working…'); hubStatus.textContent = 'subagents running…'; } },
+    { role: 'coordinator', badge: 'Coordinator', text: "Every subagent finishes and returns its result — ONLY to the coordinator. Spokes never talk to each other.", run: () => { setSpokes('done', '✓ done'); setLines('done'); hubStatus.textContent = 'collecting results'; } },
+    s.buggy
+      ? { role: 'coordinator', badge: 'Coordinator', text: "Coordinator synthesises the parts… every subagent succeeded. But look what was never assigned.", run: () => { hubStatus.textContent = 'synthesising…'; } }
+      : { role: 'coordinator', badge: 'Coordinator', text: "Coordinator checks coverage (refine) — all of music, film, writing and visual arts are present. No gaps.", run: () => { hubStatus.textContent = 'checking gaps ✓'; } },
+    s.buggy
+      ? { role: 'coordinator', badge: 'Coordinator', text: "The report is CONFIDENTLY INCOMPLETE. The workers were flawless — the bug was upstream, in the decomposition. Read the decomposition logs first.", run: () => { hubStatus.textContent = 'done (incomplete)'; showTrapAnswer(parts); } }
+      : { role: 'coordinator', badge: 'Coordinator', text: "Coordinator synthesises the four parts into one cited report. Done.", run: () => { hubStatus.textContent = 'done ✓'; showGoodAnswer(); } },
+  ];
+}
+
+// ---------- Visual helpers ----------
+function becomeCoordinator() {
+  hub.classList.add('coordinating');
+  hubRole.textContent = 'Coordinator (hub)';
+  hubName.textContent = 'The agent';
+}
+function spawnSpokes(parts) {
+  clearSpokes();
+  const n = parts.length;
+  parts.forEach((label, i) => {
+    const x = n > 1 ? 12 + (76 * i) / (n - 1) : 50;
+    // connector line
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', HUB_X); line.setAttribute('y1', HUB_Y + 6);
+    line.setAttribute('x2', x); line.setAttribute('y2', SPOKE_Y - 6);
+    line.classList.add('active');
+    connectors.appendChild(line);
+    // node
+    const node = document.createElement('div');
+    node.className = 'node spoke';
+    node.style.left = x + '%'; node.style.top = SPOKE_Y + '%';
+    node.innerHTML = `<div class="role">Subagent</div><div class="name">${label}</div><div class="status">spawned</div>`;
+    node.addEventListener('click', () => inspect(label));
+    stage.appendChild(node);
+    spokeNodes.push({ node, line, label });
+    requestAnimationFrame(() => node.classList.add('shown'));
+  });
+  drawForbiddenLinks();
+  applyRuleToggle();
+}
+function setSpokes(cls, status) {
+  spokeNodes.forEach(({ node }) => {
+    node.classList.remove('working', 'done');
+    node.classList.add(cls);
+    node.querySelector('.status').innerHTML = cls === 'done' ? `<span class="check">${status}</span>` : status;
+  });
+}
+function setLines(cls) {
+  spokeNodes.forEach(({ line }) => { line.classList.remove('active'); line.classList.add(cls); });
+}
+function drawForbiddenLinks() {
+  // dashed red links between adjacent spokes to illustrate the forbidden path
+  for (let i = 0; i < spokeNodes.length - 1; i++) {
+    const a = spokeNodes[i], b = spokeNodes[i + 1];
+    const x1 = parseFloat(a.node.style.left), x2 = parseFloat(b.node.style.left);
+    const fl = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    fl.setAttribute('x1', x1); fl.setAttribute('y1', SPOKE_Y);
+    fl.setAttribute('x2', x2); fl.setAttribute('y2', SPOKE_Y);
+    fl.classList.add('forbidden');
+    connectors.appendChild(fl);
+  }
+}
+function applyRuleToggle() {
+  const on = ruleToggle.checked;
+  connectors.querySelectorAll('line.forbidden').forEach(l => l.classList.toggle('show', on));
+  forbiddenHint.classList.toggle('show', on && spokeNodes.length > 0);
+}
+function clearSpokes() {
+  spokeNodes.forEach(({ node }) => node.remove());
+  connectors.innerHTML = '';
+  spokeNodes = [];
+}
+function inspect(label) {
+  inspectorEl.innerHTML =
+    `<strong>Subagent: ${label}</strong> — Context: <span class="blank">BLANK</span> (no coordinator history · no peers' results · no memory of past runs).` +
+    `<div class="brief"><strong>Its brief carries everything:</strong>` +
+    `<div>• <strong>Objective:</strong> research AI's impact on ${label.toLowerCase()}</div>` +
+    `<div>• <strong>Output format:</strong> bulleted findings + sources</div>` +
+    `<div>• <strong>Tools/sources:</strong> web search, allowed domains</div>` +
+    `<div>• <strong>Boundaries:</strong> ${label.toLowerCase()} only — don't stray</div></div>`;
+}
+
+// ---------- Answers ----------
+function showAnswer(type, head, note) {
+  answerEl.className = 'answer show ' + type;
+  answerEl.innerHTML = `<div class="head">Final answer: ${head}</div><div class="note">${note}</div>`;
+}
+function showGoodAnswer() {
+  answerEl.className = 'answer show success';
+  answerEl.innerHTML = `<div class="head">Final report ✓ complete</div>` +
+    ['Music', 'Film', 'Writing', 'Visual arts'].map(c => `<span class="covered">${c} ✓</span>`).join('') +
+    `<div class="note">Good decomposition spanned the whole topic, so synthesis is complete.</div>`;
+}
+function showTrapAnswer(parts) {
+  answerEl.className = 'answer show incomplete';
+  answerEl.innerHTML = `<div class="head">Final report ⚠ confidently incomplete</div>` +
+    parts.map(c => `<span class="covered">${c} ✓</span>`).join('') +
+    ['Music', 'Film', 'Writing'].map(c => `<span class="missing">${c} ✗ never assigned</span>`).join('') +
+    `<div class="note"><b>Where's the bug?</b> Not the workers — every subagent succeeded. The coordinator decomposed "creative industries" into only visual-arts subtopics, so whole branches were never researched. <b>Fix the decomposition, not the workers.</b></div>`;
+}
+
+// ---------- Flow control ----------
+function selectTask(key) {
+  stopPlay();
+  scenario = SCENARIOS[key];
+  steps = buildSteps(scenario);
+  idx = -1;
+  document.querySelectorAll('.task-btn').forEach(b => b.classList.toggle('active', b.dataset.key === key));
+  resetStage();
+  narration.innerHTML = `Loaded: <b>${scenario.task}</b>. Press <b>Step</b> or <b>Run</b>.`;
+  roleBadge.textContent = 'ready';
+  roleBadge.className = 'role-badge';
+  stepBtn.disabled = false; runBtn.disabled = false; resetBtn.disabled = false;
+}
+function resetStage() {
+  clearSpokes();
+  hub.classList.remove('coordinating');
+  hubRole.textContent = 'Agent';
+  hubName.textContent = 'The agent';
+  hubStatus.textContent = 'waiting…';
+  answerEl.className = 'answer';
+  answerEl.innerHTML = '';
+  inspectorEl.innerHTML = 'When subagents appear, <b>click one</b> to inspect its context and brief.';
+  forbiddenHint.classList.remove('show');
+}
+function applyStep(i) {
+  const s = steps[i];
+  roleBadge.textContent = s.badge;
+  roleBadge.className = 'role-badge ' + s.role;
+  narration.innerHTML = `<span class="step-no">Step ${i + 1}/${steps.length}.</span> ${s.text}`;
+  s.run();
+}
+function next() {
+  if (idx >= steps.length - 1) return false;
+  idx++;
+  applyStep(idx);
+  if (idx >= steps.length - 1) { stepBtn.disabled = true; runBtn.disabled = true; }
+  return true;
+}
+function stopPlay() { playing = false; }
+function play() {
+  if (playing) return;
+  playing = true; runBtn.textContent = '▶ Running…'; runBtn.disabled = true; stepBtn.disabled = true;
+  const tick = () => {
+    if (!playing) return;
+    const moved = next();
+    if (moved && idx < steps.length - 1) {
+      setTimeout(tick, 1500);
+    } else {
+      playing = false; runBtn.textContent = '▶ Run';
+    }
+  };
+  tick();
+}
+
+// ---------- Events ----------
+stepBtn.addEventListener('click', next);
+runBtn.addEventListener('click', play);
+resetBtn.addEventListener('click', () => {
+  stopPlay(); idx = -1; resetStage();
+  stepBtn.disabled = false; runBtn.disabled = false; runBtn.textContent = '▶ Run';
+  narration.innerHTML = `Reset. Press <b>Step</b> or <b>Run</b> to replay <b>${scenario ? scenario.task : ''}</b>.`;
+  roleBadge.textContent = 'ready'; roleBadge.className = 'role-badge';
+});
+ruleToggle.addEventListener('change', applyRuleToggle);
+
+// ---------- Context access (interactive isolation demo) ----------
+const ISO = {
+  sdk: {
+    parentTitle: "Coordinator (the parent agent)",
+    subTitle: "Subagent",
+    wall: "isolation boundary",
+    inherited: [
+      ["Conversation history", false],
+      ["Other subagents' results", false],
+      ["Memory of past runs", false],
+      ["The brief — objective, format, tools, boundaries", true],
+    ],
+    baked: [
+      ["Its own system prompt", "baked"],
+      ["Its configured tools", "baked"],
+    ],
+    note: "Raw API / Agent SDK has <b>no 'skills' concept</b>. Only the <b>brief</b> crosses the boundary; the subagent's own system prompt + tools are baked in at creation. Everything from the parent's conversation is blocked.",
+  },
+  builtin: {
+    parentTitle: "Main agent (your session)",
+    subTitle: "Built-in subagent (Explore, Plan…)",
+    wall: "isolation boundary",
+    inherited: [
+      ["Conversation history", false],
+      ["Session's loaded skills", false],
+      ["The task", true],
+    ],
+    baked: [
+      ["Its built-in tools", "baked"],
+      ["Skills — NONE (built-ins can't use skills)", "none"],
+    ],
+    note: "Built-in subagents <b>can't use skills at all</b>. Only the task crosses the boundary; conversation history and your session's skills are blocked.",
+  },
+  custom: {
+    parentTitle: "Main agent (your session)",
+    subTitle: "Custom subagent (.claude/agents/*.md)",
+    wall: "isolation boundary",
+    inherited: [
+      ["Conversation history", false],
+      ["Session's loaded skills (auto-inherit)", false],
+      ["The task / brief", true],
+    ],
+    baked: [
+      ["Its system prompt (agent file body)", "baked"],
+      ["Its declared tools", "baked"],
+      ["Skills listed in its frontmatter", "baked"],
+      ["Skills NOT listed", "none"],
+    ],
+    note: "Custom subagents get <b>only the skills explicitly listed</b> in their <code>skills:</code> field — baked in at startup, never inherited from your session. The task crosses the boundary; history and unlisted skills do not.",
+  },
+};
+
+const isoParentTitle = document.getElementById('isoParentTitle');
+const isoSubTitle = document.getElementById('isoSubTitle');
+const isoWallLabel = document.getElementById('isoWallLabel');
+const isoParent = document.getElementById('isoParent');
+const isoSub = document.getElementById('isoSub');
+const isoNote = document.getElementById('isoNote');
+const isoSpawn = document.getElementById('isoSpawn');
+const isoReset = document.getElementById('isoReset');
+
+let isoMode = 'sdk';
+let isoTimers = [];
+
+function isoClearTimers() { isoTimers.forEach(clearTimeout); isoTimers = []; }
+function isoChip(label, cls, icon, sub) {
+  return `<div class="iso-chip ${cls}"><span class="ic">${icon}</span>` +
+    `<span class="lbltext">${label}${sub ? `<small>${sub}</small>` : ''}</span></div>`;
+}
+function isoResetView() {
+  isoClearTimers();
+  const d = ISO[isoMode];
+  isoParentTitle.textContent = d.parentTitle;
+  isoSubTitle.textContent = d.subTitle;
+  isoWallLabel.textContent = d.wall;
+  isoNote.innerHTML = d.note;
+  isoParent.innerHTML = d.inherited.map(([label]) => isoChip(label, 'pending', '•')).join('');
+  isoSub.innerHTML = `<div class="iso-empty">press “Spawn subagent” →</div>`;
+  isoSpawn.disabled = false;
+  isoSpawn.textContent = '▶ Spawn subagent';
+}
+function isoSpawnRun() {
+  isoClearTimers();
+  const d = ISO[isoMode];
+  isoSpawn.disabled = true;
+  isoSpawn.textContent = 'spawning…';
+  isoSub.innerHTML = '';
+  // 1. baked-in config appears inside the subagent immediately (never crosses the wall)
+  d.baked.forEach(([label, kind], i) => {
+    isoTimers.push(setTimeout(() => {
+      const icon = kind === 'none' ? '✗' : '🔧';
+      const sub = kind === 'none' ? 'not available' : 'baked in at creation';
+      isoSub.insertAdjacentHTML('beforeend', isoChip(label, kind + ' enter', icon, sub));
+    }, 200 + i * 220));
+  });
+  // 2. then evaluate each parent item against the boundary, one at a time
+  const start = 200 + d.baked.length * 220 + 300;
+  const parentChips = isoParent.querySelectorAll('.iso-chip');
+  d.inherited.forEach(([label, cross], i) => {
+    isoTimers.push(setTimeout(() => {
+      const pc = parentChips[i];
+      pc.classList.remove('pending');
+      if (cross) {
+        pc.classList.add('passed');
+        pc.querySelector('.ic').textContent = '✓';
+        isoSub.insertAdjacentHTML('beforeend', isoChip(label, 'passed enter', '✓', 'received via the brief'));
+      } else {
+        pc.classList.add('blocked');
+        pc.querySelector('.ic').textContent = '✗';
+      }
+      if (i === d.inherited.length - 1) isoSpawn.textContent = '✓ spawned';
+    }, start + i * 700));
+  });
+}
+document.querySelectorAll('.ctx-mode-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.ctx-mode-btn').forEach(x => x.classList.toggle('active', x === b));
+    isoMode = b.dataset.mode;
+    isoResetView();
+  });
+});
+isoSpawn.addEventListener('click', isoSpawnRun);
+isoReset.addEventListener('click', isoResetView);
+isoResetView();
+
+// ---------- Stateless API demo ----------
+const SL = {
+  sdk: {
+    owner: "Your app owns the transcript",
+    pinned: "system prompt (your code)",
+    note: "<b>You</b> hold the messages array (in memory / a DB) and resend the whole thing each call. The API keeps nothing. A subagent \"starts blank\" simply because you hand its delegate code a <b>fresh, empty array</b> — its own system prompt + the brief.",
+  },
+  cc: {
+    owner: "Claude Code harness owns the transcript",
+    pinned: "CLAUDE.md + skills (from disk)",
+    note: "<b>The harness</b> reads your files from disk, builds the messages array, and resends it each call to the same stateless API. A subagent starts blank because the harness seeds it a <b>new session</b> — never a copy of your conversation.",
+  },
+};
+const TURNS = [
+  "Research AI in music",
+  "Now do film",
+  "Compare the two",
+  "Add writing",
+  "Summarise everything",
+];
+
+const slStack = document.getElementById('slStack');
+const slOwnerTitle = document.getElementById('slOwnerTitle');
+const slApiSub = document.getElementById('slApiSub');
+const slCounter = document.getElementById('slCounter');
+const slNote = document.getElementById('slNote');
+const slSendBtn = document.getElementById('slSendBtn');
+const slResetBtn = document.getElementById('slResetBtn');
+
+let slMode = 'sdk';
+let slTranscript = [];
+let slTurn = 0;
+
+function slRender(flash) {
+  const cfg = SL[slMode];
+  let html = `<div class="sl-chip pinned">📌 ${cfg.pinned} <span class="r">always first</span></div>`;
+  html += slTranscript.map(m =>
+    `<div class="sl-chip ${m.role}"><span class="r">${m.role}</span> ${m.text}</div>`).join('');
+  slStack.innerHTML = html;
+  if (flash) {
+    slStack.classList.add('resending');
+    slStack.scrollTop = slStack.scrollHeight;
+    setTimeout(() => slStack.classList.remove('resending'), 600);
+  }
+}
+function slApplyMode() {
+  const cfg = SL[slMode];
+  slOwnerTitle.textContent = cfg.owner;
+  slNote.innerHTML = cfg.note;
+  slRender(false);
+}
+function slReset() {
+  slTranscript = []; slTurn = 0;
+  slCounter.textContent = 'Turn 0 — press “Send next turn”.';
+  slApiSub.textContent = 'remembers nothing between calls';
+  slRender(false);
+  slSendBtn.disabled = false;
+}
+slSendBtn.addEventListener('click', () => {
+  if (slTurn >= TURNS.length) return;
+  slTranscript.push({ role: 'user', text: TURNS[slTurn] });
+  slTranscript.push({ role: 'assistant', text: '…reply ' + (slTurn + 1) });
+  slTurn++;
+  const total = slTranscript.length + 1; // + pinned system
+  slCounter.textContent = `Turn ${slTurn} — resending ALL ${total} messages (the API forgot turn ${slTurn - 1}).`;
+  slApiSub.textContent = `received ${total} messages → replies → forgets them`;
+  slRender(true);
+  if (slTurn >= TURNS.length) slSendBtn.disabled = true;
+});
+slResetBtn.addEventListener('click', slReset);
+document.querySelectorAll('.sl-mode-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.sl-mode-btn').forEach(x => x.classList.toggle('active', x === b));
+    slMode = b.dataset.mode;
+    slApplyMode();
+  });
+});
+slApplyMode();
+slReset();
+
+// ---------- Layer stack: all calls to one stateless engine ----------
+const lyMainBox = document.getElementById('lyMainBox');
+const lySubBox = document.getElementById('lySubBox');
+const lyMainBadge = document.getElementById('lyMainBadge');
+const lySubBadge = document.getElementById('lySubBadge');
+const lyMainConn = document.getElementById('lyMainConn');
+const lySubConn = document.getElementById('lySubConn');
+const lySubCaller = document.getElementById('lySubCaller');
+const lyEngine = document.getElementById('lyEngine');
+const lyCounter = document.getElementById('lyCounter');
+const lyCaption = document.getElementById('lyCaption');
+const lyRun = document.getElementById('lyRun');
+const lySpawn = document.getElementById('lySpawn');
+const lyReset = document.getElementById('lyReset');
+const lyCache = document.getElementById('lyCache');
+
+let lyMode = 'sdk', lyRunning = false, lyTimer = null, lyCalls = 0, lySubActive = false;
+
+function lyFlashEngine() {
+  lyEngine.classList.add('flash');
+  lyCalls++;
+  lyCounter.textContent = lyCalls + ' API call' + (lyCalls === 1 ? '' : 's') + ' — each answer goes back to the caller; the conversation is resent every time';
+  setTimeout(() => lyEngine.classList.remove('flash'), 160);
+  if (lyCalls === 1) {
+    lyCache.className = 'ly-cache write';
+    lyCache.textContent = '🗄 prefix written to cache — once (~5 min)';
+  } else {
+    lyCache.className = 'ly-cache read';
+    lyCache.textContent = '🗄 repeated opening reused from cache (cheap)';
+    setTimeout(() => { if (lyCalls > 1) { lyCache.className = 'ly-cache write'; lyCache.textContent = '🗄 prefix held in cache (~5 min)'; } }, 380);
+  }
+}
+function lyFire(conn) {
+  conn.classList.remove('fire', 'reply');
+  void conn.offsetWidth;            // force reflow so the keyframe restarts
+  conn.classList.add('fire');       // request travels DOWN to the engine
+  setTimeout(() => {
+    lyFlashEngine();                // engine produces its one answer
+    conn.classList.add('reply');    // answer travels back UP to the same caller
+  }, 470);
+}
+function lyTick() {
+  lyFire(lyMainConn);
+  if (lySubActive) setTimeout(() => lyFire(lySubConn), 240);
+}
+function lyStop() { lyRunning = false; if (lyTimer) clearInterval(lyTimer); lyTimer = null; lyRun.textContent = '▶ Run'; }
+lyRun.addEventListener('click', () => {
+  if (lyRunning) { lyStop(); return; }
+  lyRunning = true; lyRun.textContent = '⏸ Pause';
+  lyTick();
+  lyTimer = setInterval(lyTick, 1300);
+});
+lySpawn.addEventListener('click', () => {
+  lySubActive = true;
+  lySubCaller.classList.remove('hidden');
+  lyFire(lySubConn);
+});
+lyReset.addEventListener('click', () => {
+  lyStop(); lySubActive = false; lyCalls = 0;
+  lySubCaller.classList.add('hidden');
+  lyCounter.textContent = '0 API calls — press Run';
+  lyCache.className = 'ly-cache';
+  lyCache.textContent = '🗄 prefix cache · server-side · ~5 min · empty';
+});
+function lyApplyMode() {
+  const isYou = lyMode === 'sdk';
+  const cls = isYou ? 'you' : 'harness';
+  [lyMainBox, lySubBox].forEach(b => { b.classList.remove('you', 'harness'); b.classList.add(cls); });
+  const badge = isYou ? 'You build this' : "Anthropic's harness";
+  lyMainBadge.textContent = badge; lySubBadge.textContent = badge;
+  lyCaption.innerHTML = isYou
+    ? "Every arrow is a plain API call. In your own app <b>you write the loops</b> — the main agent and any subagent are just callers you coded. The engine has <b>no idea</b> one of them is a “subagent”; to it they are identical requests. Spawning one = adding another caller."
+    : "Same engine, same calls — but <b>Claude Code already wrote the loops</b>. It ships with built-in subagents (Explore, Plan) and lets you add custom ones as files. You never write the calling code; you just supply config.";
+}
+document.querySelectorAll('.ly-mode-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.ly-mode-btn').forEach(x => x.classList.toggle('active', x === b));
+    lyMode = b.dataset.mode; lyApplyMode();
+  });
+});
+lyApplyMode();
+</script>
+</body>
+</html>

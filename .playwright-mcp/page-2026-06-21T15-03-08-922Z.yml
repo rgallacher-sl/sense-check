@@ -1,0 +1,76 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]: CCA-F Mock Exam · Scenario S5
+    - heading "Claude Code for Continuous Integration" [level=1] [ref=e5]
+    - paragraph [ref=e6]: Claude Code Configuration · Prompt Engineering / Structured Output — orient yourself with the moving parts
+  - generic [ref=e7]:
+    - text: You are integrating
+    - strong [ref=e8]: Claude Code into your CI/CD pipeline
+    - text: . It runs
+    - strong [ref=e9]: automated code reviews
+    - text: ","
+    - strong [ref=e10]: generates test cases
+    - text: ", and posts"
+    - strong [ref=e11]: feedback on pull requests
+    - text: — with no human at the keyboard. Your job is to design prompts that give actionable feedback while minimising false positives, and to wire the CLI so it runs headless.
+  - generic [ref=e12]:
+    - button "The Map" [ref=e13] [cursor=pointer]
+    - button "The CLI Flags" [ref=e14] [cursor=pointer]
+    - button "The Core Tension" [ref=e15] [cursor=pointer]
+    - button "Report or Skip?" [ref=e16] [cursor=pointer]
+    - button "Test Generation" [active] [ref=e17] [cursor=pointer]
+    - button "The Patterns" [ref=e18] [cursor=pointer]
+    - button "Full Architecture" [ref=e19] [cursor=pointer]
+    - button "Data Flow" [ref=e20] [cursor=pointer]
+  - generic [ref=e54]:
+    - generic [ref=e55]:
+      - heading "The other half of the scenario — generating test cases" [level=2] [ref=e56]
+      - paragraph [ref=e57]:
+        - text: The scenario isn't only review. It says Claude Code also generates test cases. The page above is all about review; this is the half people forget. Same headless wiring (
+        - code [ref=e58]: "-p"
+        - text: "+ structured output), but the failure mode is different: not noise, but low-value, duplicate tests nobody wants to maintain."
+      - generic [ref=e59]:
+        - generic [ref=e60]:
+          - generic [ref=e61]: ✗ "write tests for this PR" (no context)
+          - generic [ref=e62]: →
+          - generic [ref=e63]: re-tests what's already covered · trivial asserts
+        - generic [ref=e64]:
+          - generic [ref=e65]: ✅ given existing tests + standards
+          - generic [ref=e66]: →
+          - generic [ref=e67]: fills real coverage gaps only
+    - generic [ref=e68]:
+      - heading "A Feed it the existing test files" [level=2] [ref=e69]:
+        - generic [ref=e70]: A
+        - text: Feed it the existing test files
+      - paragraph [ref=e71]: Without seeing what's already tested, the model re-proposes scenarios you already cover — duplicate, redundant tests. Pass the existing test files in context and tell it to generate only for uncovered paths.
+      - generic [ref=e72]: "Mirror of the review-side dedupe rule: there you pass prior findings so it doesn't re-comment; here you pass existing tests so it doesn't re-test. Same principle — give it what's already done."
+    - generic [ref=e73]:
+      - heading "B Document testing standards in CLAUDE.md" [level=2] [ref=e74]:
+        - generic [ref=e75]: B
+        - text: Document testing standards in CLAUDE.md
+      - paragraph [ref=e76]:
+        - text: There's no human to explain "what a good test looks like here." Put it in
+        - code [ref=e77]: CLAUDE.md
+        - text: — the framework, fixture conventions, and what counts as a valuable test (edge cases, error paths) vs a low-value one (getters, trivially-true asserts).
+      - table [ref=e78]:
+        - rowgroup [ref=e79]:
+          - row "In CLAUDE.md Effect on generated tests" [ref=e80]:
+            - columnheader "In CLAUDE.md" [ref=e81]
+            - columnheader "Effect on generated tests" [ref=e82]
+          - row "Test framework + fixture/mocking conventions Tests fit the codebase, run without hand-editing" [ref=e83]:
+            - cell "Test framework + fixture/mocking conventions" [ref=e84]
+            - cell "Tests fit the codebase, run without hand-editing" [ref=e85]
+          - row "\"Valuable test\" definition — edge cases, error handling, boundaries Raises quality, cuts low-value output" [ref=e86]:
+            - cell "\"Valuable test\" definition — edge cases, error handling, boundaries" [ref=e87]
+            - cell "Raises quality, cuts low-value output" [ref=e88]
+          - row "Branch/coverage expectations Targets the gaps that matter" [ref=e89]:
+            - cell "Branch/coverage expectations" [ref=e90]
+            - cell "Targets the gaps that matter" [ref=e91]
+    - generic [ref=e92]:
+      - heading "C Few-shot the coverage gaps you care about" [level=2] [ref=e93]:
+        - generic [ref=e94]: C
+        - text: Few-shot the coverage gaps you care about
+      - paragraph [ref=e95]: Show 2–4 examples of a missing test worth writing (e.g. a branch-level gap — the error path, the null case, the boundary) so it generalises to new code instead of producing happy-path-only tests.
+      - generic [ref=e96]: This is the same Domain 4.2 few-shot lever used on the review prompts — concrete examples beat abstract instructions for both review and test generation.
+  - text: Developer ↓ External ↓ Your pipeline ↓ Your pipeline External ↓ Your pipeline ↓ External ↓ External
+  - contentinfo [ref=e53]: Sourced from the official CCA-F Exam Guide (Scenario 5) — Domain 3 (Claude Code Config & Workflows), Domain 4 (Prompt Engineering & Structured Output).

@@ -172,7 +172,15 @@
       "Read(//g/Tracks/**)",
       "PowerShell(Get-ChildItem \"E:\\\\Music\" -Directory | ForEach-Object { $size = \\(Get-ChildItem $_.FullName -Recurse -File -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum\\).Sum; [PSCustomObject]@{Folder=$_.Name; \"Size\\(GB\\)\"=[math]::Round\\($size/1GB,2\\)} } | Sort-Object \"Size\\(GB\\)\" -Descending | Format-Table -AutoSize)",
       "PowerShell(Get-ChildItem \"E:\\\\Music\\\\Plugins\" -Directory | ForEach-Object { $size = \\(Get-ChildItem $_.FullName -Recurse -File -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum\\).Sum; [PSCustomObject]@{Folder=$_.Name; \"Size\\(GB\\)\"=[math]::Round\\($size/1GB,2\\)} } | Sort-Object \"Size\\(GB\\)\" -Descending | Format-Table -AutoSize)",
-      "PowerShell(Get-ChildItem \"E:\\\\Music\\\\Plugins\\\\Kontakt Instruments\" -Directory | ForEach-Object { $size = \\(Get-ChildItem $_.FullName -Recurse -File -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum\\).Sum; [PSCustomObject]@{Folder=$_.Name; \"Size\\(GB\\)\"=[math]::Round\\($size/1GB,2\\)} } | Sort-Object \"Size\\(GB\\)\" -Descending | Format-Table -AutoSize)"
+      "PowerShell(Get-ChildItem \"E:\\\\Music\\\\Plugins\\\\Kontakt Instruments\" -Directory | ForEach-Object { $size = \\(Get-ChildItem $_.FullName -Recurse -File -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum\\).Sum; [PSCustomObject]@{Folder=$_.Name; \"Size\\(GB\\)\"=[math]::Round\\($size/1GB,2\\)} } | Sort-Object \"Size\\(GB\\)\" -Descending | Format-Table -AutoSize)",
+      "WebFetch(domain:preporato.com)",
+      "WebFetch(domain:www.anthropiccertifications.com)",
+      "Skill(claude-api)",
+      "Skill(claude-api:*)",
+      "mcp__playwright__browser_console_messages",
+      "WebFetch(domain:anthropic.skilljar.com)",
+      "WebFetch(domain:everpath-course-content.s3-accelerate.amazonaws.com)",
+      "mcp__playwright__browser_close"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",

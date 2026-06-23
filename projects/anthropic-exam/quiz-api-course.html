@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCA-F — API Course Quiz</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f0f2f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    header {
+      margin-bottom: 1.5rem;
+    }
+
+    header h1 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1a1a2e;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-top: 0.25rem;
+    }
+
+    /* Progress */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #4f46e5;
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-label {
+      font-size: 0.8rem;
+      color: #6b7280;
+      white-space: nowrap;
+    }
+
+    /* Card */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .domain-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: #eef2ff;
+      color: #4f46e5;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .question-text {
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.6;
+      color: #111827;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Options */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      text-align: left;
+      background: #fff;
+      width: 100%;
+    }
+
+    .option:hover:not(:disabled) {
+      border-color: #a5b4fc;
+      background: #f9fafb;
+    }
+
+    .option .letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f3f4f6;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6b7280;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .option .text {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #374151;
+      padding-top: 0.05rem;
+    }
+
+    /* States */
+    .option.correct {
+      border-color: #22c55e;
+      background: #f0fdf4;
+    }
+    .option.correct .letter {
+      background: #22c55e;
+      color: #fff;
+    }
+
+    .option.wrong {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+    .option.wrong .letter {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    .option.dimmed {
+      opacity: 0.45;
+    }
+
+    .option:disabled {
+      cursor: default;
+    }
+
+    /* Explanation */
+    .explanation {
+      margin-top: 1.25rem;
+      padding: 1rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: #374151;
+      display: none;
+    }
+
+    .explanation.correct-bg {
+      background: #f0fdf4;
+      border-left: 3px solid #22c55e;
+    }
+
+    .explanation.wrong-bg {
+      background: #fff7ed;
+      border-left: 3px solid #f59e0b;
+    }
+
+    .explanation strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+
+    /* Explanation reveal (no buttons here anymore) */
+    .actions {
+      margin-top: 1.5rem;
+      display: none;
+    }
+
+    /* Question navigator toggle */
+    .qnav-toggle {
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      color: #6b7280;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 0;
+      transition: color 0.15s;
+    }
+    .qnav-toggle:hover { color: #4f46e5; }
+    .qnav-toggle[aria-expanded="true"] { color: #4f46e5; }
+
+    /* Question navigator (jump dots) */
+    .qnav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 1.5rem;
+    }
+    .qnav[hidden] { display: none; }
+
+    .qnav-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2px solid #e5e7eb;
+      background: #fff;
+      color: #6b7280;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+
+    .qnav-dot:hover:not(.current) { border-color: #a5b4fc; }
+    .qnav-dot.current {
+      background: #4f46e5;
+      border-color: #4f46e5;
+      color: #fff;
+    }
+    .qnav-dot.answered-correct:not(.current) {
+      border-color: #22c55e;
+      color: #16a34a;
+    }
+    .qnav-dot.answered-wrong:not(.current) {
+      border-color: #ef4444;
+      color: #dc2626;
+    }
+
+    /* Bottom nav (prev / next) */
+    .nav {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-nav {
+      background: #fff;
+      color: #4f46e5;
+      border: 2px solid #e5e7eb;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+
+    .btn-nav:hover:not(:disabled) { border-color: #a5b4fc; background: #f9fafb; }
+    .btn-nav:disabled { opacity: 0.4; cursor: default; }
+
+    .btn-nav.primary {
+      background: #4f46e5;
+      color: #fff;
+      border-color: #4f46e5;
+    }
+    .btn-nav.primary:hover:not(:disabled) { background: #4338ca; border-color: #4338ca; }
+
+    /* Score screen */
+    .score-screen {
+      text-align: center;
+      padding: 1rem 0;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+
+    .score-circle.pass { background: #f0fdf4; border: 4px solid #22c55e; }
+    .score-circle.fail { background: #fef2f2; border: 4px solid #ef4444; }
+
+    .score-number {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .score-circle.pass .score-number { color: #16a34a; }
+    .score-circle.fail .score-number { color: #dc2626; }
+
+    .score-label {
+      font-size: 0.75rem;
+      color: #6b7280;
+      margin-top: 0.2rem;
+    }
+
+    .score-screen h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 0.5rem;
+    }
+
+    .score-screen p {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin-bottom: 1.75rem;
+    }
+
+    .missed-list {
+      text-align: left;
+      margin-bottom: 1.75rem;
+    }
+
+    .missed-list h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .missed-item {
+      font-size: 0.85rem;
+      color: #6b7280;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #f3f4f6;
+      line-height: 1.5;
+    }
+
+    .missed-item span {
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .btn-restart {
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-restart:hover { background: #4338ca; }
+
+    @media (max-width: 480px) {
+      .card { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <h1>CCA-F Exam Prep</h1>
+    <p>Building with the Claude API + Advanced Exam Scenarios — 53 questions</p>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-label" id="progress-label">1 / 12</div>
+    <button class="qnav-toggle" id="qnav-toggle" onclick="toggleNav()" aria-expanded="false">All questions</button>
+  </div>
+
+  <div class="qnav" id="qnav" hidden></div>
+
+  <div class="card" id="card"></div>
+</div>
+
+<script>
+const questions = [
+  {
+    domain: "Domain 2 — Tool Design",
+    q: "Your pipeline needs Claude to always return a structured JSON object using a specific extraction schema. Which tool_choice setting guarantees this?",
+    options: [
+      '"auto" — the model will use the tool when it determines it\'s appropriate',
+      '"any" — the model must call a tool but can choose which',
+      '{"type": "tool", "name": "extract_invoice"} — forces this specific named tool',
+      'Omit tool_choice entirely and rely on the system prompt instruction'
+    ],
+    correct: 2,
+    explanation: '"auto" lets the model return plain text instead of calling the tool. "any" forces a tool call but doesn\'t guarantee which tool — wrong schema could be used. The forced form {"type": "tool", "name": "..."} is the only option that guarantees both that a tool is called AND that it\'s the correct one. System prompt instructions are probabilistic — insufficient for guaranteed structured output.'
+  },
+  {
+    domain: "Domain 2 — Tool Design",
+    q: "A tool function throws an exception during execution. What is the correct way to handle this when sending the result back to Claude?",
+    options: [
+      'Omit the tool_result block entirely and send a new user message explaining the failure',
+      'Set is_error: true and put the error message string in content',
+      'Set is_error: true and put the original tool arguments in content so Claude can inspect them',
+      'Return a tool_result with is_error: false and a human-readable error in content to avoid confusing the model'
+    ],
+    correct: 1,
+    explanation: 'The is_error flag exists precisely for this. Setting it to true with the error message in content tells Claude the tool failed and what went wrong — enabling it to retry with corrected parameters or change approach. Omitting the block breaks the conversation flow. Passing original arguments doesn\'t tell Claude what went wrong. Returning is_error: false masks the failure and prevents intelligent recovery.'
+  },
+  {
+    domain: "Domain 1 — Agentic Architecture",
+    q: "You check response.stop_reason and see \"tool_use\". What does this mean and what must you do next?",
+    options: [
+      'The model hit max_tokens mid-tool-call — increase the limit and retry',
+      'The model has finished — "tool_use" is the normal terminal stop reason',
+      'The model wants to call one or more tools — execute them and send results back as a user message with the full conversation history',
+      'The model detected a tool schema error — fix the schema and resend'
+    ],
+    correct: 2,
+    explanation: '"tool_use" means the agentic loop continues — Claude has decided to call a tool and is waiting for the result. "end_turn" is the terminal stop reason. You must execute every tool_use block in the response, build tool_result blocks, append the full assistant response + results to message history, and send another request. Increasing max_tokens or fixing schemas are unrelated to this stop reason.'
+  },
+  {
+    domain: "Domain 4 — Prompt Engineering",
+    q: "Your team wants to use the Message Batches API to save costs. Which workload is NOT appropriate for it?",
+    options: [
+      'Nightly analysis of 500 support tickets',
+      'Weekly technical debt reports across the codebase',
+      'Pre-merge security scan that blocks the developer\'s CI pipeline until complete',
+      'Generating test case descriptions for a backlog of 200 user stories overnight'
+    ],
+    correct: 2,
+    explanation: 'The Message Batches API has a processing window of up to 24 hours with no guaranteed latency SLA. This makes it completely unsuitable for any blocking workflow where a human or pipeline is waiting for a result. Pre-merge checks fall into this category — developers cannot wait 24 hours. The other three are all non-blocking, latency-tolerant overnight or weekly workloads that are ideal for batch processing.'
+  },
+  {
+    domain: "Domain 4 — Prompt Engineering",
+    q: "A batch job fails for 12 of 500 documents due to context length errors. What is the correct recovery approach?",
+    options: [
+      'Resubmit the entire 500-document batch with a higher max_tokens value',
+      'Identify the 12 failed documents by their custom_id, chunk them into smaller pieces, and resubmit only those',
+      'Switch the failed documents to synchronous API calls and retry the remaining batch unchanged',
+      'Increase the batch processing window timeout and resubmit the original batch'
+    ],
+    correct: 1,
+    explanation: 'custom_id fields exist specifically to correlate requests with responses and enable targeted recovery. Resubmitting all 500 documents wastes cost and quota. Context length errors are document-size problems — the fix is chunking, not switching to synchronous (which has the same context limit). Batch processing windows are not configurable timeouts; the error here is context length, not a timeout.'
+  },
+  {
+    domain: "Domain 4 — Prompt Engineering",
+    q: "You want Claude to generate creative product taglines with maximum variety across runs. Which temperature is correct?",
+    options: [
+      'temperature=0 — deterministic output ensures consistent brand voice',
+      'temperature=0.5 — balanced creativity without going too random',
+      'temperature=1 — higher temperature increases probability of selecting lower-probability tokens, producing more varied output',
+      'Temperature does not affect creative tasks — use a larger model instead'
+    ],
+    correct: 2,
+    explanation: 'Temperature directly manipulates the probability distribution over next-token selection. At 0, the highest-probability token is always chosen — fully deterministic. At 1, lower-probability tokens become much more likely to be selected, producing unexpected, varied outputs. This is exactly what you want for creative variety. temperature=0.5 is a valid choice but the question asks for maximum variety, which means maximum temperature.'
+  },
+  {
+    domain: "Domain 5 — Context Management",
+    q: "A RAG pipeline returns irrelevant results when users search for \"ENG team incident response.\" The vector search is returning HR documents about engineering onboarding. What is the most likely fix?",
+    options: [
+      'Switch from cosine similarity to Euclidean distance for vector comparisons',
+      'Add BM25 lexical search alongside vector search and merge results using Reciprocal Rank Fusion',
+      'Increase the number of chunks retrieved (top-k) to cast a wider net',
+      'Re-embed the documents using a larger embedding model'
+    ],
+    correct: 1,
+    explanation: 'Vector (semantic) search finds conceptually similar text but can miss exact term matches — "ENG" and "engineering onboarding" are semantically close so unrelated HR docs score well. BM25 lexical search ranks documents by exact term frequency, prioritising rare/specific terms like "incident response." Combining both via Reciprocal Rank Fusion (score = Σ 1/(rank+1)) surfaces documents that score well in both methods. Increasing top-k returns more noise. Larger embeddings don\'t solve the semantic vs lexical mismatch.'
+  },
+  {
+    domain: "Domain 4 — Prompt Engineering",
+    q: "You need to extract structured data from invoices. Two approaches: (a) prefill the assistant message with ```json and use a stop sequence, or (b) define a JSON schema as a tool and force it with tool_choice. When should you choose (b)?",
+    options: [
+      'When the JSON schema is simple and you want minimal setup',
+      'When you need higher reliability and can accept more implementation complexity',
+      'When you need the output to include Claude\'s explanatory commentary alongside the JSON',
+      'When the invoice documents are too large to fit in a single prompt'
+    ],
+    correct: 1,
+    explanation: 'tool_use with a JSON schema is the most reliable approach for schema-compliant output — the API validates the output against the schema before returning it, eliminating JSON syntax errors entirely. The trade-off is setup complexity: you need to define a schema, handle tool_use blocks, and extract from response.content[0].input. Prefilling is simpler but less reliable. Neither approach solves context length issues. tool_use produces structured data only — no commentary.'
+  },
+  {
+    domain: "Domain 1 — Agentic Architecture",
+    q: "In a multi-turn conversation with tool calls, what must you append to the messages list after Claude returns a response containing a tool_use block?",
+    options: [
+      'Only the tool result block as a new user message',
+      'The assistant\'s full response (all content blocks) first, then the tool results as a new user message',
+      'Only the text block from the assistant\'s response, then the tool results',
+      'The tool results only — the assistant message is reconstructed server-side'
+    ],
+    correct: 1,
+    explanation: 'The API stores no state — you must manually maintain the full conversation history. When an assistant response contains multiple blocks (text + tool_use), you must append the entire response.content array as the assistant message before appending the tool results. Dropping the text block or the tool_use block breaks the conversation coherence. There is no server-side reconstruction — what you send is what Claude sees.'
+  },
+  {
+    domain: "Domain 5 — Context Management",
+    q: "RAG chunks lose context when retrieved in isolation. A chunk saying \"this approach reduced latency by 40%\" retrieves correctly but the reader can\'t tell what system it refers to. What technique addresses this?",
+    options: [
+      'Increase chunk size so more surrounding text is included',
+      'Switch from size-based to structure-based chunking',
+      'Before indexing, use an LLM to prepend a context sentence to each chunk explaining its relationship to the full document',
+      'Add overlap between adjacent chunks so surrounding content is duplicated'
+    ],
+    correct: 2,
+    explanation: 'This is contextual retrieval: a pre-processing step where each chunk is sent to an LLM alongside the full source document. The LLM generates a brief contextualising sentence (e.g., "This chunk describes the caching layer optimisation in the payments service architecture") that is prepended to the chunk before indexing. This preserves the connection to the larger document. Larger chunks or overlap help with adjacent context but don\'t solve references that point back to earlier document sections.'
+  },
+  {
+    domain: "Domain 1 — Agentic Architecture",
+    q: "You are building a high-volume real-time customer chat feature. Responses must appear within 1-2 seconds. Which model is the correct default choice?",
+    options: [
+      'Opus — highest intelligence ensures the best answers for customers',
+      'Sonnet — balanced intelligence and speed covers most use cases',
+      'Haiku — optimised for speed and cost in real-time high-volume interactions',
+      'Use Sonnet with extended thinking disabled to match Haiku\'s speed'
+    ],
+    correct: 2,
+    explanation: 'Haiku is explicitly optimised for real-time, high-volume, latency-sensitive interactions. The 1-2 second requirement rules out Opus (high latency, high cost) and Sonnet in most cases. Sonnet is the right default for "most practical use cases" but when speed and volume are the primary constraints, Haiku is the correct choice. Extended thinking increases latency — disabling it doesn\'t make Sonnet as fast as Haiku.'
+  },
+  {
+    domain: "Domain 4 — Prompt Engineering",
+    q: "A prompt eval shows a score of 4.2/10. You apply specificity techniques and reach 7.8/10 — still short of target. You haven\'t tried few-shot examples. When should you add them?",
+    options: [
+      'Always — few-shot examples should be added before specificity guidelines',
+      'Only if the score is still below the target threshold after specificity improvements — which it is, so add them now',
+      'Never for this task type — few-shot is only effective for extraction tasks',
+      'Immediately — few-shot examples are the most powerful technique and should override other approaches'
+    ],
+    correct: 1,
+    explanation: 'The eval workflow is iterative: write prompt → test → apply technique → re-evaluate → apply next technique if still needed. Few-shot examples are the most effective technique for consistent output, but they add token overhead. The right time to add them is exactly this scenario: specificity improvements helped but didn\'t close the gap. Few-shot is effective beyond extraction tasks — it works for any case where instructions alone produce inconsistent results, including ambiguous-case handling, formatting, and reasoning patterns.'
+  },
+
+  // ── Advanced exam scenario questions ──────────────────────────────────────
+
+  {
+    domain: "Domain 4 — Prompt Engineering",
+    q: "You're extracting structured data from 8,000 legal contracts using a 22-field JSON schema. Testing shows 19/22 fields extract correctly. The three failing fields show inconsistent output: governing_law returns full sentences instead of state names, limitation_of_liability selects the wrong clause 40% of the time, and auto_renewal_period has inconsistent formatting. Most effective intervention?",
+    options: [
+      "Add field-level descriptions with format constraints and a canonical example for each of the three failing fields only",
+      "Add regex patterns and canonical examples to all 22 fields in the schema description",
+      "Switch to a two-pass approach: extract all fields in pass 1, then reformat the three problematic fields in pass 2",
+      "Add 3–5 complete contract examples with correct JSON output for all 22 fields"
+    ],
+    correct: 0,
+    explanation: "Targeted field descriptions fix the root cause — ambiguous format signal — for the failing fields without wasting tokens on the 19 already-working fields. Adding descriptions to all 22 fields (B) is an over-broad intervention for a narrow problem. C adds API call cost for a problem solvable by better schema design. D helps but adds significant context regardless of which fields actually need improvement."
+  },
+  {
+    domain: "Domain 1 — Agentic Architecture",
+    q: "You run nightly batch extraction of 5,000 invoices via the Message Batches API. Results: 4,700 succeeded, 180 returned malformed JSON despite using response_format: {type: 'json_object'}, 120 failed with overloaded_error. Most operationally correct approach for the next run?",
+    options: [
+      "Retry all 300 failures with synchronous calls to get same-day results",
+      "Re-queue the 120 overloaded_error failures in a new batch; inspect a sample of the 180 malformed JSON responses to diagnose whether a schema or prompt issue needs fixing before retrying",
+      "Re-queue all 300 failures in a new batch immediately",
+      "Increase max_tokens for all retries to prevent truncation causing malformed JSON"
+    ],
+    correct: 1,
+    explanation: "overloaded_error is a transient infrastructure failure — retry directly. Malformed JSON despite json_object mode signals a schema or prompt problem; blindly retrying reproduces the same failures. Diagnosing a sample first determines the right fix. A switches API mode unnecessarily for a batch workload. D misdiagnoses the cause — max_tokens does not affect json_object mode compliance."
+  },
+  {
+    domain: "Domain 5 — Context Management",
+    q: "You're extracting data from 10,000 legal contracts. Each API call has: a 2,000-token system prompt with schema and instructions (identical across all calls), 50–100 tokens of per-contract preamble (slightly variable), and 3,000–8,000 tokens of contract text (unique per contract). API costs are the primary constraint. What caching strategy gives the best cost reduction?",
+    options: [
+      "Cache the per-contract preamble since it's the most structurally repetitive element",
+      "Use the Message Batches API instead — it provides a guaranteed 50% cost reduction",
+      "Mark the system prompt with a cache breakpoint so it's served from cache on all 10,000 calls after the first",
+      "Cache both the system prompt and the first 1,000 tokens of each contract since legal contracts share boilerplate openings"
+    ],
+    correct: 2,
+    explanation: "The 2,000-token system prompt is 100% identical across all calls — caching it achieves maximum reuse at minimum complexity. A (preamble caching) covers short, variable content with marginal savings. D is operationally complex and cache hits on contract openings are unreliable across diverse contracts. B (batch API) and prompt caching solve different problems — if forced to choose one, caching the large shared system prompt gives the best per-call savings."
+  },
+  {
+    domain: "Domain 2 — Tool Design & MCP",
+    q: "Your extraction pipeline processes 10,000 insurance claims. Your JSON schema marks all 8 fields as required. In testing, ~12% of claims return HTTP 400 errors because some fields are genuinely absent from those claims. You currently mark these as extraction failures. What schema change best balances completeness with reliability?",
+    options: [
+      "Remove all required field constraints and treat every field as optional",
+      "Keep required fields but add null to each field's type union",
+      "Split into two schemas — one strict for complete claims, one lenient for partial — with a routing step",
+      "Make the 8 fields optional but add an extraction_status enum (complete/partial/failed) and a missing_fields array"
+    ],
+    correct: 3,
+    explanation: "Adding status and missing_fields preserves structured output for all claims while propagating completeness signal downstream, enabling partial and complete claims to be handled differently without failing. A (all optional) loses the signal about what was expected vs absent. C adds routing complexity for a problem solvable in one schema. B allows null but conflates 'field was present and null' with 'field was structurally absent from the document.'"
+  },
+  {
+    domain: "Domain 5 — Context Management",
+    q: "Your multi-agent research coordinator makes ~200 API calls per session. The coordinator's system prompt is 1,800 tokens. Over a session, prompt tokens account for 78% of total cost. Most effective cost optimization?",
+    options: [
+      "Apply prompt caching to the coordinator's system prompt, with the cache breakpoint at the end of static content before any dynamic task context",
+      "Compress the coordinator's system prompt to under 500 tokens by removing examples",
+      "Switch the coordinator to the Message Batches API for all subagent orchestration calls",
+      "Reduce subagent calls by having the coordinator handle simple tasks directly"
+    ],
+    correct: 0,
+    explanation: "Prompt caching eliminates write cost for the 1,800-token system prompt on every call after the first. Placing the breakpoint at the end of static content before dynamic context ensures maximum cache hit rate. B degrades coordinator quality to save cost. C is incompatible with iterative orchestration — the coordinator must process each subagent result before spawning the next. D changes architecture without addressing the prompt token cost."
+  },
+  {
+    domain: "Domain 1 — Agentic Architecture",
+    q: "Your research coordinator spawns four subagents: (1) recent news search, (2) academic paper retrieval, (3) company financial data, (4) regulatory filing search. Subagents 3 and 4 both require a company identifier resolved by a preliminary resolve_company_id call. Optimal spawning strategy?",
+    options: [
+      "Spawn all 4 in parallel immediately; pass the company identifier once it's resolved",
+      "Spawn subagents 1 and 2 immediately in parallel; call resolve_company_id; then spawn subagents 3 and 4 in parallel once the identifier is available",
+      "Run all operations sequentially to ensure the coordinator has full context before each spawn",
+      "Spawn all 4 in parallel and have subagents 3 and 4 call resolve_company_id themselves internally"
+    ],
+    correct: 1,
+    explanation: "Subagents 1 and 2 have no dependency on the company identifier and can run immediately, reducing total latency. Subagents 3 and 4 must wait for it — spawning them after the resolve call is correct. A fails because subagents 3 and 4 need the identifier before starting meaningful work. C is unnecessarily sequential. D moves identifier resolution into subagents, creating redundant calls and violating least-privilege."
+  },
+  {
+    domain: "Domain 1 — Agentic Architecture",
+    q: "Your research system serves 50 analysts across multiple sessions daily. After 3 months they report: the system re-researches topics covered last week, contradictory conclusions appear across sessions on the same topic, and no institutional knowledge accumulates. What architectural addition most directly addresses all three?",
+    options: [
+      "Increase the context window to include more prior session context",
+      "Add a session-end summary step that emails analysts a digest of findings",
+      "Add a persistent knowledge store that the coordinator queries at session start and writes synthesised conclusions to at session end, with analyst-scoped and shared namespaces",
+      "Implement a caching layer that stores and retrieves raw subagent outputs by query hash"
+    ],
+    correct: 2,
+    explanation: "A persistent knowledge store with read-at-start and write-at-end directly addresses all three: prior research is retrieved (preventing re-research), conclusions are stored for cross-session consistency (preventing contradictions), and institutional knowledge accumulates in shared namespaces. A only helps within a single session. B is a notification mechanism, not agent memory. D caches raw outputs but doesn't help the coordinator reason about prior conclusions."
+  },
+  {
+    domain: "Domain 4 — Prompt Engineering",
+    q: "Your regulatory analysis agent has a 35% error rate on edge cases. You enable extended thinking at budget_tokens: 2000 — errors drop to 22%. You increase to budget_tokens: 8000. Errors remain at 22%. Most likely explanation?",
+    options: [
+      "Extended thinking has a hard model-specific token cap that has been reached",
+      "Increase budget_tokens further to 16000 — the reasoning requires more depth than 8000 tokens allow",
+      "Extended thinking should only be used for retrieval decisions, not interpretation tasks",
+      "The remaining 22% errors are caused by missing regulatory text in the prompt, not insufficient reasoning — extended thinking improves reasoning over available information but cannot compensate for absent context"
+    ],
+    correct: 3,
+    explanation: "When increasing thinking budget yields no improvement, the bottleneck has shifted from reasoning quality to information availability. Extended thinking helps Claude reason better with what's in the prompt; it cannot reason about regulatory text that isn't there. A is incorrect — the issue is an information ceiling, not a token limit. B would be correct if reasoning quality were still the bottleneck, but the flat performance plateau indicates it isn't. C misunderstands what extended thinking does."
+  },
+  {
+    domain: "Domain 2 — Tool Design & MCP",
+    q: "Your customer support agent has a search_orders tool that accepts a raw SQL WHERE clause. During a red-team exercise, a tester gets the agent to execute a DROP TABLE command by embedding SQL in a customer message. Correct fix?",
+    options: [
+      "Redesign the tool interface to accept structured parameters (customer_id, date_range, status) rather than raw SQL, making injection structurally impossible",
+      "Add a system prompt instruction: never execute destructive SQL operations regardless of customer input",
+      "Add input validation that blocks WHERE clauses containing DDL keywords",
+      "Add an allowlist that permits only SELECT statements in the WHERE clause"
+    ],
+    correct: 0,
+    explanation: "Structured parameters make injection impossible by design — there is no SQL surface to inject into when the interface accepts typed fields. B relies on the model following instructions, which the red-team exercise already showed can be bypassed. C is a blocklist that can be worked around with alternative syntax. D prevents DROP but still exposes complex injection via subqueries and UNION attacks."
+  },
+  {
+    domain: "Domain 4 — Prompt Engineering",
+    q: "A customer messages: 'I got the wrong item and I've been charged twice — sort both out.' Analysis of 500 similar tickets shows: handled as two separate turns = 3.8/5 CSAT; resolved together in one response = 4.6/5. The agent identifies both issues but only acts on the first. Most effective fix?",
+    options: [
+      "Route multi-issue requests to spawn two separate agent instances",
+      "Add few-shot examples demonstrating the full pattern: identify all issues, plan all required tool calls, execute in a single coherent sequence, confirm resolution of all issues",
+      "Add a system prompt instruction: always resolve all customer issues in a single response",
+      "Implement a structured intake step that enumerates all issues before any resolution tool calls begin"
+    ],
+    correct: 1,
+    explanation: "The agent already identifies both issues correctly — the gap is execution pattern. Few-shot examples demonstrating the full identify → plan → execute → confirm sequence directly teach the missing behaviour. C adds an instruction but doesn't demonstrate the pattern; given identification works, the problem is in execution. A over-engineers a prompt-solvable problem. D adds a step but doesn't fix the underlying execution gap."
+  },
+  {
+    domain: "Domain 1 — Agentic Architecture",
+    q: "Your support agent self-reports confidence (1–10) before escalating. In production: reporting 9–10 confidence = actually wrong 22% of the time. Reporting 1–4 confidence = actually correct 67% of the time. Operators want to use confidence scores to gate escalation. Most accurate characterisation?",
+    options: [
+      "Adjust the threshold — confidence below 8 should trigger escalation to compensate for overconfidence",
+      "Add calibration examples to the system prompt showing cases where high confidence was wrong",
+      "LLM self-reported confidence is poorly calibrated and should be replaced with observable behavioural signals such as tool call count, policy gap detection, or explicit ambiguity markers",
+      "The scores are inverted — treat 1–4 as high confidence and 9–10 as low confidence"
+    ],
+    correct: 2,
+    explanation: "Self-reported confidence scores correlate poorly with actual correctness in both directions — a known property of LLMs. The correct response is to replace the unreliable signal with observable behavioural signals that are more predictive of error risk. A treats a signal quality problem as a threshold problem. B attempts to calibrate what research shows is difficult to fix reliably via examples alone. D mischaracterises the issue as a systematic inversion rather than poor calibration."
+  },
+  {
+    domain: "Domain 4 — Prompt Engineering",
+    q: "You're classifying customer complaints into 12 categories with 89% accuracy (5 examples per category). Target is 95%. Your confusion matrix shows errors are concentrated in 3 pairs of similar categories. Adding more general examples doesn't improve accuracy. Most targeted intervention?",
+    options: [
+      "Increase to 10 examples per category to give Claude more patterns across the full classification space",
+      "Switch to a chain-of-thought approach requiring Claude to reason about category choice before classifying",
+      "Replace few-shot classification with fine-tuning on a labelled dataset",
+      "Add contrastive examples for the 3 confusable pairs — side-by-side cases differing by the key discriminating feature, labelled with the correct category and why"
+    ],
+    correct: 3,
+    explanation: "Contrastive examples directly address the root cause: the model can't distinguish between the confusable pairs. Showing what makes a similar-looking complaint belong to category A vs B teaches the discriminating features. A increases examples across all 12 categories indiscriminately — wasteful when errors are concentrated in 3 pairs. B may help but adds latency for all 12 categories. C is significant infrastructure investment for a narrow problem."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "Your team's pre-commit-check.py hook runs the full test suite before every commit (4 minutes). Developers report that for trivial changes — typos, comment edits, .json config files — the wait is causing them to bypass the hook with --no-verify. Most appropriate fix?",
+    options: [
+      "Add logic to inspect changed file extensions and skip the test suite when only non-code files are modified",
+      "Remove the pre-commit hook and rely on CI to catch test failures",
+      "Replace the pre-commit hook with a post-commit hook to eliminate the blocking wait",
+      "Implement a faster smoke test mode that runs a subset of tests for any commit type"
+    ],
+    correct: 0,
+    explanation: "Selectively skipping tests for non-code changes addresses the root cause — tests don't apply to those changes — while preserving the quality gate for code changes. B eliminates a meaningful safety check entirely. C (post-commit) doesn't prevent broken commits from entering history. D still runs tests on trivial changes; the real issue is that the hook should not apply to those changes at all, not that it needs a faster mode."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "Your developer productivity agent performs well on greenfield tasks but inconsistently on modification tasks: it refactors adjacent functions, misses type constraint implications, and produces changes incompatible with callers in other files. The agent has read_file and search_codebase tools but uses them only reactively. Most effective architectural fix?",
+    options: [
+      "Add a system prompt instruction: before modifying any function, read all files in the same module",
+      "Add a mandatory pre-modification research phase: before any code change, the agent must search for callers and read the type signatures of all parameters and return values",
+      "Add few-shot examples showing the agent reading relevant context before making changes",
+      "Add a post-modification validation pass that checks changes don't break any callers"
+    ],
+    correct: 1,
+    explanation: "A mandatory research phase ensures the agent always has caller context and type information before modifying — the missing information causing inconsistency. This is a structural constraint, not reliance on the agent choosing to gather context. A is too broad (full module reads are wasteful and may miss the right context). C helps establish patterns but doesn't guarantee context is always gathered. D detects problems after they occur rather than preventing them."
+  },
+  {
+    domain: "Domain 2 — Tool Design & MCP",
+    q: "You're designing an MCP server for IDE integration. A colleague proposes a single execute_ide_action tool with an action_type enum (rename/find_references/extract_method/run_tests/git_commit) and a flexible parameters object. You advocate for separate dedicated tools per action. Which principle most strongly supports your position?",
+    options: [
+      "Separate tools allow independent rate limiting and monitoring per action type",
+      "Separate tools enable the MCP client to grant or revoke permissions for individual actions independently",
+      "Dedicated tools give each action its own targeted name, description, and schema — the primary signals the model uses for tool selection — making dispatch reliable without requiring the model to infer from examples",
+      "A single tool with complex union parameter validation is harder to maintain than separate focused tools"
+    ],
+    correct: 2,
+    explanation: "The model uses tool name, description, and parameter schema to select the right tool. Dedicated tools give each action its own targeted description, making selection reliable. A polymorphic tool forces the model to infer dispatch from a shared description and an opaque enum, reducing reliability. A (monitoring) and B (permissions) are valid considerations but not the core tool design principle. D is a software engineering concern, not the primary argument."
+  },
+  {
+    domain: "Domain 4 — Prompt Engineering",
+    q: "Your developer productivity agent generates code. You use a Claude judge to score outputs 1–5 on correctness, readability, and efficiency. Overall correlation with human ratings is r=0.71, but the judge consistently scores longer responses higher regardless of quality. Most appropriate response?",
+    options: [
+      "Add a length normalisation step that divides each score by response length",
+      "Switch to a comparative format (A is better/equal/worse than B) to reduce absolute scoring biases",
+      "Replace the LLM judge with rule-based metrics such as cyclomatic complexity, test coverage, and lint score",
+      "Add an explicit instruction to the judge prompt to evaluate each criterion independently of response length, then re-validate the correlation"
+    ],
+    correct: 3,
+    explanation: "Length bias in LLM judges is a documented, correctable bias. The primary intervention is explicit instruction to evaluate criteria independent of length, followed by re-validation to confirm the bias was corrected. A (length normalisation) is a post-hoc correction that doesn't fix the judge's reasoning process. B (comparative evaluation) can reduce certain biases but adds pairing complexity. C abandons the LLM judge before trying the standard fix."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "Your CI agent performs PR reviews and currently has: read_file, run_tests, write_file, git_commit, send_slack_message, deploy_to_staging. A red-team exercise showed that a crafted test file caused the agent to write files outside review scope and trigger a staging deployment. Most appropriate fix?",
+    options: [
+      "Restrict the agent's allowed-tools configuration to only read_file and run_tests; remove write, commit, deploy, and notification tools from this agent's tool list",
+      "Add a system prompt instruction: only use tools necessary for code review; do not deploy or commit",
+      "Add a confirmation prompt before the agent uses any write or deployment tools",
+      "Implement input sanitisation that strips potentially dangerous instructions from PR content before passing to the agent"
+    ],
+    correct: 0,
+    explanation: "Removing unnecessary tools from the allowed-tools configuration makes misuse structurally impossible — the agent cannot deploy or commit if those tools aren't available. This is least-privilege applied at the tool level. B relies on the model following instructions, which the red-team exercise already demonstrated can be bypassed. C adds friction but doesn't prevent the action. D is incomplete — exhaustively sanitising all possible injection vectors in PR content is not reliable."
+  },
+  {
+    domain: "Domain 4 — Prompt Engineering",
+    q: "You have a 4,000-token agent system prompt. In testing: safety guidelines defined early in the prompt are applied correctly 97% of the time. Task-specific formatting rules defined in the final third are ignored 31% of the time. Edge case handling in the middle third is inconsistently applied. What structural change most directly addresses the ignored formatting rules?",
+    options: [
+      "Move formatting rules to a separate user message so they arrive closer to the task",
+      "Restructure the system prompt to place formatting rules immediately after role and context, before the longer middle section",
+      "Add a key rules summary at the very end of the system prompt repeating the most critical formatting instructions",
+      "Split the prompt: keep role and safety in the system turn; inject formatting rules and edge cases in the first user turn"
+    ],
+    correct: 1,
+    explanation: "Content in the middle and late sections of a long prompt receives less reliable attention (the lost-in-the-middle effect). Formatting rules placed near the beginning — after role/context but before the long middle section — are much more reliably applied. C (end summary) exploits recency but doesn't fix the structural cause of middle-section inconsistency. A can create conflicts between system and user turn instructions. D splits responsibility across turns without addressing the underlying attention distribution problem."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "Your CI pipeline runs Claude Code PR reviews and pipes output to a downstream tool that posts inline GitHub comments. The tool expects JSON with fields: file_path, line_number, severity, description, suggested_fix. The pipeline breaks ~15% of the time because Claude includes narrative paragraphs around the JSON. Most reliable fix?",
+    options: [
+      "Add post-processing that extracts JSON from Claude's output using regex",
+      "Add a system prompt instruction: output only valid JSON, no surrounding text",
+      "Use --output-format json with --json-schema specifying the required schema to enforce structured output at the CLI level",
+      "Add a retry mechanism that re-runs the review when JSON parsing fails"
+    ],
+    correct: 2,
+    explanation: "CLI-level structured output enforcement guarantees well-formed JSON matching the schema on every run, eliminating parsing failures. B (system prompt instructions) doesn't guarantee compliance — that's why the 15% failure rate exists. A (regex extraction) is fragile and fails when Claude embeds JSON in a code block or changes surrounding formatting. D reduces failures but doesn't fix the root cause and adds latency on every failure."
+  },
+  {
+    domain: "Domain 1 — Agentic Architecture",
+    q: "A PR modifies 14 files. After initial review finds 12 issues, the developer pushes 3 commits addressing them. Re-running the full review produces 8 findings — 5 are on code already confirmed as fixed. The pipeline doesn't track which findings were previously surfaced. Best fix?",
+    options: [
+      "Run the review only on changed files using git diff to avoid re-analysing previously reviewed code",
+      "Implement a finding ID system to deduplicate findings across runs in the downstream posting tool",
+      "Provide Claude only with the lines changed since the last review using git diff",
+      "Include the previous review's findings in the context and instruct Claude to report only new issues or findings that remain unresolved in the current code"
+    ],
+    correct: 3,
+    explanation: "Including prior findings lets Claude distinguish new problems from already-addressed ones, preserving thoroughness while eliminating redundant feedback on fixed code. A and C are diff-only approaches that may miss issues introduced by the interaction between new and existing code. B deduplicates after the fact but doesn't stop Claude from re-generating the same findings — it treats the symptom, not the cause."
+  },
+  {
+    domain: "Domain 1 — Agentic Architecture",
+    q: "A coordinator runs its full 5-subagent research pipeline on every incoming query, including a one-line factual lookup such as 'what year was X founded?'. Latency and token cost are high for trivial queries. Which coordinator responsibility is being neglected?",
+    options: [
+      "Routing all communication through the hub",
+      "Decompose-and-select — invoking only the subagents a given query actually needs",
+      "Partitioning research scope so subagents don't duplicate work",
+      "Iterative refinement after synthesis"
+    ],
+    correct: 1,
+    explanation: "The coordinator's first job has two halves: decompose AND select. Always firing the whole pipeline neglects dynamic selection — a trivial query should invoke few or no subagents. Routing and partitioning are happening fine here, and refinement is a post-synthesis step, not the issue."
+  },
+  {
+    domain: "Domain 1 — Agentic Architecture",
+    q: "A synthesis subagent needs a figure that the search subagent already found. In a correct hub-and-spoke design, how does it obtain it?",
+    options: [
+      "The search subagent calls the synthesis subagent directly with the figure",
+      "Both subagents read and write a shared global memory store",
+      "The synthesis subagent automatically inherits the search subagent's context",
+      "The search subagent returns the figure to the coordinator, which includes it in the synthesis subagent's brief"
+    ],
+    correct: 3,
+    explanation: "Hub-and-spoke's defining rule: spokes connect only to the hub, never to each other. All cross-subagent information flows through the coordinator, which decides what to put in each brief. Any answer implying direct spoke-to-spoke contact or shared/inherited state is wrong."
+  },
+  {
+    domain: "Domain 1 — Agentic Architecture",
+    q: "Which task is the WORST fit for a multi-agent (coordinator + subagents) architecture?",
+    options: [
+      "A multi-step refactor where each edit depends on the result of the previous edit",
+      "Summarising 400 independent customer reviews",
+      "Researching six unrelated subtopics that together exceed one context window",
+      "Gathering data from eight different APIs in parallel"
+    ],
+    correct: 0,
+    explanation: "Multi-agent pays off on parallelizable, breadth-first, context-exceeding work. A tightly-coupled refactor where every step depends on the last cannot be parallelised and shares one evolving state — a single agent is better and far cheaper. The other three are all independent and breadth-first."
+  },
+  {
+    domain: "Domain 1 — Agentic Architecture",
+    q: "A coordinator delegates 'summarise the Q3 financials' to a subagent, assuming it will just know the company and reporting period from the earlier conversation. The subagent returns a generic, wrong summary. Root cause?",
+    options: [
+      "The subagent's model is too small for the task",
+      "The coordinator should have spawned more subagents",
+      "The subagent started with isolated context and the brief did not carry the company and reporting period explicitly",
+      "Hub-and-spoke routing dropped the context in transit"
+    ],
+    correct: 2,
+    explanation: "The isolation principle: subagents start blank — no inherited history, no peer results, no memory. The brief must carry everything explicitly. A coordinator that assumes its subagents 'just know' the background gets useless results. Model size and routing are not the cause."
+  },
+  {
+    domain: "Domain 1 — Agentic Architecture",
+    q: "A report on 'renewable energy technologies' covers only solar. Every subagent reported success. Coordinator logs show the task was split into 'solar panels', 'photovoltaic cells', and 'solar farms'. Best fix?",
+    options: [
+      "Add a gap-detection step to the synthesis subagent",
+      "Rewrite the search subagent's queries to be more comprehensive",
+      "Increase the number of subagents from 3 to 6",
+      "Broaden the coordinator's decomposition to span wind, hydro, geothermal and the rest"
+    ],
+    correct: 3,
+    explanation: "Incomplete result but every subagent succeeded means the cause is upstream: the coordinator decomposed too narrowly (all three subtasks are solar). Fix the decomposition so it covers all relevant domains. Blaming a worker, rewriting queries, or adding more subagents all miss the real cause."
+  },
+  {
+    domain: "Domain 1 — Agentic Architecture",
+    q: "Your coordinator emits its three delegations one at a time, waiting for each subagent to return before sending the next. The three tasks are fully independent. What is the consequence and the fix?",
+    options: [
+      "Nothing is wrong; subagents always run sequentially",
+      "The subagents will start talking to each other; add a shared memory store",
+      "The subagents run sequentially and the job is slow; emit all three delegations in a single turn so they run in parallel",
+      "Context will overflow; reduce the number of subagents"
+    ],
+    correct: 2,
+    explanation: "Parallelism is not automatic. Emitting multiple delegations in one coordinator turn runs them in parallel; one-at-a-time runs them sequentially and forfeits the main benefit of multi-agent for independent work."
+  },
+  {
+    domain: "Domain 1 — Agentic Architecture",
+    q: "Multi-agent systems improve quality but at a cost. Which best describes the trade-off?",
+    options: [
+      "Slightly more tokens, and noticeably faster",
+      "Roughly an order of magnitude more tokens — justified only when the work is genuinely parallelizable",
+      "Fewer tokens overall, but higher latency",
+      "About the same tokens, with consistently better accuracy"
+    ],
+    correct: 1,
+    explanation: "Multi-agent orchestration spends far more tokens (about an order of magnitude more than a single chat) because several agents reason in parallel. That cost is only worth paying when the work is parallelizable, breadth-first, or too big for one context; for tightly-coupled or sequential tasks a single agent is better and cheaper. It is not faster (coordination adds overhead), does not use fewer tokens, and the gain comes from more parallel work, not free accuracy."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "In Claude Code you have several skills in .claude/skills. You delegate a task to a built-in Explore subagent and expect it to apply your accessibility-audit skill, but it doesn't. Why?",
+    options: [
+      "The skill was not listed in Explore's skills: frontmatter",
+      "Skills only load on demand and Explore did not request it",
+      "Built-in subagents cannot use skills at all",
+      "The skill file has a syntax error"
+    ],
+    correct: 2,
+    explanation: "Built-in subagents (Explore, Plan, etc.) cannot use skills under any circumstances — which is why 'list it in the frontmatter' would not help either. Only custom subagents can load skills, and only those explicitly listed."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "You want a delegated custom subagent to always follow your security-review skill. What is required?",
+    options: [
+      "Nothing — subagents inherit all skills loaded in the main session",
+      "List security-review in the custom subagent's skills: frontmatter; it loads at the subagent's startup",
+      "Mention the skill in the brief and the subagent will fetch it on demand",
+      "Use a built-in subagent and pass the skill as a tool"
+    ],
+    correct: 1,
+    explanation: "Custom subagents get only the skills explicitly listed in their skills: field, and those load when the subagent starts (not on demand like the main thread, and never auto-inherited from the session). Built-in subagents can't use skills at all."
+  },
+  {
+    domain: "Domain 1 — Agentic Architecture",
+    q: "A teammate calls your agent 'a coordinator'. In one trace it received a simple, self-contained task and answered it directly without spawning anyone. Which statement is most accurate?",
+    options: [
+      "This is a bug — a coordinator must always delegate",
+      "The agent failed at partitioning scope",
+      "'Coordinator' is a role an agent plays only when it delegates; here it correctly acted as a single agent",
+      "The agent should have spawned at least one subagent for observability"
+    ],
+    correct: 2,
+    explanation: "Everything is the same building block — an agent. 'Coordinator' and 'subagent' are roles, not types. Answering a small self-contained task directly is correct and avoids the ~15x token cost of needless delegation."
+  },
+  {
+    domain: "Domain 5 — Context Management",
+    q: "Why does a subagent 'start blank'? Pick the most precise explanation.",
+    options: [
+      "The platform deliberately wipes the subagent's tools and system prompt",
+      "Subagents run on a smaller model that has no memory",
+      "The coordinator forgot to pass the history",
+      "The Messages API is stateless, so a subagent is given a fresh message array — its own config plus the brief — not a copy of the parent's transcript"
+    ],
+    correct: 3,
+    explanation: "'Blank' means blank conversation, not blank configuration. The API is stateless: each call carries its own message list. A subagent gets a fresh array seeded with its own system prompt and tools plus the brief — it inherits no parent transcript. Its tools and system prompt are intact, so 'wiped config' is wrong."
+  },
+  {
+    domain: "Domain 1 — Agentic Architecture",
+    q: "A coordinator finishes synthesis and notices the report is missing a required section. Per the coordinator's four jobs, the correct next action is to:",
+    options: [
+      "Return the incomplete report and flag the gap to the user",
+      "Re-delegate a targeted query for the missing section, then synthesise again",
+      "Restart the entire pipeline from scratch",
+      "Merge another subagent's unrelated results to fill the space"
+    ],
+    correct: 1,
+    explanation: "Iterative refinement: after synthesis the coordinator checks for gaps and, if it finds one, re-delegates a targeted query and synthesises again. Returning incomplete work, restarting wholesale, or padding with unrelated results all fail the refinement responsibility."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "You wrote a skill. It passes the validator, but Claude never uses it when you ask 'why is this slow?'. What is the most likely fix?",
+    options: [
+      "Improve the description — add trigger phrases that match how you actually phrase requests",
+      "Run chmod +x on the skill's scripts",
+      "Move SKILL.md to the skills root directory",
+      "Rename the skill to avoid an enterprise conflict"
+    ],
+    correct: 0,
+    explanation: "Claude decides whether to use a skill by semantically matching your request against its description. If a real request doesn't overlap the description's wording, it won't trigger — so add the phrases users actually say ('why is this slow?', 'make this faster'). chmod, file location, and naming are loading/runtime/priority issues, not triggering."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "Your skill doesn't appear when you ask Claude 'what skills are available?'. Which structural condition must be true for it to load?",
+    options: [
+      "The description contains enough trigger phrases",
+      "The skill has no name clash with an enterprise skill",
+      "SKILL.md sits inside a named directory and is named exactly SKILL.md",
+      "The skill's scripts have execute permission"
+    ],
+    correct: 2,
+    explanation: "Loading requires the file to live inside a named skill directory (not at the skills root) and to be named exactly SKILL.md — capital SKILL, lowercase md. Trigger phrases affect triggering, name clashes affect priority, and chmod affects runtime — none of those make it load."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "Claude keeps invoking the wrong one of two similar-sounding skills. Best fix?",
+    options: [
+      "Run claude --debug",
+      "Make the two descriptions more distinct from each other",
+      "Run chmod +x on both skills",
+      "Move both SKILL.md files to the skills root"
+    ],
+    correct: 1,
+    explanation: "When Claude confuses two skills, their descriptions overlap too much. Making each description specific and distinct both helps Claude pick the right one and prevents conflicts with similar-sounding skills."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "Your personal 'code-review' skill is being ignored. Your company also ships an enterprise 'code-review' skill. What's happening, and the easier fix?",
+    options: [
+      "The personal skill should win — no action needed",
+      "They merge into one skill — nothing to fix",
+      "The enterprise skill wins on priority — rename your personal skill to something more distinct",
+      "The plugin cache is stale — clear it and reinstall"
+    ],
+    correct: 2,
+    explanation: "On a name clash the higher-priority skill (enterprise) wins over a personal one. The usual quick fix is to rename your personal skill to something distinct; the alternative is to talk to your admin about the enterprise skill."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "A skill loads correctly but fails partway through because a script it calls returns 'permission denied'. Fix?",
+    options: [
+      "Add more trigger phrases to the description",
+      "Move SKILL.md into a named directory",
+      "Switch to a built-in subagent",
+      "Run chmod +x on the script"
+    ],
+    correct: 3,
+    explanation: "A 'permission denied' at execution time is a runtime error: the script needs execute permission, so run chmod +x on it. The other options address triggering or loading, or are unrelated."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "Your skill works on macOS but a Windows teammate hits path errors. Best practice for paths inside a skill?",
+    options: [
+      "Use backslashes on Windows and forward slashes on macOS",
+      "Use forward slashes everywhere, even on Windows",
+      "Hard-code absolute paths for each operating system",
+      "Move the skill to the skills root"
+    ],
+    correct: 1,
+    explanation: "Use forward slashes everywhere — they work cross-platform, including on Windows. Mixing separators or hard-coding OS-specific absolute paths is exactly what causes these runtime path failures."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "A skill is misbehaving. Per the systematic troubleshooting approach, what should you do FIRST, before deeper debugging?",
+    options: [
+      "Rewrite the description",
+      "Run chmod +x on its scripts",
+      "Reinstall Claude Code",
+      "Run the skills validator to catch structural problems first"
+    ],
+    correct: 3,
+    explanation: "Start with the skills validator — it catches structural problems up front, before you sink time into debugging triggering, runtime, or priority issues."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "You installed a plugin but its skills don't appear in Claude Code. First thing to try?",
+    options: [
+      "Run chmod +x on the plugin's scripts",
+      "Add trigger phrases to your own skills",
+      "Clear the cache, restart Claude Code, and reinstall the plugin",
+      "Rename your personal skills"
+    ],
+    correct: 2,
+    explanation: "For missing plugin skills, first clear the cache, restart Claude Code, and reinstall. If they still don't appear, the plugin structure may be wrong — that's when the validator earns its keep."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "Which command helps you see skill loading errors so you can find why a skill isn't loading?",
+    options: [
+      "claude --skills",
+      "claude --debug",
+      "claude --validate",
+      "claude --reload"
+    ],
+    correct: 1,
+    explanation: "Run claude --debug to surface loading errors — look for messages mentioning your skill name, which often points straight at the problem. (The separate skills validator checks structure.)"
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "Your CLAUDE.md says \"always run the test suite before committing,\" but developers keep committing broken code anyway. What most reliably enforces this?",
+    options: [
+      "Rewrite the CLAUDE.md instruction in stronger, more explicit language",
+      "Add the rule to the system prompt as well as CLAUDE.md so it appears twice",
+      "Add a PreToolUse(Bash) hook that intercepts git commit, runs the tests, and exits 2 if they fail",
+      "Ask Claude to remember the rule using the # memory shortcut"
+    ],
+    correct: 2,
+    explanation: "This is the exam's golden rule: programmatic enforcement > prompt-based guidance. CLAUDE.md and system-prompt instructions are probabilistic — Claude may follow them or not, which is exactly why the rule is already being skipped. A PreToolUse hook is deterministic: it intercepts the git commit before it runs, executes the tests, and a non-zero exit (code 2) blocks the commit. Restating the instruction more forcefully (A, B) or adding a memory (D) does not change that it remains advisory."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "You want to guarantee Claude can never read your .env file. Which approach is structurally reliable?",
+    options: [
+      "A PostToolUse hook matching the read and grep tools that errors if the path contains .env",
+      "A PreToolUse hook matching read|grep that exits 2 when tool_input path contains .env",
+      "A CLAUDE.md line instructing Claude never to read .env files",
+      "Adding .env to .gitignore so it is excluded from the repository"
+    ],
+    correct: 1,
+    explanation: "A PreToolUse hook runs before the tool executes and can block it (exit code 2), so the read never happens. A PostToolUse hook (A) runs after the tool completes and cannot block — the file contents would already have been read and returned, defeating the purpose. A CLAUDE.md instruction (C) is probabilistic, not enforced. .gitignore (D) only controls version control, not what Claude can read on disk."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "A PreToolUse hook decides to block a tool call. How does it both stop the call AND tell Claude why?",
+    options: [
+      "Exit with code 0 and print the reason to stdout",
+      "Exit with code 1 and print the reason to stdout",
+      "Exit with code 2 and write the reason to stderr",
+      "Return a JSON object { \"block\": true, \"message\": \"...\" } on stdout"
+    ],
+    correct: 2,
+    explanation: "In a PreToolUse hook, exit code 0 allows the call and exit code 2 blocks it. When a hook blocks with exit 2, whatever it writes to stderr is passed back to Claude as feedback — so Claude understands why the action was prevented and can adjust. Exit 0 (A) would allow the call. Exit 1 (B) is a generic error and does not carry the block-and-feedback semantics. The block signal is the exit code, not a JSON payload on stdout (D)."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "You are writing a hook script. How does it learn which tool Claude is about to call and with what arguments?",
+    options: [
+      "It reads a JSON object from stdin containing tool_name and the tool input parameters",
+      "It reads command-line arguments passed by Claude Code",
+      "It queries the Claude API for the pending tool call",
+      "It parses the CLAUDE.md file to infer the current action"
+    ],
+    correct: 0,
+    explanation: "Claude Code passes the hook a JSON object on stdin describing the tool call — including the tool_name (e.g., \"read\", \"grep\") and the tool input (e.g., the file path). The script parses that JSON to decide whether to allow or block. It is not passed as CLI args (B), the hook does not call the API (C), and CLAUDE.md is unrelated to the live tool call (D)."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "You want a hook that runs `tsc --no-emit` after Claude edits a TypeScript file, so type errors get fed back for it to fix. Which hook type, and why?",
+    options: [
+      "PreToolUse — so the type check runs before the edit is applied",
+      "PostToolUse — the edit must happen first, then the check feeds errors back to Claude",
+      "PreToolUse — because only pre-hooks can send feedback to Claude",
+      "A pre-commit hook — type checking only matters at commit time"
+    ],
+    correct: 1,
+    explanation: "Type checking must run against the edited file, so the edit has to happen first — that is a PostToolUse hook. It runs tsc --no-emit after the write and feeds any errors back to Claude, which then fixes the call sites. A PreToolUse hook (A, C) runs before the edit, so there would be nothing new to check. Both pre- and post-hooks can return feedback (so C's reasoning is wrong); only pre-hooks can *block*. Deferring to commit time (D) misses errors during the editing loop."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "You integrate the Claude Code SDK into a CI script to auto-fix lint errors. It reads files fine but its edits never persist. What is the most likely cause?",
+    options: [
+      "The API key lacks write scope and must be upgraded",
+      "The SDK defaults to read-only; write tools like \"edit\" must be enabled via allowedTools",
+      "CI environments strip file-write permissions by default",
+      "The SDK requires the --print flag before it can modify files"
+    ],
+    correct: 1,
+    explanation: "The Claude Code SDK defaults to read-only permissions (file reads, directory listing, grep). Write operations must be explicitly enabled — e.g., adding \"edit\" to options.allowedTools or configuring it in settings. API keys (A) do not have per-tool file scopes. CI does not strip write perms by default (C). --print (D) controls non-interactive output mode, not write capability."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "You run Claude Code inside a GitHub Action, but the job hangs indefinitely instead of completing. What is the fix?",
+    options: [
+      "Increase the job timeout so it has more time to finish",
+      "Run Claude Code with the -p / --print flag for non-interactive (headless) mode",
+      "Add an --auto-approve flag to skip all permission prompts",
+      "Switch the runner to a larger machine type"
+    ],
+    correct: 1,
+    explanation: "By default Claude Code is interactive and will wait for input — in a pipeline with no TTY, that looks like a hang. The -p / --print flag runs it in non-interactive headless mode, required for CI/CD. A longer timeout (A) does not resolve a wait-for-input hang. There is no generic --auto-approve that fixes this (C), and machine size (D) is irrelevant to an input-wait."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "After a long debugging session Claude has built up useful knowledge of the current task, but the conversation is cluttered with resolved back-and-forth. You want to keep the learned context while clearing the clutter. Which command?",
+    options: [
+      "/clear — start a fresh conversation",
+      "/compact — summarise history while preserving task knowledge",
+      "Double-Escape — rewind to the first message",
+      "/init — regenerate the project context file"
+    ],
+    correct: 1,
+    explanation: "/compact summarises the conversation history while preserving Claude's learned knowledge about the current task — exactly the goal here. /clear (A) deletes the entire history, losing the learned context, and is meant for switching to an unrelated task. Double-Escape (C) rewinds to an earlier point but is not a summarisation tool. /init (D) generates a CLAUDE.md from the codebase and is unrelated to conversation state."
+  },
+  {
+    domain: "Domain 2 — Tool Design",
+    q: "You add an MCP server that needs an API token to authenticate. What is the correct way to supply the secret?",
+    options: [
+      "Hardcode the token in the MCP server config and commit it with the project",
+      "Reference the token via an environment variable in the MCP config rather than hardcoding it",
+      "Paste the token into the settings.local.json allow array",
+      "Include the token in the CLAUDE.md so Claude can pass it when needed"
+    ],
+    correct: 1,
+    explanation: "Secrets belong in environment variables referenced by the MCP config, never hardcoded — this keeps them out of version control and out of the model's context. Hardcoding and committing (A) leaks the secret. The settings.local.json allow array (C) is for auto-approving tool use, not storing secrets. Putting a token in CLAUDE.md (D) exposes it in every request's context and in source control."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "In an automated workflow, Claude pauses to ask for approval every time it calls a Playwright MCP tool. How do you let those specific tools run without prompting?",
+    options: [
+      "Disable all hooks so nothing can intercept the tool calls",
+      "Add the server's tools (MCP__<servername>) to the allow array in settings.local.json",
+      "Launch Claude Code with permissions fully disabled for the whole session",
+      "Move the Playwright config into the project-level CLAUDE.md"
+    ],
+    correct: 1,
+    explanation: "Adding the MCP server's tool identifiers (MCP__<servername>) to the allow array in settings.local.json auto-approves just those tools — scoped, least-privilege automation. Disabling hooks (A) is unrelated to permission prompts. Globally disabling permissions (C) removes all safety, far beyond what is needed. CLAUDE.md (D) provides context, not permission grants."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "You are about to start work on a large, unfamiliar repository and want project architecture and key files available as context in every request. What is the right first step?",
+    options: [
+      "Manually @-mention every relevant file in each prompt as you go",
+      "Run /init to analyse the codebase and generate a CLAUDE.md included in every request",
+      "Paste the directory tree into the system prompt",
+      "Increase the context window so the whole repo fits"
+    ],
+    correct: 1,
+    explanation: "/init analyses the codebase and creates a CLAUDE.md (project summary, architecture, key files) that is automatically included in every request — persistent project context with one step. @-mentioning files (A) is for targeted, per-prompt context, not persistent project grounding. Pasting the tree (C) is manual and incomplete. A bigger context window (D) does not summarise or persist project structure and risks diluting attention with irrelevant detail."
+  },
+  {
+    domain: "Domain 3 — Claude Code",
+    q: "Two tasks: (1) a subtle concurrency bug isolated to one function, and (2) a refactor that spans 30 files across the codebase. Which Claude Code mode best fits each?",
+    options: [
+      "Thinking Mode for both — both are complex",
+      "Plan Mode for both — both touch code",
+      "Thinking Mode for the concurrency bug (depth); Plan Mode for the refactor (breadth)",
+      "Plan Mode for the concurrency bug; Thinking Mode for the refactor"
+    ],
+    correct: 2,
+    explanation: "Thinking Mode gives an extended reasoning budget — best for depth, like untangling tricky logic in a single function. Plan Mode makes Claude research many files and produce a detailed plan before acting — best for breadth, like a multi-file refactor. Matching them the other way around (D) wastes each mode's strength, and applying one mode to both (A, B) ignores the depth-vs-breadth distinction. The two can also be combined for tasks that are both deep and broad."
+  }
+];
+
+let current = 0;
+let showResults = false;
+// answers[position] = chosen option index for that position in the shuffled order (undefined = unanswered)
+let answers = [];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Shuffle question order on load
+const order = shuffle(questions.map((_, i) => i));
+
+function render() {
+  if (showResults) { renderNav(); updateProgress(); renderScore(); return; }
+  updateProgress();
+  renderNav();
+
+  const q = questions[order[current]];
+  const chosen = answers[current];
+  const answered = chosen !== undefined;
+  const isLast = current === questions.length - 1;
+  const card = document.getElementById('card');
+
+  card.innerHTML = `
+    <div class="domain-tag">${q.domain}</div>
+    <p class="question-text">${q.q}</p>
+    <div class="options" id="options">
+      ${q.options.map((opt, i) => `
+        <button class="option" onclick="answer(${i})" id="opt-${i}" ${answered ? 'disabled' : ''}>
+          <span class="letter">${'ABCD'[i]}</span>
+          <span class="text">${opt}</span>
+        </button>
+      `).join('')}
+    </div>
+    <div class="explanation" id="explanation"></div>
+    <div class="actions" id="actions"></div>
+    <div class="nav">
+      <button class="btn-nav" onclick="prev()" ${current === 0 ? 'disabled' : ''}>← Previous</button>
+      <button class="btn-nav primary" onclick="next()">${isLast ? 'See Results' : 'Next →'}</button>
+    </div>
+  `;
+
+  if (answered) revealAnswer(chosen);
+}
+
+function revealAnswer(chosen) {
+  const q = questions[order[current]];
+  const buttons = document.querySelectorAll('.option');
+  const explanation = document.getElementById('explanation');
+  const isCorrect = chosen === q.correct;
+
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    btn.classList.remove('correct', 'wrong', 'dimmed');
+    if (i === q.correct) btn.classList.add('correct');
+    else if (i === chosen && !isCorrect) btn.classList.add('wrong');
+    else btn.classList.add('dimmed');
+  });
+
+  explanation.style.display = 'block';
+  explanation.classList.remove('correct-bg', 'wrong-bg');
+  explanation.classList.add(isCorrect ? 'correct-bg' : 'wrong-bg');
+  explanation.innerHTML = `<strong>${isCorrect ? '✓ Correct' : '✗ Incorrect — correct answer: ' + 'ABCD'[q.correct]}</strong>${q.explanation}`;
+}
+
+function answer(chosen) {
+  if (answers[current] !== undefined) return; // locked once answered
+  answers[current] = chosen;
+  revealAnswer(chosen);
+  renderNav();
+}
+
+function next() {
+  if (current === questions.length - 1) { showResults = true; render(); return; }
+  current++;
+  render();
+}
+
+function prev() {
+  if (showResults) { showResults = false; current = questions.length - 1; render(); return; }
+  if (current > 0) { current--; render(); }
+}
+
+function goTo(i) {
+  showResults = false;
+  current = i;
+  render();
+}
+
+function toggleNav() {
+  const qnav = document.getElementById('qnav');
+  const toggle = document.getElementById('qnav-toggle');
+  const open = qnav.hasAttribute('hidden');
+  if (open) qnav.removeAttribute('hidden'); else qnav.setAttribute('hidden', '');
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.textContent = open ? 'Hide' : 'All questions';
+}
+
+function renderNav() {
+  const qnav = document.getElementById('qnav');
+  qnav.innerHTML = order.map((_, i) => {
+    const q = questions[order[i]];
+    const chosen = answers[i];
+    let cls = 'qnav-dot';
+    if (!showResults && i === current) cls += ' current';
+    else if (chosen !== undefined) cls += chosen === q.correct ? ' answered-correct' : ' answered-wrong';
+    return `<button class="${cls}" onclick="goTo(${i})">${i + 1}</button>`;
+  }).join('');
+}
+
+function updateProgress() {
+  const answeredCount = answers.filter(a => a !== undefined).length;
+  const pct = showResults ? 100 : (answeredCount / questions.length) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent =
+    showResults ? 'Done' : `${current + 1} / ${questions.length}`;
+}
+
+function renderScore() {
+  let score = 0;
+  const missed = [];
+  order.forEach((_, i) => {
+    const q = questions[order[i]];
+    const chosen = answers[i];
+    if (chosen === q.correct) score++;
+    else missed.push({ n: i + 1, q: q.q, correct: 'ABCD'[q.correct] + ') ' + q.options[q.correct], unanswered: chosen === undefined });
+  });
+
+  const pct = Math.round((score / questions.length) * 100);
+  const pass = pct >= 72;
+
+  const card = document.getElementById('card');
+
+  const missedHtml = missed.length > 0 ? `
+    <div class="missed-list">
+      <h3>Review these</h3>
+      ${missed.map(m => `
+        <div class="missed-item">Q${m.n}: ${m.q.substring(0, 80)}${m.q.length > 80 ? '…' : ''}${m.unanswered ? ' <em>(unanswered)</em>' : ''}<br>
+        <span>Correct: ${m.correct}</span></div>
+      `).join('')}
+    </div>
+  ` : '<p style="color:#16a34a;margin-bottom:1.75rem;font-weight:500;">Perfect score — no questions to review.</p>';
+
+  card.innerHTML = `
+    <div class="score-screen">
+      <div class="score-circle ${pass ? 'pass' : 'fail'}">
+        <div class="score-number">${pct}%</div>
+        <div class="score-label">${score} / ${questions.length}</div>
+      </div>
+      <h2>${pass ? 'Above pass threshold' : 'Below pass threshold'}</h2>
+      <p>Exam pass mark is 72%. ${pass ? 'Good work — keep drilling the gaps.' : 'Review the missed questions and retry.'}</p>
+      ${missedHtml}
+      <div class="nav">
+        <button class="btn-nav" onclick="prev()">← Back to questions</button>
+        <button class="btn-restart" onclick="restart()">Restart Quiz</button>
+      </div>
+    </div>
+  `;
+}
+
+function restart() {
+  current = 0;
+  showResults = false;
+  answers = [];
+  order.splice(0, order.length, ...shuffle(questions.map((_, i) => i)));
+  render();
+}
+
+render();
+</script>
+</body>
+</html>

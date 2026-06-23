@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>S5 — Claude Code for Continuous Integration · Scenario Explorer</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --indigo: #4f46e5;
+    --indigo-soft: #eef2ff;
+    --cyan: #06b6d4;
+    --cyan-dark: #0e7490;
+    --cyan-soft: #ecfeff;
+    --green: #22c55e;
+    --green-soft: #f0fdf4;
+    --amber: #f59e0b;
+    --amber-soft: #fffbeb;
+    --red: #ef4444;
+    --red-soft: #fef2f2;
+    --ink: #111827;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f0f2f5;
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .shell { width: 100%; max-width: 920px; margin: 0 auto; }
+
+  header.page { margin-bottom: 1.25rem; }
+  header.page .eyebrow {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--cyan-dark);
+  }
+  header.page h1 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; margin-top: 0.2rem; }
+  header.page p.sub { font-size: 0.85rem; color: var(--muted); margin-top: 0.35rem; }
+
+  .context {
+    font-size: 0.85rem; line-height: 1.6; color: #4b5563;
+    background: #fff; border-left: 3px solid var(--cyan); border-radius: 8px;
+    padding: 0.85rem 1rem; margin: 1rem 0 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .context strong { color: var(--cyan-dark); }
+  .context .target { color: var(--indigo); font-weight: 600; }
+
+  /* Tabs */
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+  .tab {
+    font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    padding: 0.5rem 0.9rem; border-radius: 99px; border: 2px solid var(--line);
+    background: #fff; color: var(--muted); transition: all 0.15s;
+  }
+  .tab:hover { border-color: #a5b4fc; }
+  .tab.active { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+
+  .panel { display: none; animation: fade 0.25s ease; }
+  .panel.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .card {
+    background: #fff; border-radius: 12px; padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+    margin-bottom: 1rem;
+  }
+  .card h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .card h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 6px; background: var(--indigo-soft);
+    color: var(--indigo); font-size: 0.75rem; margin-right: 0.5rem;
+  }
+  .card p.lead { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+
+  /* ===== MAP ===== */
+  .loop-diagram { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .node {
+    border: 2px solid var(--line); border-radius: 10px; background: #fff;
+    padding: 0.65rem 1rem; font-size: 0.82rem; font-weight: 600; text-align: center;
+    width: 100%; max-width: 460px;
+  }
+  .node .meta { font-size: 0.72rem; font-weight: 500; color: var(--muted); margin-top: 0.15rem; }
+  .node.model { border-color: var(--indigo); background: var(--indigo-soft); color: var(--indigo); }
+  .node.decision { border-color: var(--amber); background: var(--amber-soft); color: #b45309; }
+  .arrow { color: var(--muted); font-size: 1rem; padding: 0.35rem 0; }
+  .branch { display: flex; gap: 0.75rem; width: 100%; max-width: 520px; }
+  .branch .node { font-size: 0.78rem; }
+  .node.term { border-color: var(--green); background: var(--green-soft); color: #15803d; }
+  .node.bad { border-color: var(--red); background: var(--red-soft); color: #b91c1c; }
+  .loopback { font-size: 0.72rem; color: var(--cyan-dark); font-style: italic; margin-top: 0.4rem; }
+
+  /* ===== FLAGS (reuses tool styles) ===== */
+  .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+  .tool {
+    border: 2px solid var(--line); border-radius: 10px; padding: 0.9rem; cursor: pointer;
+    transition: all 0.15s; background: #fff; text-align: left; font: inherit;
+  }
+  .tool:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+  .tool .tname { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.82rem; font-weight: 700; }
+  .tool .trole { font-size: 0.74rem; color: var(--muted); margin-top: 0.25rem; }
+  .tool .risk {
+    display: inline-block; font-size: 0.62rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; padding: 0.12rem 0.45rem; border-radius: 99px; margin-top: 0.5rem;
+  }
+  .risk.read { background: var(--cyan-soft); color: var(--cyan-dark); }
+  .risk.crit { background: var(--red-soft); color: #b91c1c; }
+  .risk.ctx { background: var(--amber-soft); color: #b45309; }
+  .tool.read.active { border-color: var(--cyan); }
+  .tool.crit.active { border-color: var(--red); }
+  .tool.ctx.active { border-color: var(--amber); }
+
+  .tool-detail {
+    margin-top: 1rem; padding: 1rem 1.1rem; border-radius: 10px; background: #f9fafb;
+    border: 1px solid var(--line); font-size: 0.84rem; line-height: 1.6; display: none;
+  }
+  .tool-detail.show { display: block; }
+  .tool-detail h3 { font-size: 0.9rem; margin-bottom: 0.5rem; font-family: ui-monospace, monospace; }
+  .tool-detail .kv { margin: 0.35rem 0; }
+  .tool-detail .kv b { color: var(--ink); }
+  .tool-detail .cite { font-size: 0.74rem; color: var(--muted); margin-top: 0.6rem; font-style: italic; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.82em; background: #f3f4f6; padding: 0.08rem 0.32rem; border-radius: 4px; }
+
+  /* ===== TENSION ===== */
+  .scale-wrap { margin: 1.25rem 0; }
+  .scale-labels { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .scale-labels .left { color: var(--red); }
+  .scale-labels .right { color: var(--cyan-dark); }
+  .scale {
+    height: 12px; border-radius: 99px; position: relative;
+    background: linear-gradient(90deg, var(--red) 0%, var(--green) 50%, var(--cyan) 100%);
+  }
+  .scale .marker {
+    position: absolute; top: 50%; width: 22px; height: 22px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--ink); transform: translate(-50%, -50%);
+    left: 50%; transition: left 0.4s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .scale-caption { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 0.6rem; min-height: 2.4em; }
+  .tension-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 0.5rem; }
+  .tension-btns button {
+    font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    border: 2px solid var(--line); border-radius: 8px; background: #fff; padding: 0.45rem 0.8rem;
+  }
+  .tension-btns button:hover { border-color: #a5b4fc; }
+  .tension-btns button.on { border-color: var(--indigo); background: var(--indigo-soft); color: var(--indigo); }
+
+  /* ===== REPORT/SKIP GAME ===== */
+  .req-card {
+    border: 1px solid var(--line); border-radius: 10px; padding: 1rem; margin-bottom: 0.9rem;
+    background: #f9fafb;
+  }
+  .req-text { font-size: 0.88rem; line-height: 1.55; margin-bottom: 0.75rem; }
+  .req-text .mood {
+    display: inline-block; font-size: 0.62rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; padding: 0.1rem 0.45rem; border-radius: 99px; margin-right: 0.4rem;
+    vertical-align: middle;
+  }
+  .mood.bug { background: var(--red-soft); color: #b91c1c; }
+  .mood.style { background: var(--cyan-soft); color: var(--cyan-dark); }
+  .finding-code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.76rem; line-height: 1.5;
+    background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 0.7rem 0.85rem; margin: 0.5rem 0 0.75rem;
+    white-space: pre-wrap; overflow-x: auto;
+  }
+  .choices { display: flex; gap: 0.5rem; }
+  .choices button {
+    flex: 1; font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    border: 2px solid var(--line); border-radius: 8px; background: #fff; padding: 0.55rem;
+    transition: all 0.15s;
+  }
+  .choices button:hover:not(:disabled) { border-color: #a5b4fc; }
+  .choices button.report.picked { border-color: var(--red); background: var(--red-soft); color: #b91c1c; }
+  .choices button.skip.picked { border-color: var(--cyan); background: var(--cyan-soft); color: var(--cyan-dark); }
+  .choices button:disabled { cursor: default; }
+  .verdict { margin-top: 0.75rem; padding: 0.75rem 0.9rem; border-radius: 8px; font-size: 0.82rem; line-height: 1.55; display: none; }
+  .verdict.show { display: block; }
+  .verdict.right { background: var(--green-soft); border: 1px solid #bbf7d0; }
+  .verdict.wrong { background: var(--red-soft); border: 1px solid #fecaca; }
+  .verdict b { display: block; margin-bottom: 0.2rem; }
+
+  /* ===== PATTERNS ===== */
+  .rail { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; }
+  .rail-row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+  .rail-node {
+    border: 2px solid var(--line); border-radius: 8px; padding: 0.55rem 0.85rem;
+    font-size: 0.78rem; font-weight: 600; font-family: ui-monospace, monospace; background: #fff;
+  }
+  .rail-node.gate { border-color: var(--red); background: var(--red-soft); color: #b91c1c; font-family: inherit; }
+  .rail-node.ok { border-color: var(--green); background: var(--green-soft); color: #15803d; }
+  .rail-arrow { color: var(--muted); }
+  .rail-note { font-size: 0.78rem; color: var(--muted); }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+  .pill {
+    font-size: 0.74rem; font-weight: 600; padding: 0.3rem 0.7rem; border-radius: 99px;
+    border: 1px solid var(--line); background: #fff;
+  }
+  .pill.det { border-color: var(--green); color: #15803d; background: var(--green-soft); }
+  .pill.prob { border-color: var(--red); color: #b91c1c; background: var(--red-soft); }
+
+  .callout {
+    margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.82rem; line-height: 1.6;
+    background: var(--indigo-soft); border-left: 3px solid var(--indigo); color: #3730a3;
+  }
+  .callout b { color: var(--indigo); }
+
+  table.split { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.82rem; }
+  table.split th, table.split td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.split th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  table.split td code { font-size: 0.78rem; }
+
+  /* ===== ARCHITECTURE ===== */
+  .arch { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .arch-box {
+    border: 2px solid var(--line); border-radius: 10px; background: #fff; padding: 0.7rem 0.9rem;
+    text-align: center; transition: all 0.3s; position: relative; width: 100%;
+  }
+  .arch-box .bx-title { font-size: 0.82rem; font-weight: 700; }
+  .arch-box .bx-sub { font-size: 0.7rem; color: var(--muted); margin-top: 0.12rem; }
+  .arch-box.dim { opacity: 0.28; }
+  .arch-box.hot { border-color: var(--indigo); box-shadow: 0 0 0 4px rgba(79,70,229,0.15); transform: scale(1.015); }
+  .arch-box.hot.danger { border-color: var(--red); box-shadow: 0 0 0 4px rgba(239,68,68,0.18); }
+  .arch-box.hot.ok { border-color: var(--green); box-shadow: 0 0 0 4px rgba(34,197,94,0.18); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: center; margin-top: 0.5rem; }
+  .chip-mini {
+    font-size: 0.66rem; font-weight: 600; padding: 0.2rem 0.5rem; border-radius: 6px;
+    background: #f3f4f6; color: #4b5563; border: 1px solid var(--line);
+    font-family: ui-monospace, monospace;
+  }
+
+  .arch-row { display: flex; gap: 0.75rem; width: 100%; align-items: stretch; }
+  .arch-row > .arch-box { flex: 1; }
+
+  .conn { display: flex; flex-direction: column; align-items: center; padding: 0.3rem 0; position: relative; }
+  .conn .lbl {
+    font-size: 0.66rem; color: var(--cyan-dark); background: var(--cyan-soft);
+    border: 1px solid #a5f3fc; border-radius: 99px; padding: 0.12rem 0.55rem; white-space: nowrap;
+    max-width: 90vw; transition: all 0.3s;
+  }
+  .conn .bar { width: 2px; height: 10px; background: var(--line); }
+  .conn.bi .lbl::before { content: "⇅ "; }
+  .conn.down .lbl::after { content: " ↓"; }
+  .conn.dim { opacity: 0.25; }
+  .conn.hot .lbl { background: var(--indigo-soft); border-color: #a5b4fc; color: var(--indigo); font-weight: 700; }
+
+  .arch-box.ci { border-color: var(--indigo); background: var(--indigo-soft); }
+  .arch-box.cli { border-color: #c4b5fd; background: #f5f3ff; }
+  .arch-box.api { border-color: var(--cyan); background: var(--cyan-soft); }
+  .arch-box.host { background: #f9fafb; }
+  .arch-box.batch { border-color: var(--amber); background: var(--amber-soft); }
+
+  .arch-box[data-own]::after {
+    position: absolute; top: -8px; right: 8px;
+    font-size: 0.56rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
+    padding: 0.06rem 0.4rem; border-radius: 99px; border: 1px solid;
+  }
+  .arch-box[data-own="you"]::after { content: "Your pipeline"; background: var(--green-soft); color: #15803d; border-color: #bbf7d0; }
+  .arch-box[data-own="ext"]::after { content: "External"; background: #f3f4f6; color: var(--muted); border-color: var(--line); }
+  .arch-box[data-own="user"]::after { content: "Developer"; background: var(--cyan-soft); color: var(--cyan-dark); border-color: #a5f3fc; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .legend .lg { font-size: 0.7rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 99px; border: 1px solid; }
+  .legend .lg.you { background: var(--green-soft); color: #15803d; border-color: #bbf7d0; }
+  .legend .lg.ext { background: #f3f4f6; color: var(--muted); border-color: var(--line); }
+  .legend .lg.user { background: var(--cyan-soft); color: var(--cyan-dark); border-color: #a5f3fc; }
+
+  .side-row { display: flex; gap: 0.75rem; width: 100%; align-items: center; }
+  .side-row .arch-box { flex: 1; }
+  .side-link {
+    flex: 0 0 auto; font-size: 0.62rem; color: var(--muted); text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 92px;
+  }
+  .side-link .ar { font-size: 1rem; color: #a5b4fc; }
+  .side-link.hot { color: var(--indigo); font-weight: 700; }
+  .side-link.hot .ar { color: var(--indigo); }
+
+  .trace-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .trace-controls button {
+    font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    border: 2px solid var(--line); border-radius: 8px; background: #fff; padding: 0.5rem 0.8rem;
+  }
+  .trace-controls button:hover { border-color: #a5b4fc; }
+  .trace-controls button.on { border-color: var(--indigo); background: var(--indigo-soft); color: var(--indigo); }
+  .trace-narration {
+    margin-bottom: 1rem; padding: 0.8rem 1rem; border-radius: 8px; font-size: 0.84rem; line-height: 1.55;
+    background: #f9fafb; border: 1px solid var(--line); min-height: 3.4em; display: flex; flex-direction: column; gap: 0.4rem;
+  }
+  .trace-narration .step-no { font-size: 0.68rem; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: 0.05em; }
+  .trace-step-row { display: flex; gap: 0.5rem; align-items: center; }
+  .trace-step-row button {
+    font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer; border: 2px solid var(--line);
+    border-radius: 8px; background: #fff; padding: 0.4rem 0.75rem;
+  }
+  .trace-step-row button:disabled { opacity: 0.4; cursor: default; }
+  .trace-step-row .counter { font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* ===== DATA FLOW ===== */
+  .flow { display: flex; flex-direction: column; align-items: stretch; }
+  .packet { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 0.85rem 1rem; }
+  .packet-hop { font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 0.1rem; }
+  .packet-hop .from { color: var(--indigo); }
+  .packet-hop .to { color: var(--cyan-dark); }
+  .packet-hop .ar { color: var(--muted); margin: 0 0.45rem; }
+  .packet-hop .wire { margin-left: auto; font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: #f3f4f6; border: 1px solid var(--line); border-radius: 99px; padding: 0.1rem 0.5rem; }
+  .packet-what { font-size: 0.78rem; color: var(--muted); margin: 0.35rem 0 0.55rem; line-height: 1.5; }
+  .packet-what b { color: var(--ink); }
+  .flow-arrow { text-align: center; color: #a5b4fc; padding: 0.25rem 0; font-size: 1.1rem; font-weight: 700; }
+
+  /* morph strip */
+  .flowmode { font: inherit; font-size: 0.76rem; font-weight: 600; cursor: pointer; border: 2px solid var(--line); border-radius: 8px; background: #fff; padding: 0.35rem 0.75rem; color: var(--muted); }
+  .flowmode:hover { border-color: #a5b4fc; }
+  .flowmode.on { border-color: var(--indigo); background: var(--indigo-soft); color: var(--indigo); }
+  .morph { display: flex; flex-direction: column; align-items: stretch; }
+  .stage {
+    display: flex; align-items: center; gap: 0.75rem; width: 100%; text-align: left; font: inherit;
+    cursor: pointer; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0.65rem 0.8rem;
+    transition: all 0.15s;
+  }
+  .stage:hover { border-color: #a5b4fc; }
+  .stage.open { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(79,70,229,0.1); }
+  .form {
+    flex: 0 0 auto; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.04em;
+    padding: 0.34rem 0.5rem; border-radius: 7px; min-width: 104px; text-align: center; border: 1px solid;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .form.diff { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+  .form.event { background: var(--amber-soft); color: #b45309; border-color: #fde68a; }
+  .form.prompt { background: var(--indigo-soft); color: var(--indigo); border-color: #c7d2fe; }
+  .form.req { background: var(--cyan-soft); color: var(--cyan-dark); border-color: #a5f3fc; }
+  .form.resp { background: #f5f3ff; color: #7c3aed; border-color: #ddd6fe; }
+  .form.std { background: var(--green-soft); color: #15803d; border-color: #bbf7d0; }
+  .form.rest { background: var(--red-soft); color: #b91c1c; border-color: #fecaca; }
+  .form.ui { background: #fff; color: var(--cyan-dark); border-color: var(--cyan); }
+  .form .ficon { display: block; font-size: 1.5rem; line-height: 1.05; margin-bottom: 0.15rem; font-family: -apple-system, sans-serif; }
+  .stage-loc .licon { margin-right: 0.3rem; }
+  .morph-step .verb .vicon { margin-right: 0.25rem; }
+  /* story-mode timeline strip in the banner */
+  .story-timeline { display: flex; align-items: center; flex-wrap: wrap; gap: 0.15rem; margin-top: 0.7rem; font-size: 0.78rem; }
+  .story-timeline .beat { font-size: 1.15rem; }
+  .story-timeline .seg { color: #a5b4fc; }
+  .story-timeline .cap { font-size: 0.66rem; font-weight: 700; color: var(--indigo); margin: 0 0.15rem; }
+  .stage-body { flex: 1; display: flex; flex-direction: column; gap: 0.12rem; min-width: 0; }
+  .stage-loc { font-size: 0.8rem; font-weight: 700; }
+  .stage-desc { font-size: 0.74rem; color: var(--muted); }
+  .stage-toggle { flex: 0 0 auto; font-size: 0.68rem; font-weight: 700; color: var(--indigo); white-space: nowrap; }
+  .stage-payload { display: none; padding: 0.1rem 0 0; }
+  .stage-payload.show { display: block; }
+  .morph-step { display: flex; flex-direction: column; align-items: center; gap: 0.18rem; padding: 0.2rem 0; }
+  .morph-step .vbar { width: 2px; height: 7px; background: var(--line); }
+  .morph-step .verb {
+    font-size: 0.66rem; font-weight: 700; color: var(--muted);
+    background: #f3f4f6; border: 1px solid var(--line); border-radius: 99px; padding: 0.12rem 0.6rem;
+    max-width: 90vw; text-align: center;
+  }
+
+  footer.page { font-size: 0.74rem; color: var(--muted); text-align: center; margin-top: 1.5rem; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="page">
+    <div class="eyebrow">CCA-F Mock Exam · Scenario S5</div>
+    <h1>Claude Code for Continuous Integration</h1>
+    <p class="sub">Claude Code Configuration · Prompt Engineering / Structured Output — orient yourself with the moving parts</p>
+  </header>
+
+  <div class="context">
+    You are integrating <strong>Claude Code into your CI/CD pipeline</strong>. It runs
+    <strong>automated code reviews</strong>, <strong>generates test cases</strong>, and posts
+    <strong>feedback on pull requests</strong> — with no human at the keyboard. Your job is to design prompts that give
+    <span class="target">actionable feedback while minimising false positives</span>, and to wire the CLI so it runs headless.
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="map">The Map</button>
+    <button class="tab" data-tab="flags">The CLI Flags</button>
+    <button class="tab" data-tab="tension">The Core Tension</button>
+    <button class="tab" data-tab="game">Report or Skip?</button>
+    <button class="tab" data-tab="testgen">Test Generation</button>
+    <button class="tab" data-tab="patterns">The Patterns</button>
+    <button class="tab" data-tab="arch">Full Architecture</button>
+    <button class="tab" data-tab="flow">Data Flow</button>
+  </div>
+
+  <!-- ===================== MAP ===================== -->
+  <div class="panel active" id="map">
+    <div class="card">
+      <h2>How Claude Code runs with no human present</h2>
+      <p class="lead">Interactively you'd type to Claude Code and answer its prompts. In CI there is nobody to answer. The pipeline must invoke it <b>headless</b>, get back <b>machine-parseable</b> output, and act on it automatically.</p>
+      <div class="loop-diagram">
+        <div class="node">Pull request opened / updated<div class="meta">a commit pushed to the branch fires the pipeline</div></div>
+        <div class="arrow">↓</div>
+        <div class="node decision">CI runs <code>claude -p "…"</code><div class="meta">the <code>-p</code> / <code>--print</code> flag = non-interactive mode</div></div>
+        <div class="arrow">↓</div>
+        <div class="branch">
+          <div class="node bad">no <code>-p</code><div class="meta">waits for input that never comes → job hangs ⛔</div></div>
+          <div class="node model">with <code>-p</code><div class="meta">prints result to stdout, exits cleanly</div></div>
+        </div>
+        <div class="arrow">↓</div>
+        <div class="node"><code>--output-format json --json-schema</code><div class="meta">structured findings the pipeline can parse</div></div>
+        <div class="arrow">↓</div>
+        <div class="node term">Post as inline PR comments / set the check status</div>
+        <div class="loopback">↺ on the next commit, feed prior findings back in → report only new / unresolved issues</div>
+      </div>
+
+      <p class="lead" style="margin:1.1rem 0 0.4rem;">None of this is automatic on its own — <b>you write a pipeline config once</b>, and its trigger is what runs <code>claude -p</code> on every PR. Claude Code doesn't watch for PRs; the CI system does.</p>
+      <div class="finding-code"># .github/workflows/review.yml  — you author this once
+on: pull_request                 # ← the trigger: "run on every PR"
+jobs:
+  review:
+    steps:
+      - uses: actions/checkout@v4
+      - run: claude -p "Review this diff" --output-format json
+        # -p makes it headless; it prints JSON to stdout,
+        # which the next CI step captures and posts as comments</div>
+
+      <div class="callout">
+        <b>Why this matters for the exam:</b> Scenario 5's primary domains are <b>Claude Code config</b> and <b>prompt engineering</b> —
+        not DevOps plumbing. So the questions are really "run it headless correctly" (a few CLI flags) + "write review prompts that
+        developers trust" (explicit criteria, not vague 'be conservative').
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FLAGS ===================== -->
+  <div class="panel" id="flags">
+    <div class="card">
+      <h2>The flags &amp; context that make it work in CI</h2>
+      <div class="tool-grid">
+        <button class="tool crit" data-tool="print">
+          <div class="tname">-p / --print</div>
+          <div class="trole">Non-interactive mode</div>
+          <div class="risk crit">Or it hangs</div>
+        </button>
+        <button class="tool read" data-tool="outfmt">
+          <div class="tname">--output-format json</div>
+          <div class="trole">Machine-parseable output</div>
+          <div class="risk read">Parseable</div>
+        </button>
+        <button class="tool read" data-tool="schema">
+          <div class="tname">--json-schema</div>
+          <div class="trole">Enforce a finding structure</div>
+          <div class="risk read">Structured</div>
+        </button>
+        <button class="tool ctx" data-tool="claudemd">
+          <div class="tname">CLAUDE.md</div>
+          <div class="trole">Project context for the headless run</div>
+          <div class="risk ctx">Context</div>
+        </button>
+      </div>
+      <div class="tool-detail" id="toolDetail"></div>
+    </div>
+  </div>
+
+  <!-- ===================== TENSION ===================== -->
+  <div class="panel" id="tension">
+    <div class="card">
+      <h2>One reviewer, two ways to lose developer trust</h2>
+      <p class="lead">The scenario's stated goal — "actionable feedback, minimise false positives" — is a balance. Both ends fail, for opposite reasons.</p>
+      <div class="scale-wrap">
+        <div class="scale-labels">
+          <span class="left">Too noisy<br><small>flags everything · high false positives</small></span>
+          <span class="right">Too silent<br><small>over-filters · misses real bugs</small></span>
+        </div>
+        <div class="scale"><div class="marker" id="marker"></div></div>
+        <div class="scale-caption" id="scaleCaption">Calibrated. Report genuine bugs &amp; security issues; skip style/nits — defined by explicit criteria, not a confidence dial.</div>
+      </div>
+      <div class="tension-btns">
+        <button data-shift="-42" data-cap="A high false-positive rate destroys trust — developers start ignoring the bot, including its accurate findings. This is the failure the scenario names directly.">Flag every nit</button>
+        <button data-shift="-15" data-cap="'Be conservative' / 'only high-confidence findings' feels safer but the course says vague instructions DON'T improve precision — the model's confidence is poorly calibrated.">Add 'be conservative'</button>
+        <button data-shift="0" data-cap="Calibrated. Report genuine bugs & security issues; skip style/nits — defined by explicit categorical criteria, not a confidence dial.">Reset</button>
+        <button data-shift="18" data-cap="Temporarily DISABLING a high-false-positive category restores trust while you improve its prompt — a legitimate, targeted move.">Disable a noisy category</button>
+        <button data-shift="42" data-cap="Over-filtering to silence noise means real bugs slip through — the bot becomes useless in the other direction.">Suppress almost everything</button>
+      </div>
+      <div class="callout">
+        <b>The fix is explicit criteria, not a confidence knob.</b> "Flag a comment only when its claimed behaviour contradicts the
+        actual code" beats "check that comments are accurate." Define which issues to <b>report</b> (bugs, security) vs <b>skip</b>
+        (style, local patterns), with concrete examples per severity.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== GAME ===================== -->
+  <div class="panel" id="game">
+    <div class="card">
+      <h2>Report or skip? Beat the false-positive trap</h2>
+      <p class="lead">The win condition is <b>precision</b>: report genuine bugs and security issues, skip style and local-preference nits. Decide each finding the way an explicit-criteria prompt should.</p>
+      <div id="reqList"></div>
+    </div>
+  </div>
+
+  <!-- ===================== TEST GENERATION ===================== -->
+  <div class="panel" id="testgen">
+    <div class="card">
+      <h2>The other half of the scenario — generating test cases</h2>
+      <p class="lead">The scenario isn't only review. It says Claude Code also <b>generates test cases</b>. The page above is all about review; this is the half people forget. Same headless wiring (<code>-p</code> + structured output), but the failure mode is different: not <i>noise</i>, but <b>low-value, duplicate tests</b> nobody wants to maintain.</p>
+      <div class="rail">
+        <div class="rail-row">
+          <div class="rail-node gate">✗ "write tests for this PR" (no context)</div>
+          <span class="rail-arrow">→</span>
+          <div class="rail-node">re-tests what's already covered · trivial asserts</div>
+        </div>
+        <div class="rail-row">
+          <div class="rail-node ok">✅ given existing tests + standards</div>
+          <span class="rail-arrow">→</span>
+          <div class="rail-node ok">fills real coverage gaps only</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">A</span>Feed it the existing test files</h2>
+      <p class="lead">Without seeing what's already tested, the model re-proposes scenarios you already cover — duplicate, redundant tests. Pass the existing test files in context and tell it to generate <b>only for uncovered paths</b>.</p>
+      <div class="callout">Mirror of the review-side dedupe rule: there you pass <b>prior findings</b> so it doesn't re-comment; here you pass <b>existing tests</b> so it doesn't re-test. Same principle — give it what's already done.</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">B</span>Document testing standards in CLAUDE.md</h2>
+      <p class="lead">There's no human to explain "what a good test looks like here." Put it in <code>CLAUDE.md</code> — the framework, fixture conventions, and what counts as a <i>valuable</i> test (edge cases, error paths) vs a low-value one (getters, trivially-true asserts).</p>
+      <table class="split">
+        <tr><th>In CLAUDE.md</th><th>Effect on generated tests</th></tr>
+        <tr><td>Test framework + fixture/mocking conventions</td><td>Tests fit the codebase, run without hand-editing</td></tr>
+        <tr><td>"Valuable test" definition — edge cases, error handling, boundaries</td><td>Raises quality, cuts low-value output</td></tr>
+        <tr><td>Branch/coverage expectations</td><td>Targets the gaps that matter</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">C</span>Few-shot the coverage gaps you care about</h2>
+      <p class="lead">Show 2–4 examples of a missing test worth writing (e.g. a branch-level gap — the error path, the null case, the boundary) so it generalises to new code instead of producing happy-path-only tests.</p>
+      <div class="rail-note">This is the same Domain 4.2 few-shot lever used on the review prompts — concrete examples beat abstract instructions for both review <i>and</i> test generation.</div>
+    </div>
+  </div>
+
+  <!-- ===================== PATTERNS ===================== -->
+  <div class="panel" id="patterns">
+    <div class="card">
+      <h2><span class="num">1</span>Run headless — the <code>-p</code> flag</h2>
+      <p class="lead">A job running <code>claude "Analyze this PR"</code> hangs forever: Claude Code waits for interactive input that the pipeline never provides. The fix is a flag, not a workaround.</p>
+      <div class="rail">
+        <div class="rail-row">
+          <div class="rail-node">claude "Analyze…"</div>
+          <span class="rail-arrow">→</span>
+          <div class="rail-node gate">⛔ waits for input → job hangs</div>
+        </div>
+        <div class="rail-row">
+          <div class="rail-node">claude -p "Analyze…"</div>
+          <span class="rail-arrow">→</span>
+          <div class="rail-node ok">✅ prints result, exits</div>
+        </div>
+      </div>
+      <div class="pill-row">
+        <span class="pill det">✅ -p / --print = the documented headless flag</span>
+        <span class="pill prob">⚠️ CLAUDE_HEADLESS env var = doesn't exist</span>
+        <span class="pill prob">⚠️ --batch flag = doesn't exist</span>
+        <span class="pill prob">⚠️ &lt; /dev/null = Unix workaround, not the right tool</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">2</span>Structured output for the pipeline to act on</h2>
+      <p class="lead">CI needs to <i>parse</i> findings to post them. Free-text prose can't be reliably turned into inline comments.</p>
+      <div class="rail">
+        <div class="rail-row">
+          <div class="rail-node">--output-format json</div>
+          <span class="rail-arrow">+</span>
+          <div class="rail-node">--json-schema</div>
+          <span class="rail-arrow">→</span>
+          <div class="rail-node ok">✅ each finding → one inline PR comment</div>
+        </div>
+      </div>
+      <div class="callout">Give each finding a fixed shape — <code>{location, issue, severity, suggested_fix}</code> — so the CI step can post it and set the check status deterministically.</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">3</span>Independent review instance — not the generator</h2>
+      <p class="lead">The same session that wrote the code is worse at reviewing it: it keeps its own reasoning context and is less likely to question its own decisions.</p>
+      <div class="rail">
+        <div class="rail-row">
+          <div class="rail-node gate">✗ same session reviews its own code</div>
+        </div>
+        <div class="rail-row">
+          <div class="rail-node ok">✅ fresh, independent instance (no prior context)</div>
+        </div>
+      </div>
+      <div class="rail-note" style="margin-top:0.4rem;">An independent instance catches subtle issues better than "self-review" instructions or extended thinking.</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">4</span>Multi-pass review for big PRs</h2>
+      <p class="lead">A 14-file PR reviewed in one pass gives shallow, inconsistent, even contradictory feedback (flagging a pattern in one file, approving it in another). The cause is <b>attention dilution</b>.</p>
+      <table class="split">
+        <tr><th>Per-file pass</th><th>Integration pass</th></tr>
+        <tr>
+          <td>Analyse each file individually for local issues — consistent depth</td>
+          <td>One separate pass over cross-file data flow / contracts</td>
+        </tr>
+      </table>
+      <div class="callout">A bigger context window does <b>not</b> fix this — attention quality, not window size, is the problem. And "flag only issues in ≥2 of 3 runs" would <i>suppress</i> real bugs caught intermittently.</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">5</span>Batch vs real-time — match the API to the workload</h2>
+      <p class="lead">The Message Batches API is 50% cheaper but runs up to 24h with no latency SLA. That decides where it fits.</p>
+      <table class="split">
+        <tr><th>Synchronous API</th><th>Message Batches API</th></tr>
+        <tr>
+          <td>Blocking <b>pre-merge checks</b> — developers wait on the result</td>
+          <td>Non-blocking <b>overnight reports</b> (tech-debt, nightly test gen)</td>
+        </tr>
+      </table>
+      <div class="callout">Never put a blocking pre-merge check on the batch API "because it's usually fast" — no SLA means no guarantee. Correlate batch results with <code>custom_id</code>; on failure, resubmit only the failed items by their <code>custom_id</code>.</div>
+      <div class="callout" style="background:var(--amber-soft);border-left-color:var(--amber);color:#b45309;">
+        <b>Expect the SLA maths.</b> Batch processing completes within 24h. To guarantee a 30-hour end-to-end SLA you submit on a cadence that leaves headroom — e.g. every <b>4 hours</b> — rather than once and hoping. The exam tests whether you can reason about cadence vs the 24h ceiling, not just "batch is cheaper."
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">6</span>Don't repeat comments across commits</h2>
+      <p class="lead">On each new commit, include the <b>prior findings</b> in context and tell Claude to report only <b>new or still-unresolved</b> issues — otherwise it re-posts duplicates every run. Same idea for test gen: pass existing tests so it doesn't suggest duplicates.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">7</span>Explicit severity criteria + few-shot examples</h2>
+      <p class="lead">The lever that actually moves false positives isn't a confidence knob — it's <b>concrete criteria with examples</b>. Define each severity with a code example, and few-shot the ambiguous cases so the model generalises.</p>
+      <table class="split">
+        <tr><th>Vague (drifts, noisy)</th><th>Explicit (consistent, trusted)</th></tr>
+        <tr>
+          <td><code>"check comments are accurate"</code></td>
+          <td><code>"flag a comment only when its claimed behaviour contradicts the code"</code></td>
+        </tr>
+        <tr>
+          <td><code>"be conservative"</code></td>
+          <td><code>HIGH</code> = data loss / security / crash; <code>LOW</code> = style — <b>with a code example for each</b></td>
+        </tr>
+      </table>
+      <div class="callout">Add <b>2–4 few-shot examples</b> showing the exact output shape and a borderline case classified the right way. This distinguishes acceptable local patterns from genuine issues — cutting false positives <i>while</i> still generalising to unseen code (Domain 4.1 / 4.2).</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">8</span>Confidence per finding — to route, not to gate</h2>
+      <p class="lead">You can ask the model to attach a <b>confidence</b> to each finding and route on it — e.g. post high-confidence inline, collect low-confidence into a summary. Useful, but with a sharp caveat.</p>
+      <div class="rail">
+        <div class="rail-row">
+          <div class="rail-node ok">✅ route review attention by confidence</div>
+        </div>
+        <div class="rail-row">
+          <div class="rail-node gate">✗ trust self-reported confidence as a precision gate</div>
+        </div>
+      </div>
+      <div class="callout">Self-reported confidence is <b>poorly calibrated</b> — the same trap as escalation. It's a triage aid, not a substitute for explicit categorical criteria. "Only report high-confidence findings" does <i>not</i> reliably reduce false positives.</div>
+    </div>
+  </div>
+
+  <!-- ===================== ARCHITECTURE ===================== -->
+  <div class="panel" id="arch">
+    <div class="card">
+      <h2>The full pipeline — who triggers whom</h2>
+      <p class="lead">Every box is a component; every labelled connector is what flows over it. The key idea: <b>your CI pipeline</b> drives everything — it invokes Claude Code <b>headless</b>, receives <b>structured JSON</b>, and posts the results back to the PR. There is no human in the loop.</p>
+
+      <div class="legend">
+        <span class="lg you">Your pipeline — CI runner · Claude Code CLI · parser</span>
+        <span class="lg ext">External — git host · Claude API · batch API</span>
+        <span class="lg user">Developer</span>
+      </div>
+
+      <div class="trace-controls">
+        <button data-trace="review">PR review (happy path)</button>
+        <button data-trace="hang">Missing -p (hangs)</button>
+        <button data-trace="multipass">Big PR (multi-pass)</button>
+        <button data-trace="selfreview">Self-review (independent fix)</button>
+        <button data-trace="batch">Overnight report (batch)</button>
+        <button data-trace="reset">Show everything</button>
+      </div>
+      <div class="trace-narration" id="traceNarr" style="display:none;"></div>
+      <div class="trace-step-row" id="stepRow" style="display:none; margin-bottom:1rem;">
+        <button id="prevStep">← Prev</button>
+        <button id="nextStep">Next →</button>
+        <span class="counter" id="stepCounter"></span>
+      </div>
+
+      <div class="arch">
+        <div class="arch-box host" data-node="developer" data-own="user">
+          <div class="bx-title">Developer</div>
+          <div class="bx-sub">opens or updates a pull request</div>
+        </div>
+
+        <div class="conn down" data-link="dev-host"><div class="bar"></div><span class="lbl">pushes commits / opens PR</span><div class="bar"></div></div>
+
+        <div class="arch-box host" data-node="githost" data-own="ext">
+          <div class="bx-title">Git host (GitHub / GitLab)</div>
+          <div class="bx-sub">PR event fires a pipeline trigger · where comments &amp; checks land</div>
+        </div>
+
+        <div class="conn down" data-link="host-ci"><div class="bar"></div><span class="lbl">PR event triggers the CI job</span><div class="bar"></div></div>
+
+        <div class="arch-box ci" data-node="ci" data-own="you">
+          <div class="bx-title">CI runner (pipeline job)</div>
+          <div class="bx-sub">orchestrates the whole review step</div>
+          <div class="chips">
+            <span class="chip-mini">checkout diff</span>
+            <span class="chip-mini">invoke claude -p</span>
+            <span class="chip-mini">parse findings</span>
+            <span class="chip-mini">post comments</span>
+          </div>
+        </div>
+
+        <div class="conn down" data-link="ci-cli"><div class="bar"></div><span class="lbl">pipeline step runs Claude Code in non-interactive mode</span><div class="bar"></div></div>
+
+        <div class="side-row">
+          <div class="arch-box cli" data-node="cli" data-own="you">
+            <div class="bx-title">Claude Code CLI</div>
+            <div class="bx-sub"><code>claude -p</code> — headless; reads project context</div>
+            <div class="chips">
+              <span class="chip-mini" data-node="print">-p / --print</span>
+              <span class="chip-mini" data-node="outfmt">--output-format json</span>
+              <span class="chip-mini" data-node="schema">--json-schema</span>
+              <span class="chip-mini" data-node="claudemd">CLAUDE.md</span>
+            </div>
+          </div>
+          <div class="side-link" data-link="cli-api">
+            <span class="ar">⇄</span>
+            <span>diff&nbsp;+&nbsp;prompt →<br>← review findings</span>
+          </div>
+          <div class="arch-box api" data-node="api" data-own="ext">
+            <div class="bx-title">Claude API</div>
+            <div class="bx-sub">the model · synchronous, low-latency path for blocking checks</div>
+          </div>
+        </div>
+
+        <div class="conn down" data-link="cli-parse"><div class="bar"></div><span class="lbl">prints structured JSON to stdout → CI captures it (--output-format json + --json-schema)</span><div class="bar"></div></div>
+
+        <div class="arch-box ci" data-node="parse" data-own="you">
+          <div class="bx-title">Parse &amp; validate findings</div>
+          <div class="bx-sub">checks JSON against the schema · dedupes against prior findings</div>
+        </div>
+
+        <div class="conn down" data-link="parse-comments"><div class="bar"></div><span class="lbl">post each finding as an inline comment · set the PR check status</span><div class="bar"></div></div>
+
+        <div class="arch-box host" data-node="comments" data-own="ext">
+          <div class="bx-title">Inline PR comments / check status</div>
+          <div class="bx-sub">actionable feedback the developer sees on the pull request</div>
+        </div>
+
+        <div class="conn down" data-link="ci-batch"><div class="bar"></div><span class="lbl">separate nightly job — NOT the blocking pre-merge path</span><div class="bar"></div></div>
+
+        <div class="arch-box batch" data-node="batch" data-own="ext">
+          <div class="bx-title">Message Batches API</div>
+          <div class="bx-sub">overnight tech-debt report · 50% cheaper · ≤24h · no latency SLA</div>
+        </div>
+
+        <div class="rail-note" style="text-align:center; margin-top:0.6rem;">The synchronous Claude API powers blocking pre-merge checks; the batch API powers non-blocking overnight jobs. Same model, different latency profile.</div>
+      </div>
+
+      <div class="callout">
+        <b>Three things to hold onto:</b> (1) the <b>CI runner drives everything</b> — invoke headless with <code>-p</code> or the job hangs.
+        (2) Output must be <b>structured JSON</b> (<code>--output-format json</code> + <code>--json-schema</code>) so the pipeline can post it.
+        (3) Pick the <b>API by latency</b>: synchronous for blocking pre-merge checks, batch for non-blocking overnight reports.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== DATA FLOW ===================== -->
+  <div class="panel" id="flow">
+    <div class="card">
+      <h2>What actually travels — one PR, hop by hop</h2>
+      <p class="lead">Follow one finding — a missing null-check in <code>auth.js</code> — from commit to posted comment. Each token is the <b>form the data takes</b> on that hop, and it keeps <b>changing shape</b>. Tap any step to reveal the real payload.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;margin-bottom:0.6rem;">
+        <span style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">View:</span>
+        <button class="flowmode on" data-mode="tech" type="button">Technical</button>
+        <button class="flowmode" data-mode="plain" type="button">Plain English (analogy)</button>
+      </div>
+      <div id="flowMetaphor" style="display:none;font-size:0.82rem;line-height:1.6;color:#3730a3;background:var(--indigo-soft);border-left:3px solid var(--indigo);border-radius:8px;padding:0.8rem 0.95rem;margin-bottom:0.9rem;"><b>The story.</b> Friday night, <b>Maya</b> ships a change with a hidden <b>trap</b> 🪤 — a line that crashes when a user isn't found — and never notices. Follow the trap down the pipeline and watch an automated reviewer catch it before she's back on Monday. Each token below is a beat in that story; the colours match the technical view, so you can line the two up.
+        <div class="story-timeline">
+          <span class="cap">FRI</span>
+          <span class="beat">🪤</span><span class="seg">→</span>
+          <span class="beat">🔔</span><span class="seg">→</span>
+          <span class="beat">📋</span><span class="seg">→</span>
+          <span class="beat">📞</span><span class="seg">→</span>
+          <span class="beat">🔍</span><span class="seg">→</span>
+          <span class="beat">📝</span><span class="seg">→</span>
+          <span class="beat">📌</span><span class="seg">→</span>
+          <span class="beat">✅</span>
+          <span class="cap">MON</span>
+        </div></div>
+      <div style="display:flex;gap:0.4rem;align-items:center;font-size:0.72rem;color:var(--muted);margin-bottom:0.9rem;">
+        <button id="flowExpand" type="button" style="font:inherit;font-weight:600;cursor:pointer;border:2px solid var(--line);border-radius:8px;background:#fff;padding:0.35rem 0.7rem;">▸ Show all payloads</button>
+        <span>or tap a token below</span>
+      </div>
+
+      <div class="morph">
+
+        <button class="stage" type="button">
+          <span class="form diff">DIFF</span>
+          <span class="stage-body"><span class="stage-loc">Developer → Git host</span><span class="stage-desc">the raw code change (a unified diff)</span></span>
+          <span class="stage-toggle">▸ payload</span>
+        </button>
+        <div class="stage-payload"><div class="finding-code">diff --git a/src/auth.js b/src/auth.js
+@@ function login(req) {
+   const u = findUser(req.body.id);   // can return null
+-  return u.token;
++  return u.token;                    // (no null check added)</div></div>
+        <div class="morph-step"><span class="vbar"></span><span class="verb">git host emits a PR event — not the code</span><span class="vbar"></span></div>
+
+        <button class="stage" type="button">
+          <span class="form event">EVENT JSON</span>
+          <span class="stage-body"><span class="stage-loc">Git host → CI runner</span><span class="stage-desc">PR metadata (number + sha), not the code</span></span>
+          <span class="stage-toggle">▸ payload</span>
+        </button>
+        <div class="stage-payload"><div class="finding-code">POST /your-ci/webhook
+{
+  "action": "opened",
+  "pull_request": { "number": 412, "head": { "sha": "a1b2c3d" } },
+  "repository": { "full_name": "acme/web" }
+}</div></div>
+        <div class="morph-step"><span class="vbar"></span><span class="verb">CI assembles the diff + criteria into a prompt</span><span class="vbar"></span></div>
+
+        <button class="stage" type="button">
+          <span class="form prompt">PROMPT</span>
+          <span class="stage-body"><span class="stage-loc">CI runner → Claude Code</span><span class="stage-desc">diff wrapped in review instructions + headless flags</span></span>
+          <span class="stage-toggle">▸ payload</span>
+        </button>
+        <div class="stage-payload"><div class="finding-code">claude -p "Review this diff for BUGS and SECURITY only.
+Skip style/naming. Return {location, issue, severity, suggested_fix}.
+--- DIFF ---
+$(git diff origin/main...HEAD)" \
+  --output-format json --json-schema findings.schema.json</div></div>
+        <div class="morph-step"><span class="vbar"></span><span class="verb">serialized into a Messages API request</span><span class="vbar"></span></div>
+
+        <button class="stage" type="button">
+          <span class="form req">API REQUEST</span>
+          <span class="stage-body"><span class="stage-loc">Claude Code → Claude API</span><span class="stage-desc">a /v1/messages call · forced tool/schema = structured out</span></span>
+          <span class="stage-toggle">▸ payload</span>
+        </button>
+        <div class="stage-payload"><div class="finding-code">POST /v1/messages
+{
+  "model": "claude-opus-4-8",
+  "system": "You are a code reviewer. &lt;criteria from CLAUDE.md&gt;",
+  "messages": [{ "role": "user", "content": "Review this diff...&lt;diff&gt;" }],
+  "tools": [{ "name": "report_findings", "input_schema": { ... } }],
+  "tool_choice": { "type": "tool", "name": "report_findings" }
+}</div></div>
+        <div class="morph-step"><span class="vbar"></span><span class="verb">model returns a tool_use payload</span><span class="vbar"></span></div>
+
+        <button class="stage" type="button">
+          <span class="form resp">TOOL_USE</span>
+          <span class="stage-body"><span class="stage-loc">Claude API → Claude Code</span><span class="stage-desc">findings inside a tool call · schema-valid by construction</span></span>
+          <span class="stage-toggle">▸ payload</span>
+        </button>
+        <div class="stage-payload"><div class="finding-code">{
+  "stop_reason": "tool_use",
+  "content": [{ "type": "tool_use", "name": "report_findings",
+    "input": { "findings": [{
+      "location": "src/auth.js:11",
+      "issue": "findUser may return null; u.token then throws",
+      "severity": "high",
+      "suggested_fix": "if (!u) return res.status(401)..."
+    }] } }]
+}</div></div>
+        <div class="morph-step"><span class="vbar"></span><span class="verb">CLI prints it to stdout; CI captures the stream</span><span class="vbar"></span></div>
+
+        <button class="stage" type="button">
+          <span class="form std">STDOUT JSON</span>
+          <span class="stage-body"><span class="stage-loc">Claude Code → CI runner</span><span class="stage-desc">findings captured from stdout · deduped vs prior runs</span></span>
+          <span class="stage-toggle">▸ payload</span>
+        </button>
+        <div class="stage-payload"><div class="finding-code">out=$(claude -p ... )   # CI captures stdout
+
+{ "findings": [
+  { "location": "src/auth.js:11",
+    "issue": "findUser may return null; u.token then throws",
+    "severity": "high",
+    "suggested_fix": "if (!u) return res.status(401)..." }
+] }</div></div>
+        <div class="morph-step"><span class="vbar"></span><span class="verb">CI turns each finding into a comment call</span><span class="vbar"></span></div>
+
+        <button class="stage" type="button">
+          <span class="form rest">REST CALLS</span>
+          <span class="stage-body"><span class="stage-loc">CI runner → Git host</span><span class="stage-desc">one create-comment call per finding + check status</span></span>
+          <span class="stage-toggle">▸ payload</span>
+        </button>
+        <div class="stage-payload"><div class="finding-code">POST /repos/acme/web/pulls/412/comments
+{
+  "path": "src/auth.js",
+  "line": 11,
+  "body": "**HIGH** — findUser may return null; u.token then throws.\nSuggested fix: if (!u) return res.status(401)..."
+}</div></div>
+        <div class="morph-step"><span class="vbar"></span><span class="verb">git host renders it in the PR</span><span class="vbar"></span></div>
+
+        <button class="stage" type="button">
+          <span class="form ui">COMMENT</span>
+          <span class="stage-body"><span class="stage-loc">Git host → Developer</span><span class="stage-desc">inline comment pinned to the line — actionable feedback</span></span>
+          <span class="stage-toggle">▸ payload</span>
+        </button>
+        <div class="stage-payload"><div class="finding-code">▸ src/auth.js  line 11
+  HIGH — findUser may return null; u.token then throws.
+  Suggested fix: if (!u) return res.status(401)...</div></div>
+
+      </div>
+
+      <div class="callout">
+        <b>The shape-shift to watch:</b> the change starts as a <b>diff</b>, becomes a <b>prompt</b>, then a <b>Messages API JSON request</b>, comes back as a <b>tool_use payload</b>, is printed to <b>stdout</b> as findings JSON, and ends as <b>REST calls that create PR comments</b>. The two design levers live at the JSON hops: <code>--json-schema</code> / a forced tool guarantees the structure, and explicit "bugs &amp; security only" criteria control <i>which</i> findings travel at all.
+      </div>
+    </div>
+  </div>
+
+  <footer class="page">
+    Sourced from the official CCA-F Exam Guide (Scenario 5) — Domain 3 (Claude Code Config &amp; Workflows), Domain 4 (Prompt Engineering &amp; Structured Output).
+  </footer>
+
+</div>
+
+<script>
+/* ---------- Tabs ---------- */
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.tab).classList.add('active');
+  });
+});
+
+/* ---------- Flag detail ---------- */
+const FLAGS = {
+  print: {
+    role: 'Runs Claude Code in non-interactive mode — the single most important flag for CI.',
+    when: 'Always, in any automated pipeline. Without it the process waits for interactive input and the job hangs indefinitely.',
+    risk: 'Forgetting it is the classic "why is my pipeline stuck?" failure. CLAUDE_HEADLESS and --batch are NOT real — distractors.',
+    cite: 'Domain 3.6 · Sample Q10 — -p / --print is the documented headless flag.'
+  },
+  outfmt: {
+    role: 'Returns the result as JSON instead of prose, so the pipeline can parse it.',
+    when: 'Whenever CI needs to act on the output (post comments, set a status). Pair with --json-schema.',
+    risk: 'Prose output can\'t be reliably turned into inline comments — you\'d be regex-parsing free text.',
+    cite: 'Domain 3.6 — --output-format json for structured CI output.'
+  },
+  schema: {
+    role: 'Constrains the JSON to a structure you define (location, issue, severity, suggested fix).',
+    when: 'Alongside --output-format json, so every finding has the same shape and posts deterministically.',
+    risk: 'Without a schema, field names drift between runs and the parser breaks.',
+    cite: 'Domain 3.6 — --json-schema enforces structured findings for automated posting.'
+  },
+  claudemd: {
+    role: 'Provides project context to the headless run — there is no human to supply it.',
+    when: 'Document testing standards, fixture conventions, and review criteria here so CI-invoked Claude Code applies them.',
+    risk: 'Without it, the review lacks your standards and produces lower-value, less consistent findings.',
+    cite: 'Domain 3.6 — CLAUDE.md supplies review criteria / testing standards to CI.'
+  }
+};
+function showFlag(key, btn) {
+  document.querySelectorAll('.tool').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const t = FLAGS[key];
+  const d = document.getElementById('toolDetail');
+  d.className = 'tool-detail show';
+  d.innerHTML = `<h3>${btn ? btn.querySelector('.tname').textContent : key}</h3>
+    <div class="kv"><b>Role:</b> ${t.role}</div>
+    <div class="kv"><b>When / how:</b> ${t.when}</div>
+    <div class="kv"><b>Watch out:</b> ${t.risk}</div>
+    <div class="cite">${t.cite}</div>`;
+}
+document.querySelectorAll('.tool').forEach(btn => {
+  btn.addEventListener('click', () => showFlag(btn.dataset.tool, btn));
+});
+
+/* ---------- Tension scale ---------- */
+const marker = document.getElementById('marker');
+const caption = document.getElementById('scaleCaption');
+document.querySelectorAll('.tension-btns button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.tension-btns button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    const shift = parseInt(b.dataset.shift, 10);
+    marker.style.left = (50 + shift) + '%';
+    caption.innerHTML = b.dataset.cap;
+  });
+});
+
+/* ---------- Report / Skip game ---------- */
+const FINDINGS = [
+  {
+    kind: 'style', kindLabel: 'Naming',
+    text: 'The reviewer flags:',
+    code: 'let tmp = buildPayload(req);   // reviewer: "rename tmp to a descriptive name"',
+    answer: 'skip',
+    why: 'A naming preference, not a defect. Style/local-preference nits are exactly the false positives that erode trust. <b>Skip</b> — define criteria that report bugs &amp; security, not cosmetics.'
+  },
+  {
+    kind: 'bug', kindLabel: 'Null deref',
+    text: 'The reviewer flags:',
+    code: 'const u = findUser(id);        // can return null\nsendEmail(u.email);            // u.email throws if u is null',
+    answer: 'report',
+    why: 'A genuine runtime bug — <code>findUser</code> can return null and <code>u.email</code> will throw. <b>Report</b> it with location + severity + a suggested guard.'
+  },
+  {
+    kind: 'bug', kindLabel: 'Comment vs code',
+    text: 'The reviewer flags:',
+    code: '// returns the list sorted ascending\nreturn items;                 // never sorted',
+    answer: 'report',
+    why: 'The comment\'s claimed behaviour contradicts the actual code — the precise, explicit criterion the course recommends ("flag only when claimed behaviour contradicts actual behaviour"). <b>Report</b>.'
+  },
+  {
+    kind: 'style', kindLabel: 'Indentation',
+    text: 'The reviewer flags:',
+    code: 'function total(){\n  return a+b;   // uses 2-space indent; rest of repo uses 4',
+    answer: 'skip',
+    why: 'Pure formatting / local style. High-volume nits like this are what make developers mute the bot. <b>Skip</b> (let a formatter handle it).'
+  },
+  {
+    kind: 'bug', kindLabel: 'Security',
+    text: 'The reviewer flags:',
+    code: 'db.query("SELECT * FROM users WHERE name = \'" + input + "\'");',
+    answer: 'report',
+    why: 'SQL injection via string concatenation of user input. Security issues are top-priority report categories. <b>Report</b>.'
+  }
+];
+const reqList = document.getElementById('reqList');
+FINDINGS.forEach((r, i) => {
+  const card = document.createElement('div');
+  card.className = 'req-card';
+  card.innerHTML = `
+    <div class="req-text"><span class="mood ${r.kind}">${r.kindLabel}</span>${r.text}</div>
+    <div class="finding-code">${r.code.replace(/</g,'&lt;')}</div>
+    <div class="choices">
+      <button class="report" data-i="${i}" data-pick="report">⚠️ Report</button>
+      <button class="skip" data-i="${i}" data-pick="skip">∅ Skip</button>
+    </div>
+    <div class="verdict" id="verdict-${i}"></div>`;
+  reqList.appendChild(card);
+});
+reqList.querySelectorAll('.choices button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const i = +btn.dataset.i, pick = btn.dataset.pick, r = FINDINGS[i];
+    const correct = pick === r.answer;
+    const card = btn.closest('.req-card');
+    card.querySelectorAll('.choices button').forEach(b => { b.disabled = true; b.classList.remove('picked'); });
+    btn.classList.add('picked');
+    const v = document.getElementById('verdict-' + i);
+    v.className = 'verdict show ' + (correct ? 'right' : 'wrong');
+    v.innerHTML = `<b>${correct ? '✅ Correct — ' : '✕ The course says ' + r.answer + '.'}</b>${r.why}`;
+  });
+});
+
+/* ---------- Data Flow: morph-strip payload toggles ---------- */
+document.querySelectorAll('#flow .stage').forEach(stage => {
+  const payload = stage.nextElementSibling; // .stage-payload
+  const toggle = stage.querySelector('.stage-toggle');
+  stage.addEventListener('click', () => {
+    const open = payload.classList.toggle('show');
+    stage.classList.toggle('open', open);
+    toggle.textContent = open ? '▾ payload' : '▸ payload';
+    syncExpandLabel();
+  });
+});
+const expandBtn = document.getElementById('flowExpand');
+function syncExpandLabel() {
+  if (!expandBtn) return;
+  const payloads = document.querySelectorAll('#flow .stage-payload');
+  const allOpen = payloads.length && [...payloads].every(p => p.classList.contains('show'));
+  expandBtn.textContent = allOpen ? '▾ Hide all payloads' : '▸ Show all payloads';
+}
+if (expandBtn) {
+  expandBtn.addEventListener('click', () => {
+    const payloads = document.querySelectorAll('#flow .stage-payload');
+    const anyClosed = [...payloads].some(p => !p.classList.contains('show'));
+    payloads.forEach(p => {
+      p.classList.toggle('show', anyClosed);
+      const st = p.previousElementSibling;
+      st.classList.toggle('open', anyClosed);
+      st.querySelector('.stage-toggle').textContent = anyClosed ? '▾ payload' : '▸ payload';
+    });
+    syncExpandLabel();
+  });
+}
+
+/* ---------- Data Flow: Technical ⇄ Plain-English story ---------- */
+(function(){
+  const stages = [...document.querySelectorAll('#flow .stage')];
+  const verbs  = [...document.querySelectorAll('#flow .morph-step .verb')];
+  if (!stages.length) return;
+  const TECH = {
+    forms: stages.map(s => s.querySelector('.form').textContent),
+    locs:  stages.map(s => s.querySelector('.stage-loc').textContent),
+    descs: stages.map(s => s.querySelector('.stage-desc').textContent),
+    verbs: verbs.map(v => v.textContent)
+  };
+  // Plain mode = a story arc: Friday (trap planted) → Monday (caught). Named characters, one through-line (the trap), causal connectors.
+  const PLAIN = {
+    icons: ['🪤','🔔','📋','📞','🔍','📝','📌','✅'],
+    forms: ['THE TRAP','THE BELL','THE BRIEF','THE ASK','THE CATCH','THE SLIP','THE PIN','THE FIX'],
+    locIcons: ['🧑‍💻','🔔','🧑‍🔧','📞','🕵️','📝','📌','📬'],
+    locs:  ['Friday · Maya sends it','The board rings','Sam is called in','Sam phones the expert','The expert spots it','Sam writes it up','Sam pins it to the line','Monday · Maya sees it'],
+    descs: [
+      "She's left a trap: a line that crashes when no user is found — and never notices.",
+      "It sees the change land and rings for a reviewer. Nobody asked it to; it always rings.",
+      "A fresh proofreader, handed the change + the house rules: flag bugs & security, skip typos.",
+      "He doesn't judge alone — reads it out and asks, in a strict format, “anything dangerous?”",
+      "She spots the trap instantly and dictates it back as one tidy, structured note.",
+      "He copies it onto a slip — binning anything already raised, so Maya isn't nagged twice.",
+      "He pins the note to the exact line where the trap lives.",
+      "A red note waits on that line, fix included. The trap never reached a user."
+    ],
+    verbIcons: ['🔔','🧑‍🔧','📞','🕵️','📝','📌','📬'],
+    verbs: [
+      "the instant it lands, a bell rings",
+      "so a fresh reviewer is pulled in",
+      "who phones the expert to be sure",
+      "and the expert spots the trap",
+      "Sam copies it to a slip",
+      "and pins it to the line",
+      "where Maya finds it Monday"
+    ]
+  };
+  const metaphor = document.getElementById('flowMetaphor');
+  function apply(mode){
+    const plain = mode === 'plain';
+    const src = plain ? PLAIN : TECH;
+    stages.forEach((s, i) => {
+      const f = s.querySelector('.form');
+      if (plain) f.innerHTML = '<span class="ficon">' + PLAIN.icons[i] + '</span>' + PLAIN.forms[i];
+      else f.textContent = TECH.forms[i];
+      const loc = s.querySelector('.stage-loc');
+      if (plain) loc.innerHTML = '<span class="licon">' + PLAIN.locIcons[i] + '</span>' + PLAIN.locs[i];
+      else loc.textContent = TECH.locs[i];
+      s.querySelector('.stage-desc').textContent = src.descs[i];
+    });
+    verbs.forEach((v, i) => {
+      if (plain) v.innerHTML = '<span class="vicon">' + PLAIN.verbIcons[i] + '</span>' + PLAIN.verbs[i];
+      else v.textContent = TECH.verbs[i];
+    });
+    if (metaphor) metaphor.style.display = plain ? 'block' : 'none';
+  }
+  document.querySelectorAll('.flowmode').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.flowmode').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      apply(b.dataset.mode);
+    });
+  });
+})();
+
+/* ---------- Architecture: click-to-isolate + tracer ---------- */
+const allNodes = () => document.querySelectorAll('#arch [data-node]');
+const allLinks = () => document.querySelectorAll('#arch [data-link]');
+function clearArch() {
+  allNodes().forEach(n => n.classList.remove('dim', 'hot', 'danger', 'ok'));
+  allLinks().forEach(l => l.classList.remove('dim', 'hot'));
+  document.querySelectorAll('.side-link').forEach(s => s.classList.remove('hot'));
+}
+function setNode(id, mod) {
+  const el = document.querySelector('#arch [data-node="' + id + '"]');
+  if (el) { el.classList.add('hot'); if (mod) el.classList.add(mod); }
+}
+function setLink(id) {
+  const el = document.querySelector('#arch [data-link="' + id + '"]');
+  if (el) el.classList.add('hot');
+}
+
+const TRACES = {
+  review: { label: 'PR review (happy path)', steps: [
+    { t: 'A developer opens a pull request; the commit lands on the git host.', nodes: [['developer'],['githost']], links: ['dev-host'] },
+    { t: 'The PR event fires a pipeline trigger — the CI job starts.', nodes: [['githost'],['ci']], links: ['host-ci'] },
+    { t: 'The pipeline step invokes Claude Code headless with -p, loading CLAUDE.md for the team\'s review criteria.', nodes: [['ci'],['cli'],['claudemd']], links: ['ci-cli'] },
+    { t: 'Claude Code sends the diff + review prompt to the Claude API (synchronous — a blocking pre-merge check) and gets findings back.', nodes: [['cli'],['api']], links: ['cli-api'] },
+    { t: 'It prints machine-parseable JSON to stdout (--output-format json + --json-schema), which the next CI step captures — so every finding has the same shape.', nodes: [['cli'],['parse']], links: ['cli-parse'] },
+    { t: 'CI validates the JSON, dedupes against prior findings, and posts each as an inline PR comment / sets the check status. ✅', nodes: [['parse'],['comments','ok']], links: ['parse-comments'] },
+  ]},
+  hang: { label: 'Missing -p (hangs)', steps: [
+    { t: 'The pipeline step runs `claude "Analyze this PR"` — WITHOUT the -p flag.', nodes: [['ci'],['cli','danger']], links: ['ci-cli'] },
+    { t: 'Claude Code starts in interactive mode and waits for input. In CI there is no human to type anything → the job hangs indefinitely. ⛔', nodes: [['cli','danger']], links: [] },
+    { t: 'Fix: add -p / --print. It runs headless, prints the result to stdout, and exits — exactly what a pipeline needs. (CLAUDE_HEADLESS and --batch are not real flags.)', nodes: [['cli','ok'],['print']], links: ['ci-cli'] },
+  ]},
+  multipass: { label: 'Big PR (multi-pass)', steps: [
+    { t: 'A 14-file PR is reviewed in a single pass — findings come back shallow, inconsistent, even contradictory (a pattern flagged in one file, approved in another).', nodes: [['ci'],['cli','danger']], links: ['ci-cli'] },
+    { t: 'Root cause is attention dilution, not context-window size — a bigger window would not fix it.', nodes: [['cli','danger'],['api']], links: ['cli-api'] },
+    { t: 'Restructure: invoke Claude per-file for local issues (consistent depth), then a separate integration pass over cross-file data flow.', nodes: [['ci'],['cli','ok']], links: ['ci-cli'] },
+    { t: 'Consistent, non-contradictory findings post back to the PR.', nodes: [['parse'],['comments','ok']], links: ['cli-parse','parse-comments'] },
+  ]},
+  selfreview: { label: 'Self-review (independent fix)', steps: [
+    { t: 'The same Claude session that GENERATED the code is asked to review it.', nodes: [['cli','danger']], links: [] },
+    { t: 'It retains its own reasoning context, so it is less likely to question its own decisions — subtle bugs slip through.', nodes: [['cli','danger'],['api']], links: ['cli-api'] },
+    { t: 'Fix: spin up a fresh, INDEPENDENT review instance with no prior context (better than "self-review" instructions or extended thinking).', nodes: [['ci'],['cli','ok']], links: ['ci-cli'] },
+    { t: 'The independent instance catches what the generator missed → posts the findings.', nodes: [['parse'],['comments','ok']], links: ['cli-parse','parse-comments'] },
+  ]},
+  batch: { label: 'Overnight report (batch)', steps: [
+    { t: 'A nightly tech-debt report is wanted — read the next morning. It is NON-blocking; no developer is waiting.', nodes: [['ci']], links: [] },
+    { t: 'Route it to the Message Batches API: 50% cheaper, up to 24h, no latency SLA. Correlate results with custom_id.', nodes: [['batch','ok']], links: ['ci-batch'] },
+    { t: 'Crucially: do NOT put the blocking pre-merge check on the batch API "because it\'s usually fast" — no SLA means no guarantee. That stays on the synchronous Claude API path.', nodes: [['api'],['comments']], links: ['cli-api','parse-comments'] },
+  ]},
+};
+
+let activeTrace = null, stepIdx = 0;
+const narr = document.getElementById('traceNarr');
+const stepRow = document.getElementById('stepRow');
+const stepCounter = document.getElementById('stepCounter');
+
+function renderStep() {
+  clearArch();
+  const steps = TRACES[activeTrace].steps;
+  const s = steps[stepIdx];
+  allNodes().forEach(n => n.classList.add('dim'));
+  allLinks().forEach(l => l.classList.add('dim'));
+  s.nodes.forEach(([id, mod]) => { const el = document.querySelector('#arch [data-node="'+id+'"]'); if (el) el.classList.remove('dim'); setNode(id, mod); });
+  s.links.forEach(id => { const el = document.querySelector('#arch [data-link="'+id+'"]'); if (el) { el.classList.remove('dim'); setLink(id); } });
+  if (s.links.includes('cli-api')) document.querySelector('.side-link[data-link="cli-api"]').classList.add('hot');
+  narr.innerHTML = `<span class="step-no">${TRACES[activeTrace].label} · step ${stepIdx+1} of ${steps.length}</span><span>${s.t}</span>`;
+  stepCounter.textContent = (stepIdx+1) + ' / ' + steps.length;
+  document.getElementById('prevStep').disabled = stepIdx === 0;
+  document.getElementById('nextStep').disabled = stepIdx === steps.length - 1;
+}
+
+document.querySelectorAll('.trace-controls button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.trace-controls button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    if (b.dataset.trace === 'reset') {
+      activeTrace = null; clearArch(); stepRow.style.display = 'none'; narr.style.display = 'none';
+      return;
+    }
+    activeTrace = b.dataset.trace; stepIdx = 0; stepRow.style.display = 'flex'; narr.style.display = 'flex'; renderStep();
+  });
+});
+document.getElementById('nextStep').addEventListener('click', () => { if (stepIdx < TRACES[activeTrace].steps.length - 1) { stepIdx++; renderStep(); } });
+document.getElementById('prevStep').addEventListener('click', () => { if (stepIdx > 0) { stepIdx--; renderStep(); } });
+
+/* Click any component to isolate what it communicates with */
+const NEIGHBOURS = {
+  developer: { links: ['dev-host'], nodes: ['githost'], note: 'The engineer. Opens/updates a PR on the git host — never touches the pipeline internals directly.' },
+  githost: { links: ['dev-host','host-ci','parse-comments'], nodes: ['developer','ci','comments'], note: 'GitHub/GitLab. PR events trigger the pipeline, and review comments + check status land back here for the developer to see.' },
+  ci: { links: ['host-ci','ci-cli','ci-batch'], nodes: ['githost','cli','batch'], note: 'Your CI runner — the orchestrator. A pipeline config you write once (e.g. on: pull_request) is what triggers it; it then checks out the diff, invokes Claude Code headless, captures stdout, parses the JSON, and posts results. All the wiring lives here.' },
+  cli: { links: ['ci-cli','cli-api','cli-parse'], nodes: ['ci','api','parse'], note: 'Claude Code run with -p (non-interactive). Reads CLAUDE.md for review criteria, talks to the Claude API, and emits structured JSON. Without -p it hangs.' },
+  print: { links: ['ci-cli'], nodes: ['cli'], note: '-p / --print: the flag that makes Claude Code run headless and exit. The single most important CI flag.' },
+  outfmt: { links: ['cli-parse'], nodes: ['cli','parse'], note: '--output-format json: returns parseable JSON instead of prose so the pipeline can act on it.' },
+  schema: { links: ['cli-parse'], nodes: ['cli','parse'], note: '--json-schema: fixes the shape of each finding (location, issue, severity, fix) so posting is deterministic.' },
+  claudemd: { links: ['ci-cli'], nodes: ['cli'], note: 'CLAUDE.md: supplies project context (testing standards, review criteria, fixtures) to the headless run — there is no human to provide it.' },
+  api: { links: ['cli-api'], nodes: ['cli'], note: 'The Claude API — synchronous, low-latency. The right path for blocking pre-merge checks where a developer is waiting.' },
+  parse: { links: ['cli-parse','parse-comments'], nodes: ['cli','comments'], note: 'CI step that validates the JSON against the schema and dedupes against prior findings (report only new/unresolved issues — no duplicate comments).' },
+  comments: { links: ['parse-comments'], nodes: ['parse','githost'], note: 'Inline PR comments / the check status — the actionable feedback the developer sees. Precision here is what keeps developers trusting the bot.' },
+  batch: { links: ['ci-batch'], nodes: ['ci'], note: 'Message Batches API: 50% cheaper, ≤24h, no latency SLA. For non-blocking overnight jobs (tech-debt reports) only — never for blocking pre-merge checks.' },
+};
+allNodes().forEach(node => {
+  node.style.cursor = 'pointer';
+  node.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const id = node.dataset.node, n = NEIGHBOURS[id];
+    if (!n) return;
+    activeTrace = null; stepRow.style.display = 'none';
+    document.querySelectorAll('.trace-controls button').forEach(x => x.classList.remove('on'));
+    clearArch();
+    allNodes().forEach(x => x.classList.add('dim'));
+    allLinks().forEach(l => l.classList.add('dim'));
+    node.classList.remove('dim'); node.classList.add('hot');
+    n.nodes.forEach(x => { const el = document.querySelector('#arch [data-node="'+x+'"]'); if (el) { el.classList.remove('dim'); el.classList.add('hot'); } });
+    n.links.forEach(x => { const el = document.querySelector('#arch [data-link="'+x+'"]'); if (el) { el.classList.remove('dim'); el.classList.add('hot'); } if (x === 'cli-api') document.querySelector('.side-link[data-link="cli-api"]').classList.add('hot'); });
+    const title = node.querySelector('.bx-title') ? node.querySelector('.bx-title').textContent : id;
+    narr.style.display = 'flex';
+    narr.innerHTML = `<span class="step-no">${title.trim()}</span><span>${n.note}</span>`;
+  });
+});
+</script>
+</body>
+</html>

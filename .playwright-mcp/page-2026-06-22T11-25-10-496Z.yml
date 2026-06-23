@@ -1,0 +1,60 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]: CCA-F Mock Exam · Scenario S6
+    - heading "Structured Data Extraction" [level=1] [ref=e5]
+    - paragraph [ref=e6]: Prompt Engineering / Structured Output · Context Management & Reliability — turn messy documents into trustworthy data
+  - generic [ref=e7]:
+    - text: You are building a
+    - strong [ref=e8]: structured data extraction system
+    - text: using Claude. It pulls fields out of
+    - strong [ref=e9]: unstructured documents
+    - text: ", validates the output against"
+    - strong [ref=e10]: JSON schemas
+    - text: ", and feeds"
+    - strong [ref=e11]: downstream systems
+    - text: . It must stay accurate, handle edge cases gracefully, and never fabricate a value that wasn't there.
+  - generic [ref=e12]:
+    - button "The Map" [ref=e13] [cursor=pointer]
+    - button "Who Does What" [ref=e14] [cursor=pointer]
+    - button "Inside the Call" [ref=e15] [cursor=pointer]
+    - button "Schema is a Form" [ref=e16] [cursor=pointer]
+    - button "Syntax ≠ Truth" [ref=e17] [cursor=pointer]
+    - button "Graceful Failure" [ref=e18] [cursor=pointer]
+    - button "Retry or Flag?" [ref=e19] [cursor=pointer]
+    - button "Reliability at Scale" [ref=e20] [cursor=pointer]
+    - button "Data Flow" [ref=e21] [cursor=pointer]
+  - generic [ref=e23]:
+    - heading "From a messy document to a trustworthy record" [level=2] [ref=e24]
+    - paragraph [ref=e25]: "The job is a funnel: take input no two of which look alike, force it into one fixed shape, then prove the values are right before anything downstream trusts them. The structure is the easy half; correctness and honest failure are the exam's focus."
+    - generic [ref=e26]:
+      - generic [ref=e27]:
+        - text: Unstructured document arrives
+        - generic [ref=e28]: PDF / email / scan — inconsistent formats, missing fields
+      - generic [ref=e29]: ↓
+      - generic [ref=e30]:
+        - text: Extract via
+        - code [ref=e31]: tool_use
+        - text: + JSON schema
+        - generic [ref=e32]: forced tool call → schema-shaped JSON, every time
+      - generic [ref=e33]: ↓
+      - generic [ref=e34]:
+        - text: Validate the values, not just the shape
+        - generic [ref=e35]: do the line items sum? is a required field actually present?
+      - generic [ref=e36]: ↓
+      - generic [ref=e37]:
+        - generic [ref=e38]:
+          - text: recoverable error
+          - generic [ref=e39]: format / misplaced / math → retry with the specific error ↺
+        - generic [ref=e40]:
+          - text: info absent / unsure
+          - generic [ref=e41]: return null · route to a human — never invent
+        - generic [ref=e42]:
+          - text: valid & verified
+          - generic [ref=e43]: clean record → downstream system
+      - generic [ref=e44]: ↺ the retry is a loop in your code (validation fails → re-send) — a workflow loop, not an agentic loop. The model never decides to retry; your backend does. See "Who Does What".
+    - generic [ref=e45]: "Why this matters for the exam: S6's primary domains are Prompt Engineering / Structured Output and Context & Reliability. So questions cluster on two things: getting guaranteed structure (tool_use + schema) and making the system honest under messiness (don't fabricate, validate the values, flag what you can't trust)."
+    - generic [ref=e46]:
+      - text: The sibling to S5. Same JSON spine (
+      - code [ref=e47]: tool_use
+      - text: + schema). In S5 the enemy was noise (false positives); here the enemy is fabrication and brittle failure.
+  - contentinfo [ref=e48]: Sourced from the official CCA-F Exam Guide (Scenario 6) + course lessons 4.1–4.6, 5.1, 5.5, 5.6 — Domain 4 (Prompt Engineering & Structured Output), Domain 5 (Context Management & Reliability).

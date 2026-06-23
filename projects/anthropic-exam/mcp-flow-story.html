@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CCA-F — How a tool call actually works (the story of MCP)</title>
+<style>
+  /* Spacing on the 4px grid (rg-ui-standards); palette matches the other explainer pages. */
+  :root {
+    --bg: #f0f2f5; --card: #fff; --ink: #111827; --muted: #6b7280;
+    --accent: #4f46e5; --accent-soft: #eef2ff;
+    --green: #059669; --green-soft: #ecfdf5;
+    --amber: #b45309; --amber-soft: #fffbeb;
+    --teal: #0d9488; --teal-soft: #f0fdfa;
+    --slate: #475569; --slate-soft: #f1f5f9;
+    --steel: #64748b;
+    --border: #e5e7eb;
+    /* one colour per character — used for chips, lifelines, arrows (dual coding) */
+    --c-ada: #475569;   --c-hub: #4f46e5;   --c-lin: #0d9488;
+    --c-otto: #b45309;  --c-cora: #059669;  --c-vault: #64748b;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--ink); min-height: 100vh;
+    display: flex; justify-content: center; padding: 32px 16px; line-height: 1.55;
+  }
+  .shell { width: 100%; max-width: 940px; }
+  header { margin-bottom: 24px; }
+  header .tag {
+    display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; background: var(--accent-soft); color: var(--accent);
+    padding: 4px 12px; border-radius: 4px; margin-bottom: 12px;
+  }
+  header h1 { font-size: 1.45rem; font-weight: 600; letter-spacing: -0.01em; }
+  header p { font-size: 0.95rem; color: var(--muted); margin-top: 8px; }
+  .card {
+    background: var(--card); border-radius: 12px; padding: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04); margin-bottom: 16px;
+  }
+  .section-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 12px;
+  }
+  h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: 12px; }
+  h3 { font-size: 0.92rem; font-weight: 600; margin-bottom: 8px; }
+  p { font-size: 0.92rem; }
+  .lead { font-size: 0.95rem; }
+  .lead b { color: var(--ink); }
+
+  /* ---- Cast of characters ---- */
+  .cast { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 720px) { .cast { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 460px) { .cast { grid-template-columns: 1fr; } }
+  .role {
+    border: 1px solid var(--border); border-radius: 10px; padding: 12px 12px 12px 14px;
+    border-left-width: 4px; background: #fff;
+  }
+  .role .who { font-weight: 700; font-size: 0.9rem; display: flex; align-items: baseline; gap: 6px; }
+  .role .real { font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+  .role .desc { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+  /* ---- Sequence diagram ---- */
+  .diagram-wrap { overflow-x: auto; }
+  .diagram { min-width: 680px; }
+  .lanes { display: flex; gap: 8px; margin-bottom: 8px; }
+  .lane-chip {
+    flex: 1; text-align: center; border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 4px; background: #fff; transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+    border-top-width: 3px;
+  }
+  .lane-chip .nm { font-weight: 700; font-size: 0.82rem; }
+  .lane-chip .rl { font-size: 0.66rem; color: var(--muted); display: block; margin-top: 2px; }
+  .lane-chip.on { box-shadow: 0 0 0 2px currentColor inset; transform: translateY(-2px); }
+
+  .stage { position: relative; }
+  .lifeline { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed #d1d5db; transform: translateX(-1px); }
+  .lifeline.on { border-left-color: currentColor; border-left-style: solid; opacity: 0.5; }
+  .srow { position: absolute; left: 0; right: 0; height: 0; transition: opacity 0.35s; }
+  .arrow { position: absolute; height: 2px; background: currentColor; top: 0; }
+  .arrow::after { /* arrowhead */
+    content: ""; position: absolute; top: -4px; width: 0; height: 0;
+    border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+  }
+  .arrow.r::after { right: -1px; border-left: 8px solid currentColor; }
+  .arrow.l::after { left: -1px; border-right: 8px solid currentColor; }
+  .arrow .msg {
+    position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+    white-space: nowrap; font-size: 0.74rem; font-weight: 600; color: var(--ink);
+    background: rgba(255,255,255,0.85); padding: 0 4px; border-radius: 3px;
+  }
+  .packet {
+    position: absolute; top: -5px; width: 12px; height: 12px; border-radius: 50%;
+    background: currentColor; box-shadow: 0 0 0 4px rgba(255,255,255,0.6); z-index: 4;
+  }
+  .wp { /* protocol-message badge sitting on an intermediary lifeline */
+    position: absolute; top: -10px; transform: translateX(-50%);
+    font-size: 0.64rem; font-weight: 700; color: var(--ink);
+    background: #fff; border: 1px solid var(--border); border-radius: 4px;
+    padding: 1px 5px; white-space: nowrap; z-index: 3;
+  }
+
+  /* ---- Narration panel ---- */
+  .narrate { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .narrate { grid-template-columns: 1fr; } }
+  .panel { border-radius: 10px; padding: 16px; }
+  .panel.story { background: var(--accent-soft); border: 1px solid #c7d2fe; }
+  .panel.tech { background: var(--slate-soft); border: 1px solid #e2e8f0; }
+  .panel .h { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; }
+  .panel.story .h { color: var(--accent); }
+  .panel.tech .h { color: var(--steel); }
+  .panel .step-no { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+  .panel.tech code { background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; font-size: 0.82rem; }
+
+  .bigidea { margin-top: 14px; border-left: 3px solid var(--amber); background: var(--amber-soft); border-radius: 8px; padding: 10px 12px; font-size: 0.85rem; }
+  .bigidea b { color: var(--amber); }
+
+  /* ---- Predict (active recall) ---- */
+  .predict { margin-top: 14px; border: 1px dashed #a5b4fc; border-radius: 8px; padding: 12px; background: #fafaff; }
+  .predict .q { font-size: 0.85rem; font-weight: 600; }
+  .reveal-btn {
+    margin-top: 8px; cursor: pointer; font-size: 0.78rem; font-weight: 600;
+    background: #fff; border: 1px solid var(--accent); color: var(--accent);
+    border-radius: 6px; padding: 6px 12px;
+  }
+  .reveal-btn:hover { background: var(--accent-soft); }
+  .predict .a { display: none; margin-top: 8px; font-size: 0.84rem; color: var(--ink); }
+  .predict.shown .a { display: block; }
+  .predict.shown .reveal-btn { display: none; }
+
+  /* ---- Controls ---- */
+  .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .btn {
+    cursor: pointer; font-size: 0.85rem; font-weight: 600; border-radius: 8px;
+    padding: 8px 16px; border: 1px solid var(--border); background: #fff; color: var(--ink);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn:hover:not(:disabled) { border-color: #a5b4fc; background: #f9fafb; }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.primary:hover:not(:disabled) { background: #4338ca; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn:focus-visible, .reveal-btn:focus-visible, .lane-chip:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+  .dots { display: flex; gap: 6px; margin-left: auto; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #d1d5db; border: none; padding: 0; cursor: pointer; }
+  .dot.on { background: var(--accent); transform: scale(1.25); }
+  .counter { font-size: 0.82rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* ---- Self test ---- */
+  .qa { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
+  .qa .q { font-weight: 600; font-size: 0.88rem; }
+  .qa .a { display: none; margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+  .qa.shown .a { display: block; }
+  .qa summary { cursor: pointer; list-style: none; }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary .hint { font-size: 0.74rem; color: var(--accent); font-weight: 600; margin-top: 6px; display: inline-block; }
+  .qa[open] summary .hint { display: none; }
+
+  .callout { font-size: 0.92rem; border-left: 3px solid var(--accent-soft); padding-left: 12px; }
+  .callout b { color: var(--ink); }
+  .techniques { font-size: 0.82rem; color: var(--muted); }
+  .techniques b { color: var(--ink); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <span class="tag">Plain-English explainer · MCP tool calls</span>
+    <h1>“What repositories do I have?” — follow the question through the whole machine</h1>
+    <p>One innocent question sets off a relay between six players. Meet the cast, then step through it one move at a time. By the end you'll know exactly who does what — and the two things almost everyone gets wrong.</p>
+  </header>
+
+  <!-- Cast -->
+  <div class="card">
+    <div class="section-label">The cast — a busy hotel</div>
+    <p class="lead" style="margin-bottom:16px;">Think of it as a hotel. A <b>guest</b> asks a question at the front desk. The <b>concierge</b> is the only one who actually <i>does</i> things. There's a brilliant <b>advisor</b> in a back office who can think but can't touch anything. And there's a <b>workshop</b> full of tools wired up to the outside world.</p>
+    <div class="cast" id="cast"></div>
+  </div>
+
+  <!-- Walkthrough -->
+  <div class="card">
+    <div class="section-label">Watch it happen — step by step</div>
+    <div class="controls">
+      <button class="btn" id="prev">← Back</button>
+      <button class="btn primary" id="next">Next →</button>
+      <button class="btn" id="play">▶ Auto-play</button>
+      <button class="btn" id="restart">↻ Restart</button>
+      <span class="counter" id="counter">1 / 9</span>
+      <div class="dots" id="dots" role="tablist" aria-label="Jump to step"></div>
+    </div>
+
+    <div class="diagram-wrap">
+      <div class="diagram">
+        <div class="lanes" id="lanes"></div>
+        <div class="stage" id="stage" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="narrate" style="margin-top:20px;" aria-live="polite">
+      <div class="panel story">
+        <div class="h">The story <span class="step-no" id="storyNo"></span></div>
+        <p id="storyText"></p>
+        <div id="extra"></div>
+      </div>
+      <div class="panel tech">
+        <div class="h">What's really happening</div>
+        <p id="techText"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- The two gotchas -->
+  <div class="card">
+    <h2>The two things people get wrong</h2>
+    <div class="bigidea"><b>① The advisor has a brain but no hands.</b> Claude (Cora) can <i>read</i> the question and <i>decide</i> what to do, but it can't call GitHub, run a tool, or touch anything. It can only tell your server <i>“you should run this”</i>. Your server does every real action.</div>
+    <div class="bigidea"><b>② Claude never talks to GitHub — or even to the MCP server.</b> Look at the diagram: there is no arrow between Claude and GitHub. Everything funnels through your server. Claude is consulted <b>twice</b> (once to pick the tool, once to write the final answer) and sits idle in between.</div>
+  </div>
+
+  <!-- Self-test -->
+  <div class="card">
+    <h2>Test yourself</h2>
+    <p style="color:var(--muted); font-size:0.86rem; margin-bottom:16px;">Recalling beats re-reading. Have a go before you open each answer.</p>
+    <div id="quiz"></div>
+  </div>
+
+  <div class="card">
+    <p class="callout"><b>In one sentence:</b> your server is the doer that orchestrates everything; Claude is the thinker it consults twice; the MCP client/server pair is a <b>universal adapter</b> so your server can plug into any tool supplier — swap GitHub for Slack and nothing else has to change.</p>
+  </div>
+
+  <div class="card">
+    <p class="techniques">🧠 <b>How this page is built to stick:</b> a <b>concrete metaphor</b> and named <b>characters</b> give each abstract box an episodic memory hook; the diagram is <b>revealed one move at a time</b> (chunking + progressive disclosure) and <b>animated in sync with the prose</b> (dual coding); the “predict” prompts and the self-test force <b>active recall</b>; and the gotchas are framed as <b>misconceptions to bust</b>, which sticks better than a flat fact.</p>
+  </div>
+</div>
+
+<script>
+// ----- Cast -----
+const ACTORS = [
+  { key:'ada',   nm:'Ada',  rl:'You',         real:'User',       col:'var(--c-ada)',
+    desc:'The hotel guest. Asks a plain question and wants a plain answer — knows nothing about the machinery.' },
+  { key:'hub',   nm:'Hub',  rl:'Our Server',  real:'Our Server', col:'var(--c-hub)',
+    desc:'The concierge. The only one who actually DOES things — makes the calls and runs the show. Tireless, organised, no special knowledge.' },
+  { key:'lin',   nm:'Lin',  rl:'MCP Client',  real:'MCP Client', col:'var(--c-lin)',
+    desc:'The interpreter. Speaks the universal “MCP” language so Hub can talk to any tool supplier the same way.' },
+  { key:'otto',  nm:'Otto', rl:'MCP Server',  real:'MCP Server', col:'var(--c-otto)',
+    desc:'The workshop keeper. Knows what tools exist and how to operate them; wired up to the outside world.' },
+  { key:'cora',  nm:'Cora', rl:'Claude',      real:'Claude',     col:'var(--c-cora)',
+    desc:'The advisor in the back office. Brilliant at deciding — but no phone, no hands. Can only suggest.' },
+  { key:'vault', nm:'Vault',rl:'GitHub',      real:'GitHub',     col:'var(--c-vault)',
+    desc:'The warehouse. Where the actual data — Ada's repositories — really lives.' },
+];
+const A = {}; ACTORS.forEach((a,i) => { a.i = i; A[a.key] = i; });
+
+// ----- The 9 moves -----
+// from / to are actor indices; wps are protocol badges sitting on intermediary lifelines.
+const STEPS = [
+  { from:A.ada, to:A.hub, msg:'“What repos do I have?”',
+    story:'Ada leans on the front desk and asks Hub a plain question. She has no idea what's about to happen behind the scenes — and she shouldn't have to.',
+    tech:'<b>User → Our Server.</b> A normal request hits your application. Nothing AI has happened yet.' },
+
+  { from:A.hub, to:A.otto, wps:[{lane:A.lin, t:'ListToolsRequest'}],
+    story:'Before bothering the advisor, Hub needs to know what's even possible. He asks Otto, who runs the workshop: “What can you do?” Lin translates the request into the standard MCP wording on the way over.',
+    tech:'<b>Our Server → MCP Client → MCP Server.</b> A <code>ListToolsRequest</code> — your server discovers which tools the MCP server offers.' },
+
+  { from:A.otto, to:A.hub, wps:[{lane:A.lin, t:'ListToolsResult'}],
+    story:'Otto hands back a menu: list_repos, create_issue, and so on — each with a description and the inputs it needs. Now Hub knows the full set of options.',
+    tech:'<b>MCP Server → MCP Client → Our Server.</b> A <code>ListToolsResult</code> — the tool catalogue, with schemas, comes back.' },
+
+  { from:A.hub, to:A.cora, msg:'Query + Tools',
+    story:'Now Hub consults the brain. He sends Cora two things at once: Ada's question, and the menu of tools she's allowed to use. Remember — Cora can read and decide, but she has no phone and no hands.',
+    tech:'<b>Our Server → Claude.</b> The prompt <i>plus</i> the tool definitions in one call. Claude does NOT talk to MCP or GitHub — only to your server.',
+    idea:'This is the only place the tool list and the question meet. Claude can\'t see anything you don\'t hand it.',
+    predict:{ q:'Cora can\'t fetch anything herself. So what could she possibly send back?',
+              a:'Not data — a <b>suggestion</b>. She replies “you should run <i>this</i> tool with <i>these</i> arguments,” and waits. That's the next step.' } },
+
+  { from:A.cora, to:A.hub, msg:'ToolUse',
+    story:'Cora reads the question, scans the menu, and replies: “I can't fetch this myself — but you should run list_repos for user = Ada.” That's a recommendation, not an action.',
+    tech:'<b>Claude → Our Server.</b> A <code>tool_use</code> block: which tool, and the arguments. Claude pauses here and waits for a result.' },
+
+  { from:A.hub, to:A.vault, wps:[{lane:A.lin, t:'CallToolRequest'},{lane:A.otto, t:'runs the tool'}],
+    story:'Hub follows the instruction. Lin packages it as the standard CallToolRequest, Otto actually operates the tool, and that reaches all the way out to the Vault — GitHub — where Ada's repos really live.',
+    tech:'<b>Our Server → MCP Client → MCP Server → GitHub.</b> A <code>CallToolRequest</code>; the MCP server executes it and calls the real GitHub API.',
+    idea:'Notice the arrow flies right past Cora without touching her. Claude is idle during the actual work.' },
+
+  { from:A.vault, to:A.hub, wps:[{lane:A.lin, t:'CallToolResult'}],
+    story:'GitHub returns the raw data. It travels back along the same chain to Hub — but it's still just raw data, not something Ada would want to read.',
+    tech:'<b>GitHub → MCP Server → MCP Client → Our Server.</b> The response, wrapped as a <code>CallToolResult</code>.' },
+
+  { from:A.hub, to:A.cora, msg:'toolResult',
+    story:'Hub can't write a friendly reply — that's the brain's job. So he goes back to Cora a SECOND time, handing over the raw result: “Here's what the tool returned. Now make it readable.”',
+    tech:'<b>Our Server → Claude.</b> The <code>tool_result</code> is fed back so Claude can use it.',
+    idea:'Claude is consulted twice: once to choose the tool, once to turn the result into an answer.',
+    predict:{ q:'Who writes the final sentence Ada actually reads?',
+              a:'<b>Cora (Claude).</b> Hub only relays it. The advisor turns raw JSON into “Your repositories are…”.' } },
+
+  { from:A.cora, to:A.ada, msg:'“Your repositories are…”',
+    story:'Cora turns the raw data into a clear, friendly answer. Hub relays it straight to Ada. She gets a tidy reply — and never saw a single moving part.',
+    tech:'<b>Claude → Our Server → User.</b> The final natural-language answer is returned to the user.' },
+];
+
+// ----- Build cast cards -----
+const castEl = document.getElementById('cast');
+ACTORS.forEach(a => {
+  const d = document.createElement('div');
+  d.className = 'role';
+  d.style.borderLeftColor = a.col;
+  d.innerHTML = `<div class="who" style="color:${a.col}">${a.nm} <span class="real">= ${a.real}</span></div>
+                 <div class="desc">${a.desc}</div>`;
+  castEl.appendChild(d);
+});
+
+// ----- Build lanes + lifelines + rows -----
+const N = ACTORS.length;
+const ROW = 74, PAD_TOP = 22, PAD_BOT = 16;
+const cx = i => ((i + 0.5) / N) * 100;          // lifeline x as %
+
+const lanesEl = document.getElementById('lanes');
+ACTORS.forEach((a, i) => {
+  const c = document.createElement('div');
+  c.className = 'lane-chip'; c.id = 'chip-' + i;
+  c.style.color = a.col; c.style.borderTopColor = a.col;
+  c.innerHTML = `<span class="nm">${a.nm}</span><span class="rl">${a.real}</span>`;
+  lanesEl.appendChild(c);
+});
+
+const stage = document.getElementById('stage');
+stage.style.height = (PAD_TOP + STEPS.length * ROW + PAD_BOT) + 'px';
+
+// lifelines
+ACTORS.forEach((a, i) => {
+  const ll = document.createElement('div');
+  ll.className = 'lifeline'; ll.id = 'll-' + i;
+  ll.style.left = cx(i) + '%'; ll.style.color = a.col;
+  stage.appendChild(ll);
+});
+
+// rows (one arrow per step)
+STEPS.forEach((s, idx) => {
+  const row = document.createElement('div');
+  row.className = 'srow'; row.id = 'row-' + idx;
+  row.style.top = (PAD_TOP + idx * ROW) + 'px';
+
+  const a = cx(s.from), b = cx(s.to);
+  const left = Math.min(a, b), width = Math.abs(b - a);
+  const dir = b > a ? 'r' : 'l';
+  const arrow = document.createElement('div');
+  arrow.className = 'arrow ' + dir;
+  arrow.style.left = left + '%'; arrow.style.width = width + '%';
+  arrow.style.color = ACTORS[s.from].col;
+  arrow.innerHTML = `<span class="msg">${s.msg ? s.msg : (s.wps && s.wps[0] ? s.wps[0].t : '')}</span>`;
+  row.appendChild(arrow);
+
+  (s.wps || []).forEach(w => {
+    const badge = document.createElement('div');
+    badge.className = 'wp';
+    badge.style.left = cx(w.lane) + '%';
+    badge.textContent = w.t;
+    row.appendChild(badge);
+  });
+  stage.appendChild(row);
+});
+
+// ----- State + rendering -----
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur = 0, timer = null;
+
+const dotsEl = document.getElementById('dots');
+STEPS.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'dot'; d.setAttribute('role', 'tab');
+  d.setAttribute('aria-label', 'Step ' + (i + 1));
+  d.addEventListener('click', () => { stop(); go(i); });
+  dotsEl.appendChild(d);
+});
+
+function go(i) {
+  cur = Math.max(0, Math.min(STEPS.length - 1, i));
+  render();
+}
+
+function render() {
+  const s = STEPS[cur];
+
+  // rows visibility: past faded, current full, future hidden
+  STEPS.forEach((_, i) => {
+    const row = document.getElementById('row-' + i);
+    row.style.opacity = i < cur ? '0.4' : i === cur ? '1' : '0.06';
+  });
+
+  // active actors
+  ACTORS.forEach((_, i) => {
+    const on = i === s.from || i === s.to;
+    document.getElementById('chip-' + i).classList.toggle('on', on);
+    document.getElementById('ll-' + i).classList.toggle('on', on);
+  });
+
+  // animate the packet along the current arrow
+  const row = document.getElementById('row-' + cur);
+  const old = row.querySelector('.packet');
+  if (old) old.remove();
+  const a = cx(s.from), b = cx(s.to);
+  const packet = document.createElement('div');
+  packet.className = 'packet';
+  packet.style.color = ACTORS[s.from].col;
+  row.appendChild(packet);
+  if (reduceMotion) {
+    packet.style.left = b + '%';
+  } else {
+    packet.style.left = a + '%';
+    packet.animate(
+      [{ left: a + '%' }, { left: b + '%' }],
+      { duration: 850, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }
+    );
+  }
+
+  // narration
+  document.getElementById('storyNo').textContent = 'Move ' + (cur + 1) + ' of ' + STEPS.length;
+  document.getElementById('storyText').innerHTML = s.story;
+  document.getElementById('techText').innerHTML = s.tech;
+
+  const extra = document.getElementById('extra');
+  extra.innerHTML = '';
+  if (s.idea) {
+    const e = document.createElement('div');
+    e.className = 'bigidea';
+    e.innerHTML = '<b>Watch this:</b> ' + s.idea;
+    extra.appendChild(e);
+  }
+  if (s.predict) {
+    const p = document.createElement('div');
+    p.className = 'predict';
+    p.innerHTML = `<div class="q">🤔 Predict: ${s.predict.q}</div>
+      <button class="reveal-btn">Reveal answer</button>
+      <div class="a">${s.predict.a}</div>`;
+    p.querySelector('.reveal-btn').addEventListener('click', () => p.classList.add('shown'));
+    extra.appendChild(p);
+  }
+
+  // controls
+  document.getElementById('counter').textContent = (cur + 1) + ' / ' + STEPS.length;
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').disabled = cur === STEPS.length - 1;
+  [...dotsEl.children].forEach((d, i) => {
+    d.classList.toggle('on', i === cur);
+    d.setAttribute('aria-selected', i === cur ? 'true' : 'false');
+  });
+}
+
+// ----- Controls -----
+function stop() { if (timer) { clearInterval(timer); timer = null; document.getElementById('play').textContent = '▶ Auto-play'; } }
+function play() {
+  if (timer) { stop(); return; }
+  if (cur === STEPS.length - 1) go(0);
+  document.getElementById('play').textContent = '⏸ Pause';
+  timer = setInterval(() => {
+    if (cur >= STEPS.length - 1) { stop(); return; }
+    go(cur + 1);
+  }, 3400);
+}
+
+document.getElementById('prev').addEventListener('click', () => { stop(); go(cur - 1); });
+document.getElementById('next').addEventListener('click', () => { stop(); go(cur + 1); });
+document.getElementById('restart').addEventListener('click', () => { stop(); go(0); });
+document.getElementById('play').addEventListener('click', play);
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input, textarea')) return;
+  if (e.key === 'ArrowRight') { stop(); go(cur + 1); }
+  else if (e.key === 'ArrowLeft') { stop(); go(cur - 1); }
+});
+
+// ----- Self-test -----
+const QUIZ = [
+  { q: '1. GitHub returns data. Does it send that data to Claude?',
+    a: 'No. There is no direct line between GitHub and Claude. The data goes back through the MCP server → MCP client → your server, and your server feeds it to Claude separately.' },
+  { q: '2. Why does your server ask the MCP server for a tool list BEFORE involving Claude?',
+    a: 'Because Claude needs to be told which tools exist (with their schemas) to choose from. Your server discovers them first, then hands that menu to Claude alongside the question.' },
+  { q: '3. How many times is Claude called in a single tool-using turn?',
+    a: 'Twice. Once to decide which tool to use (returns a tool_use), and once after the tool runs to turn the raw result into a natural-language answer.' },
+  { q: '4. If you replaced GitHub with Slack, how much of this flow would change?',
+    a: 'Almost none. That's the point of MCP — it\'s a universal adapter. Swap the MCP server\'s backend; your server, the MCP client interface, and Claude all work the same way.' },
+];
+const quizEl = document.getElementById('quiz');
+QUIZ.forEach(item => {
+  const d = document.createElement('details');
+  d.className = 'qa';
+  d.innerHTML = `<summary><span class="q">${item.q}</span><br><span class="hint">▸ Show answer</span></summary>
+                 <div class="a" style="display:block">${item.a}</div>`;
+  quizEl.appendChild(d);
+});
+
+render();
+</script>
+</body>
+</html>

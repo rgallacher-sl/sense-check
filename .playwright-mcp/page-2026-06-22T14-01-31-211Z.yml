@@ -1,0 +1,80 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]: CCA-F Mock Exam · Scenario S4
+    - heading "Developer Productivity with Claude" [level=1] [ref=e5]
+    - paragraph [ref=e6]: Tool Design / MCP · Claude Code Config · Agentic Architecture — an agent that explores and edits real code
+  - generic [ref=e7]:
+    - text: You are building
+    - strong [ref=e8]: developer-productivity tooling on the Agent SDK
+    - text: . The agent
+    - strong [ref=e9]: explores unfamiliar codebases
+    - text: ", understands legacy systems, generates boilerplate, and automates repetitive tasks — using"
+    - strong [ref=e10]: built-in tools
+    - text: (Read, Write, Edit, Bash, Grep, Glob) plus
+    - strong [ref=e11]: MCP servers
+    - text: ". The challenge: keep the loop coherent without drowning in context, and change code without breaking it."
+  - generic [ref=e12]:
+    - button "Ecosystem Map" [ref=e13] [cursor=pointer]
+    - button "The Agentic Loop" [ref=e14] [cursor=pointer]
+    - button "Built-in Toolbox" [ref=e15] [cursor=pointer]
+    - button "Context Discipline" [ref=e16] [cursor=pointer]
+    - button "Safe Modification" [ref=e17] [cursor=pointer]
+    - button "Wiring up MCP" [ref=e18] [cursor=pointer]
+  - generic [ref=e20]:
+    - heading "The ecosystem — tap any piece to see what it connects to" [level=2] [ref=e21]
+    - paragraph [ref=e22]: "This is an agent: a model-driven loop with real tools. The Agent (SDK) is the hub — it asks the model what to do, runs the chosen tool, feeds the result back, and repeats. Everything else hangs off that hub."
+    - generic [ref=e23]:
+      - generic [ref=e24]: Developer (human)
+      - generic [ref=e25]: Your agent & its tools
+      - generic [ref=e26]: External (model · systems · code)
+    - generic [ref=e27]:
+      - generic [ref=e28] [cursor=pointer]:
+        - generic [ref=e29]: Developer
+        - generic [ref=e30]: gives a task · approves plans in plan mode
+        - text: Developer
+      - generic [ref=e33]: a task / goal ↓
+      - generic [ref=e35] [cursor=pointer]:
+        - generic [ref=e36]: Agent (Agent SDK)
+        - generic [ref=e37]: the hub — runs the agentic loop & orchestrates everything
+        - text: Your agent
+      - generic [ref=e40]: ⇅ prompt + tool results · the model picks the next tool
+      - generic [ref=e42] [cursor=pointer]:
+        - generic [ref=e43]: Claude API (the model)
+        - generic [ref=e44]: decides which tool to call next · reasons, doesn't execute
+        - text: External
+      - generic [ref=e47]: the agent runs the chosen tool ↓
+      - generic [ref=e49] [cursor=pointer]:
+        - generic [ref=e50]: Built-in tools
+        - generic [ref=e51]: how the agent actually touches the code
+        - generic [ref=e52]:
+          - generic [ref=e53]: Read
+          - generic [ref=e54]: Write
+          - generic [ref=e55]: Edit
+          - generic [ref=e56]: Bash
+          - generic [ref=e57]: Grep
+          - generic [ref=e58]: Glob
+        - text: Your agent
+      - generic [ref=e61]: read · search · edit files ↓
+      - generic [ref=e63] [cursor=pointer]:
+        - generic [ref=e64]: The codebase
+        - generic [ref=e65]: unfamiliar / legacy code being explored & modified
+        - text: External
+      - generic [ref=e68]: also hangs off the agent ↓ ↓
+      - generic [ref=e70]:
+        - generic [ref=e71] [cursor=pointer]:
+          - generic [ref=e72]: MCP servers
+          - generic [ref=e73]: external systems — GitHub, Jira, DBs
+          - text: Your agent
+        - generic [ref=e74] [cursor=pointer]:
+          - generic [ref=e75]: Explore subagent
+          - generic [ref=e76]: isolates verbose discovery
+          - text: Your agent
+        - generic [ref=e77] [cursor=pointer]:
+          - generic [ref=e78]: Context discipline
+          - generic [ref=e79]: scratchpad · /compact · manifest
+          - text: Your agent
+    - generic [ref=e80]:
+      - generic [ref=e84]: Agent (Agent SDK)
+      - text: "The hub. Runs the agentic loop: send the conversation to the model, get back \"call this tool\", execute it, append the result, repeat until end_turn. Tools, MCP, subagents and context discipline all attach here."
+    - generic [ref=e82]: The hub is the Agent. The developer only talks to the agent; the model only talks to the agent; the tools, MCP, subagents and context tricks all hang off the agent. If you can explain what flows in and out of the Agent box, you understand the scenario.
+  - contentinfo [ref=e83]: Sourced from the official CCA-F Exam Guide (Scenario 4) + course lessons 1.x, 2.4, 2.5, 3.4, 5.4 — Domains 1 (Agentic), 2 (Tools/MCP), 3 (Claude Code Config).

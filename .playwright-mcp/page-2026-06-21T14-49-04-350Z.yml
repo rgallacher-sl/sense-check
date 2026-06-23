@@ -1,0 +1,98 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]: CCA-F Mock Exam · Scenario S5
+    - heading "Claude Code for Continuous Integration" [level=1] [ref=e5]
+    - paragraph [ref=e6]: Claude Code Configuration · Prompt Engineering / Structured Output — orient yourself with the moving parts
+  - generic [ref=e7]:
+    - text: You are integrating
+    - strong [ref=e8]: Claude Code into your CI/CD pipeline
+    - text: . It runs
+    - strong [ref=e9]: automated code reviews
+    - text: ","
+    - strong [ref=e10]: generates test cases
+    - text: ", and posts"
+    - strong [ref=e11]: feedback on pull requests
+    - text: — with no human at the keyboard. Your job is to design prompts that give actionable feedback while minimising false positives, and to wire the CLI so it runs headless.
+  - generic [ref=e12]:
+    - button "The Map" [ref=e13] [cursor=pointer]
+    - button "The CLI Flags" [ref=e14] [cursor=pointer]
+    - button "The Core Tension" [ref=e15] [cursor=pointer]
+    - button "Report or Skip?" [ref=e16] [cursor=pointer]
+    - button "The Patterns" [ref=e17] [cursor=pointer]
+    - button "Full Architecture" [ref=e18] [cursor=pointer]
+    - button "Data Flow" [active] [ref=e19] [cursor=pointer]
+  - text: Developer ↓ External ↓ Your pipeline ↓ Your pipeline External ↓ Your pipeline ↓ External ↓ External
+  - generic [ref=e54]:
+    - heading "What actually travels — one PR, hop by hop" [level=2] [ref=e55]
+    - paragraph [ref=e56]:
+      - text: Follow one finding — a missing null-check in
+      - code [ref=e57]: auth.js
+      - text: — from commit to posted comment. Each token is the form the data takes on that hop, and it keeps changing shape. Tap any step to reveal the real payload.
+    - generic [ref=e58]:
+      - generic [ref=e59]: "View:"
+      - button "Technical" [ref=e60] [cursor=pointer]
+      - button "Plain English (analogy)" [ref=e61] [cursor=pointer]
+    - generic [ref=e62]:
+      - button "▸ Show all payloads" [ref=e63] [cursor=pointer]
+      - generic [ref=e64]: or tap a token below
+    - generic [ref=e65]:
+      - button "DIFF Developer → Git host the raw code change (a unified diff) ▸ payload" [ref=e66] [cursor=pointer]:
+        - generic [ref=e67]: DIFF
+        - generic [ref=e68]:
+          - generic [ref=e69]: Developer → Git host
+          - generic [ref=e70]: the raw code change (a unified diff)
+        - generic [ref=e71]: ▸ payload
+      - generic [ref=e74]: git host emits a PR event — not the code
+      - button "EVENT JSON Git host → CI runner PR metadata (number + sha), not the code ▸ payload" [ref=e76] [cursor=pointer]:
+        - generic [ref=e77]: EVENT JSON
+        - generic [ref=e78]:
+          - generic [ref=e79]: Git host → CI runner
+          - generic [ref=e80]: PR metadata (number + sha), not the code
+        - generic [ref=e81]: ▸ payload
+      - generic [ref=e84]: CI assembles the diff + criteria into a prompt
+      - button "PROMPT CI runner → Claude Code diff wrapped in review instructions + headless flags ▸ payload" [ref=e86] [cursor=pointer]:
+        - generic [ref=e87]: PROMPT
+        - generic [ref=e88]:
+          - generic [ref=e89]: CI runner → Claude Code
+          - generic [ref=e90]: diff wrapped in review instructions + headless flags
+        - generic [ref=e91]: ▸ payload
+      - generic [ref=e94]: serialized into a Messages API request
+      - button "API REQUEST Claude Code → Claude API a /v1/messages call · forced tool/schema = structured out ▸ payload" [ref=e96] [cursor=pointer]:
+        - generic [ref=e97]: API REQUEST
+        - generic [ref=e98]:
+          - generic [ref=e99]: Claude Code → Claude API
+          - generic [ref=e100]: a /v1/messages call · forced tool/schema = structured out
+        - generic [ref=e101]: ▸ payload
+      - generic [ref=e104]: model returns a tool_use payload
+      - button "TOOL_USE Claude API → Claude Code findings inside a tool call · schema-valid by construction ▸ payload" [ref=e106] [cursor=pointer]:
+        - generic [ref=e107]: TOOL_USE
+        - generic [ref=e108]:
+          - generic [ref=e109]: Claude API → Claude Code
+          - generic [ref=e110]: findings inside a tool call · schema-valid by construction
+        - generic [ref=e111]: ▸ payload
+      - generic [ref=e114]: CLI prints it to stdout; CI captures the stream
+      - button "STDOUT JSON Claude Code → CI runner findings captured from stdout · deduped vs prior runs ▸ payload" [ref=e116] [cursor=pointer]:
+        - generic [ref=e117]: STDOUT JSON
+        - generic [ref=e118]:
+          - generic [ref=e119]: Claude Code → CI runner
+          - generic [ref=e120]: findings captured from stdout · deduped vs prior runs
+        - generic [ref=e121]: ▸ payload
+      - generic [ref=e124]: CI turns each finding into a comment call
+      - button "REST CALLS CI runner → Git host one create-comment call per finding + check status ▸ payload" [ref=e126] [cursor=pointer]:
+        - generic [ref=e127]: REST CALLS
+        - generic [ref=e128]:
+          - generic [ref=e129]: CI runner → Git host
+          - generic [ref=e130]: one create-comment call per finding + check status
+        - generic [ref=e131]: ▸ payload
+      - generic [ref=e134]: git host renders it in the PR
+      - button "COMMENT Git host → Developer inline comment pinned to the line — actionable feedback ▸ payload" [ref=e136] [cursor=pointer]:
+        - generic [ref=e137]: COMMENT
+        - generic [ref=e138]:
+          - generic [ref=e139]: Git host → Developer
+          - generic [ref=e140]: inline comment pinned to the line — actionable feedback
+        - generic [ref=e141]: ▸ payload
+    - generic [ref=e142]:
+      - text: "The shape-shift to watch: the change starts as a diff, becomes a prompt, then a Messages API JSON request, comes back as a tool_use payload, is printed to stdout as findings JSON, and ends as REST calls that create PR comments. The two design levers live at the JSON hops:"
+      - code [ref=e143]: "--json-schema"
+      - text: / a forced tool guarantees the structure, and explicit "bugs & security only" criteria control which findings travel at all.
+  - contentinfo [ref=e52]: Sourced from the official CCA-F Exam Guide (Scenario 5) — Domain 3 (Claude Code Config & Workflows), Domain 4 (Prompt Engineering & Structured Output).

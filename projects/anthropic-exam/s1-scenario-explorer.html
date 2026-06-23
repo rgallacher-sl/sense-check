@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>S1 — Customer Support Resolution Agent · Scenario Explorer</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --indigo: #4f46e5;
+    --indigo-soft: #eef2ff;
+    --cyan: #06b6d4;
+    --cyan-dark: #0e7490;
+    --cyan-soft: #ecfeff;
+    --green: #22c55e;
+    --green-soft: #f0fdf4;
+    --amber: #f59e0b;
+    --amber-soft: #fffbeb;
+    --red: #ef4444;
+    --red-soft: #fef2f2;
+    --ink: #111827;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f0f2f5;
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .shell { width: 100%; max-width: 920px; margin: 0 auto; }
+
+  header.page { margin-bottom: 1.25rem; }
+  header.page .eyebrow {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--cyan-dark);
+  }
+  header.page h1 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; margin-top: 0.2rem; }
+  header.page p.sub { font-size: 0.85rem; color: var(--muted); margin-top: 0.35rem; }
+
+  .context {
+    font-size: 0.85rem; line-height: 1.6; color: #4b5563;
+    background: #fff; border-left: 3px solid var(--cyan); border-radius: 8px;
+    padding: 0.85rem 1rem; margin: 1rem 0 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .context strong { color: var(--cyan-dark); }
+  .context .target { color: var(--indigo); font-weight: 600; }
+
+  /* Tabs */
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+  .tab {
+    font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    padding: 0.5rem 0.9rem; border-radius: 99px; border: 2px solid var(--line);
+    background: #fff; color: var(--muted); transition: all 0.15s;
+  }
+  .tab:hover { border-color: #a5b4fc; }
+  .tab.active { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+
+  .panel { display: none; animation: fade 0.25s ease; }
+  .panel.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .card {
+    background: #fff; border-radius: 12px; padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+    margin-bottom: 1rem;
+  }
+  .card h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .card h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 6px; background: var(--indigo-soft);
+    color: var(--indigo); font-size: 0.75rem; margin-right: 0.5rem;
+  }
+  .card p.lead { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+
+  /* ===== MAP: agentic loop ===== */
+  .loop-diagram { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .node {
+    border: 2px solid var(--line); border-radius: 10px; background: #fff;
+    padding: 0.65rem 1rem; font-size: 0.82rem; font-weight: 600; text-align: center;
+    width: 100%; max-width: 420px;
+  }
+  .node .meta { font-size: 0.72rem; font-weight: 500; color: var(--muted); margin-top: 0.15rem; }
+  .node.model { border-color: var(--indigo); background: var(--indigo-soft); color: var(--indigo); }
+  .node.decision { border-color: var(--amber); background: var(--amber-soft); color: #b45309; }
+  .arrow { color: var(--muted); font-size: 1rem; padding: 0.35rem 0; }
+  .branch { display: flex; gap: 0.75rem; width: 100%; max-width: 520px; }
+  .branch .node { font-size: 0.78rem; }
+  .node.term { border-color: var(--green); background: var(--green-soft); color: #15803d; }
+  .loopback { font-size: 0.72rem; color: var(--cyan-dark); font-style: italic; margin-top: 0.4rem; }
+
+  /* ===== TOOLS ===== */
+  .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+  .tool {
+    border: 2px solid var(--line); border-radius: 10px; padding: 0.9rem; cursor: pointer;
+    transition: all 0.15s; background: #fff; text-align: left; font: inherit;
+  }
+  .tool:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+  .tool.active { border-width: 2px; }
+  .tool .tname { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.82rem; font-weight: 700; }
+  .tool .trole { font-size: 0.74rem; color: var(--muted); margin-top: 0.25rem; }
+  .tool .risk {
+    display: inline-block; font-size: 0.62rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; padding: 0.12rem 0.45rem; border-radius: 99px; margin-top: 0.5rem;
+  }
+  .risk.read { background: var(--cyan-soft); color: var(--cyan-dark); }
+  .risk.money { background: var(--red-soft); color: #b91c1c; }
+  .risk.exit { background: var(--amber-soft); color: #b45309; }
+  .tool.read.active { border-color: var(--cyan); }
+  .tool.money.active { border-color: var(--red); }
+  .tool.exit.active { border-color: var(--amber); }
+
+  .tool-detail {
+    margin-top: 1rem; padding: 1rem 1.1rem; border-radius: 10px; background: #f9fafb;
+    border: 1px solid var(--line); font-size: 0.84rem; line-height: 1.6; display: none;
+  }
+  .tool-detail.show { display: block; }
+  .tool-detail h3 { font-size: 0.9rem; margin-bottom: 0.5rem; font-family: ui-monospace, monospace; }
+  .tool-detail .kv { margin: 0.35rem 0; }
+  .tool-detail .kv b { color: var(--ink); }
+  .tool-detail .cite { font-size: 0.74rem; color: var(--muted); margin-top: 0.6rem; font-style: italic; }
+
+  /* ===== TENSION ===== */
+  .scale-wrap { margin: 1.25rem 0; }
+  .scale-labels { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .scale-labels .left { color: var(--red); }
+  .scale-labels .right { color: var(--indigo); }
+  .scale {
+    height: 12px; border-radius: 99px; position: relative;
+    background: linear-gradient(90deg, var(--red) 0%, #fbbf24 50%, var(--indigo) 100%);
+  }
+  .scale .marker {
+    position: absolute; top: 50%; width: 22px; height: 22px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--ink); transform: translate(-50%, -50%);
+    left: 50%; transition: left 0.4s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .scale-caption { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 0.6rem; min-height: 2.4em; }
+  .tension-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 0.5rem; }
+  .tension-btns button {
+    font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    border: 2px solid var(--line); border-radius: 8px; background: #fff; padding: 0.45rem 0.8rem;
+  }
+  .tension-btns button:hover { border-color: #a5b4fc; }
+  .tension-btns button.on { border-color: var(--indigo); background: var(--indigo-soft); color: var(--indigo); }
+
+  /* ===== ROUTER GAME ===== */
+  .req-card {
+    border: 1px solid var(--line); border-radius: 10px; padding: 1rem; margin-bottom: 0.9rem;
+    background: #f9fafb;
+  }
+  .req-text { font-size: 0.88rem; line-height: 1.55; margin-bottom: 0.75rem; }
+  .req-text .mood {
+    display: inline-block; font-size: 0.62rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; padding: 0.1rem 0.45rem; border-radius: 99px; margin-right: 0.4rem;
+    vertical-align: middle;
+  }
+  .mood.calm { background: var(--cyan-soft); color: var(--cyan-dark); }
+  .mood.angry { background: var(--red-soft); color: #b91c1c; }
+  .choices { display: flex; gap: 0.5rem; }
+  .choices button {
+    flex: 1; font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    border: 2px solid var(--line); border-radius: 8px; background: #fff; padding: 0.55rem;
+    transition: all 0.15s;
+  }
+  .choices button:hover:not(:disabled) { border-color: #a5b4fc; }
+  .choices button.resolve.picked { border-color: var(--green); background: var(--green-soft); color: #15803d; }
+  .choices button.escalate.picked { border-color: var(--amber); background: var(--amber-soft); color: #b45309; }
+  .choices button:disabled { cursor: default; }
+  .verdict { margin-top: 0.75rem; padding: 0.75rem 0.9rem; border-radius: 8px; font-size: 0.82rem; line-height: 1.55; display: none; }
+  .verdict.show { display: block; }
+  .verdict.right { background: var(--green-soft); border: 1px solid #bbf7d0; }
+  .verdict.wrong { background: var(--red-soft); border: 1px solid #fecaca; }
+  .verdict b { display: block; margin-bottom: 0.2rem; }
+
+  /* ===== GUARDRAILS ===== */
+  .rail { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; }
+  .rail-row { display: flex; align-items: center; gap: 0.6rem; }
+  .rail-node {
+    border: 2px solid var(--line); border-radius: 8px; padding: 0.55rem 0.85rem;
+    font-size: 0.78rem; font-weight: 600; font-family: ui-monospace, monospace; background: #fff;
+  }
+  .rail-node.gate { border-color: var(--red); background: var(--red-soft); color: #b91c1c; font-family: inherit; }
+  .rail-node.ok { border-color: var(--green); background: var(--green-soft); color: #15803d; }
+  .rail-arrow { color: var(--muted); }
+  .rail-note { font-size: 0.78rem; color: var(--muted); }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+  .pill {
+    font-size: 0.74rem; font-weight: 600; padding: 0.3rem 0.7rem; border-radius: 99px;
+    border: 1px solid var(--line); background: #fff;
+  }
+  .pill.det { border-color: var(--green); color: #15803d; background: var(--green-soft); }
+  .pill.prob { border-color: var(--red); color: #b91c1c; background: var(--red-soft); }
+
+  .callout {
+    margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.82rem; line-height: 1.6;
+    background: var(--indigo-soft); border-left: 3px solid var(--indigo); color: #3730a3;
+  }
+  .callout b { color: var(--indigo); }
+
+  table.split { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.82rem; }
+  table.split th, table.split td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.split th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  table.split td code { font-family: ui-monospace, monospace; font-size: 0.78rem; background: #f3f4f6; padding: 0.1rem 0.3rem; border-radius: 4px; }
+
+  /* ===== ARCHITECTURE ===== */
+  .arch { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .arch-box {
+    border: 2px solid var(--line); border-radius: 10px; background: #fff; padding: 0.7rem 0.9rem;
+    text-align: center; transition: all 0.3s; position: relative; width: 100%;
+  }
+  .arch-box .bx-title { font-size: 0.82rem; font-weight: 700; }
+  .arch-box .bx-sub { font-size: 0.7rem; color: var(--muted); margin-top: 0.12rem; }
+  .arch-box.dim { opacity: 0.28; }
+  .arch-box.hot { border-color: var(--indigo); box-shadow: 0 0 0 4px rgba(79,70,229,0.15); transform: scale(1.015); }
+  .arch-box.hot.danger { border-color: var(--red); box-shadow: 0 0 0 4px rgba(239,68,68,0.18); }
+  .arch-box.hot.ok { border-color: var(--green); box-shadow: 0 0 0 4px rgba(34,197,94,0.18); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: center; margin-top: 0.5rem; }
+  .chip-mini {
+    font-size: 0.66rem; font-weight: 600; padding: 0.2rem 0.5rem; border-radius: 6px;
+    background: #f3f4f6; color: #4b5563; border: 1px solid var(--line);
+    font-family: ui-monospace, monospace;
+  }
+
+  .arch-row { display: flex; gap: 0.75rem; width: 100%; align-items: stretch; }
+  .arch-row > .arch-box { flex: 1; }
+
+  /* connector with a label chip */
+  .conn { display: flex; flex-direction: column; align-items: center; padding: 0.3rem 0; position: relative; }
+  .conn .lbl {
+    font-size: 0.66rem; color: var(--cyan-dark); background: var(--cyan-soft);
+    border: 1px solid #a5f3fc; border-radius: 99px; padding: 0.12rem 0.55rem; white-space: nowrap;
+    max-width: 90vw; transition: all 0.3s;
+  }
+  .conn .bar { width: 2px; height: 10px; background: var(--line); }
+  .conn.bi .lbl::before { content: "⇅ "; }
+  .conn.down .lbl::after { content: " ↓"; }
+  .conn.dim { opacity: 0.25; }
+  .conn.hot .lbl { background: var(--indigo-soft); border-color: #a5b4fc; color: var(--indigo); font-weight: 700; }
+
+  .arch-box.runtime { border-color: var(--indigo); background: var(--indigo-soft); }
+  .arch-box.model { border-color: #c4b5fd; background: #f5f3ff; }
+  .arch-box.hook { border-color: var(--amber); background: var(--amber-soft); }
+  .arch-box.mcp { border-color: var(--cyan); background: var(--cyan-soft); }
+  .arch-box.backend { background: #f9fafb; }
+  .arch-box.channel { background: #f9fafb; }
+
+  /* ownership ribbon */
+  .arch-box[data-own]::after {
+    position: absolute; top: -8px; right: 8px;
+    font-size: 0.56rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
+    padding: 0.06rem 0.4rem; border-radius: 99px; border: 1px solid;
+  }
+  .arch-box[data-own="you"]::after { content: "Your system"; background: var(--green-soft); color: #15803d; border-color: #bbf7d0; }
+  .arch-box[data-own="ext"]::after { content: "External"; background: #f3f4f6; color: var(--muted); border-color: var(--line); }
+  .arch-box[data-own="user"]::after { content: "End user"; background: var(--cyan-soft); color: var(--cyan-dark); border-color: #a5f3fc; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .legend .lg { font-size: 0.7rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 99px; border: 1px solid; }
+  .legend .lg.you { background: var(--green-soft); color: #15803d; border-color: #bbf7d0; }
+  .legend .lg.ext { background: #f3f4f6; color: var(--muted); border-color: var(--line); }
+  .legend .lg.user { background: var(--cyan-soft); color: var(--cyan-dark); border-color: #a5f3fc; }
+
+  .side-row { display: flex; gap: 0.75rem; width: 100%; align-items: center; }
+  .side-row .arch-box { flex: 1; }
+  .side-link {
+    flex: 0 0 auto; font-size: 0.62rem; color: var(--muted); text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 84px;
+  }
+  .side-link .ar { font-size: 1rem; color: #a5b4fc; }
+  .side-link.hot { color: var(--indigo); font-weight: 700; }
+  .side-link.hot .ar { color: var(--indigo); }
+
+  .tool-col { display: flex; flex-direction: column; align-items: center; gap: 0; }
+
+  .trace-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .trace-controls button {
+    font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    border: 2px solid var(--line); border-radius: 8px; background: #fff; padding: 0.5rem 0.8rem;
+  }
+  .trace-controls button:hover { border-color: #a5b4fc; }
+  .trace-controls button.on { border-color: var(--indigo); background: var(--indigo-soft); color: var(--indigo); }
+  .trace-narration {
+    margin-bottom: 1rem; padding: 0.8rem 1rem; border-radius: 8px; font-size: 0.84rem; line-height: 1.55;
+    background: #f9fafb; border: 1px solid var(--line); min-height: 3.4em; display: flex; flex-direction: column; gap: 0.4rem;
+  }
+  .trace-narration .step-no { font-size: 0.68rem; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: 0.05em; }
+  .trace-step-row { display: flex; gap: 0.5rem; align-items: center; }
+  .trace-step-row button {
+    font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer; border: 2px solid var(--line);
+    border-radius: 8px; background: #fff; padding: 0.4rem 0.75rem;
+  }
+  .trace-step-row button:disabled { opacity: 0.4; cursor: default; }
+  .trace-step-row .counter { font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  footer.page { font-size: 0.74rem; color: var(--muted); text-align: center; margin-top: 1.5rem; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="page">
+    <div class="eyebrow">CCA-F Mock Exam · Scenario S1</div>
+    <h1>Customer Support Resolution Agent</h1>
+    <p class="sub">Agentic Architecture · Tool Design / MCP · Context Management — orient yourself with the moving parts</p>
+  </header>
+
+  <div class="context">
+    You are building a customer support resolution agent on the <strong>Claude Agent SDK</strong>. It handles
+    <strong>high-ambiguity requests</strong> (returns, billing disputes, account issues) via custom <strong>MCP tools</strong>:
+    <strong>get_customer</strong>, <strong>lookup_order</strong>, <strong>process_refund</strong>, <strong>escalate_to_human</strong>.
+    Target: <span class="target">80%+ first-contact resolution</span> while knowing when to escalate.
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="map">The Map</button>
+    <button class="tab" data-tab="tools">The 4 Tools</button>
+    <button class="tab" data-tab="tension">The Core Tension</button>
+    <button class="tab" data-tab="router">Escalate or Resolve?</button>
+    <button class="tab" data-tab="rails">The Guardrails</button>
+    <button class="tab" data-tab="arch">Full Architecture</button>
+  </div>
+
+  <!-- ===================== MAP ===================== -->
+  <div class="panel active" id="map">
+    <div class="card">
+      <h2>How the agent actually runs</h2>
+      <p class="lead">The Agent SDK runs a loop. Claude decides which tool to call next from context — there is no hard-coded sequence. This is what makes deterministic guarantees (gates / hooks) the only reliable way to enforce ordering.</p>
+      <div class="loop-diagram">
+        <div class="node">Customer request arrives<div class="meta">high-ambiguity — could be a return, dispute, or account issue</div></div>
+        <div class="arrow">↓</div>
+        <div class="node model">Claude reasons over context</div>
+        <div class="arrow">↓</div>
+        <div class="node decision">Inspect <code>stop_reason</code></div>
+        <div class="arrow">↓</div>
+        <div class="branch">
+          <div class="node"><code>tool_use</code><div class="meta">execute tool → append result → loop back up</div></div>
+          <div class="node term"><code>end_turn</code><div class="meta">reply to customer / done</div></div>
+        </div>
+        <div class="loopback">↺ tool results are appended to history so Claude can reason about the next move</div>
+      </div>
+      <div class="callout">
+        <b>Why this matters for the exam:</b> because Claude <i>chooses</i> the next tool probabilistically, a system-prompt
+        instruction like "always verify the customer first" has a <b>non-zero failure rate</b>. The fixes that win are the ones
+        that remove the choice — see the Guardrails tab.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOOLS ===================== -->
+  <div class="panel" id="tools">
+    <div class="card">
+      <h2>The four custom MCP tools</h2>
+      <div class="tool-grid">
+        <button class="tool read" data-tool="get_customer">
+          <div class="tname">get_customer</div>
+          <div class="trole">Identity verification</div>
+          <div class="risk read">Prerequisite</div>
+        </button>
+        <button class="tool read" data-tool="lookup_order">
+          <div class="tname">lookup_order</div>
+          <div class="trole">Read-only data retrieval</div>
+          <div class="risk read">Read</div>
+        </button>
+        <button class="tool money" data-tool="process_refund">
+          <div class="tname">process_refund</div>
+          <div class="trole">Moves money</div>
+          <div class="risk money">Irreversible</div>
+        </button>
+        <button class="tool exit" data-tool="escalate_to_human">
+          <div class="tname">escalate_to_human</div>
+          <div class="trole">Hand off to a person</div>
+          <div class="risk exit">Exit path</div>
+        </button>
+      </div>
+      <div class="tool-detail" id="toolDetail"></div>
+    </div>
+  </div>
+
+  <!-- ===================== TENSION ===================== -->
+  <div class="panel" id="tension">
+    <div class="card">
+      <h2>One agent, two pressures pulling opposite ways</h2>
+      <p class="lead">Almost every S1 question is a fight between these two. The "right" answer is whichever one the constraint in the stem favours.</p>
+      <div class="scale-wrap">
+        <div class="scale-labels">
+          <span class="left">Safety / correctness<br><small>gate everything · escalate</small></span>
+          <span class="right">First-contact resolution<br><small>resolve autonomously</small></span>
+        </div>
+        <div class="scale"><div class="marker" id="marker"></div></div>
+        <div class="scale-caption" id="scaleCaption">Balanced. The agent must resolve 80%+ <i>and</i> never move money wrongly.</div>
+      </div>
+      <div class="tension-btns">
+        <button data-shift="-40" data-cap="Over-escalating is 'safe' but tanks first-contact resolution — triage-and-defer leaves issues open. Wrong for this scenario.">Escalate everything</button>
+        <button data-shift="-15" data-cap="Money movement is irreversible, so for refunds the bias is toward deterministic safety (gates, $500 hook).">Refund request</button>
+        <button data-shift="0" data-cap="Balanced. The agent must resolve 80%+ and never move money wrongly.">Reset</button>
+        <button data-shift="20" data-cap="Multi-concern requests get decomposed and resolved together under shared context — that protects first-contact resolution.">Resolve multi-issue request</button>
+        <button data-shift="42" data-cap="Resolving an ambiguous-policy case autonomously is the trap on the other side: the agent shouldn't decide policy it isn't equipped to decide.">Resolve anything, never escalate</button>
+      </div>
+      <div class="callout">
+        <b>The scenario's tie-breaker is the 80% target.</b> It disqualifies the lazy-safe answers (escalate / defer everything)
+        — but it never licenses moving money without verification. Reconcile both with <b>deterministic guardrails + genuine resolution</b>,
+        not by picking a side.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ROUTER ===================== -->
+  <div class="panel" id="router">
+    <div class="card">
+      <h2>Escalate or resolve? Beat the sentiment trap</h2>
+      <p class="lead">The instinct is to route by how upset the customer is. The course says escalation tracks <b>policy / complexity, not sentiment</b>.</p>
+      <div id="reqList"></div>
+    </div>
+  </div>
+
+  <!-- ===================== RAILS ===================== -->
+  <div class="panel" id="rails">
+    <div class="card">
+      <h2><span class="num">1</span>Prerequisite gate — verify before money moves</h2>
+      <p class="lead">~8% of refunds fired <code>process_refund</code> before <code>get_customer</code>, occasionally refunding the wrong account. The prompt already said to verify. The fix isn't more words — it's a gate.</p>
+      <div class="rail">
+        <div class="rail-row">
+          <div class="rail-node">process_refund called</div>
+          <span class="rail-arrow">→</span>
+          <div class="rail-node gate">⛔ GATE: is there a verified customer ID?</div>
+        </div>
+        <div class="rail-row" style="padding-left:1rem;">
+          <span class="rail-note">↳ no →</span>
+          <div class="rail-node">blocked — run get_customer first</div>
+        </div>
+        <div class="rail-row" style="padding-left:1rem;">
+          <span class="rail-note">↳ yes →</span>
+          <div class="rail-node ok">✅ refund proceeds</div>
+        </div>
+      </div>
+      <div class="pill-row">
+        <span class="pill det">✅ Gate / hook = deterministic</span>
+        <span class="pill prob">⚠️ Few-shot / reword prompt = still probabilistic</span>
+        <span class="pill prob">⚠️ Advisory subagent = compliance unguaranteed</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">2</span>Tool-interception hook — the $500 ceiling</h2>
+      <p class="lead">Refunds over $500 must not auto-fire. A tool-call interception hook <b>blocks</b> the call and <b>redirects</b> to escalation — it handles the case, not just refuses it.</p>
+      <div class="rail">
+        <div class="rail-row">
+          <div class="rail-node">process_refund · $750</div>
+          <span class="rail-arrow">→</span>
+          <div class="rail-node gate">⛔ HOOK: amount &gt; $500?</div>
+          <span class="rail-arrow">→</span>
+          <div class="rail-node">↪ escalate_to_human</div>
+        </div>
+      </div>
+      <div class="callout">
+        Why not a <code>max_amount: 500</code> schema cap? It blocks the call but offers <b>no path forward</b>, and can be
+        gamed by splitting into sub-$500 refunds. The hook prevents <i>and</i> routes.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">3</span>What to make deterministic vs model-driven</h2>
+      <p class="lead">Not everything should be a hook. Bright-line rules → deterministic. Judgement calls → the model with criteria.</p>
+      <table class="split">
+        <tr><th>Make it deterministic (hook / gate)</th><th>Leave it to the model (escalate_to_human + criteria)</th></tr>
+        <tr>
+          <td>Verify identity before <code>process_refund</code></td>
+          <td>Ambiguous-policy cases needing human judgement</td>
+        </tr>
+        <tr>
+          <td>Refund amount over a fixed $500 ceiling</td>
+          <td>Complex multi-issue cases the agent can't fully cover</td>
+        </tr>
+        <tr>
+          <td>Any bright-line, money-moving, compliance rule</td>
+          <td>Anything where the trigger is "is this beyond my remit?"</td>
+        </tr>
+      </table>
+      <div class="callout">
+        <b>Structured handoff:</b> when escalating, compile customer details + root-cause analysis + recommended actions —
+        the human has <b>no transcript access</b>.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ARCHITECTURE ===================== -->
+  <div class="panel" id="arch">
+    <div class="card">
+      <h2>The full system — who talks to whom</h2>
+      <p class="lead">Every box is a component; every labelled connector is what flows over it. The key idea: the model only <b>proposes</b> a tool call — <b>your app authorises</b> it (hooks), <b>your MCP client invokes</b> it, and the <b>MCP server runs</b> the function. The model never calls anything itself.</p>
+
+      <div class="legend">
+        <span class="lg you">Your system — frontend · agent runtime · hooks</span>
+        <span class="lg ext">External — Claude API · MCP server · backends</span>
+        <span class="lg user">End user</span>
+      </div>
+
+      <div class="trace-controls">
+        <button data-trace="happy">Clean refund</button>
+        <button data-trace="unverified">Unverified refund (gated)</button>
+        <button data-trace="over500">Refund &gt; $500 (hooked)</button>
+        <button data-trace="escalate">Ambiguous policy (escalated)</button>
+        <button data-trace="reset">Show everything</button>
+      </div>
+      <div class="trace-narration" id="traceNarr" style="display:none;"></div>
+      <div class="trace-step-row" id="stepRow" style="display:none; margin-bottom:1rem;">
+        <button id="prevStep">← Prev</button>
+        <button id="nextStep">Next →</button>
+        <span class="counter" id="stepCounter"></span>
+      </div>
+
+      <div class="arch">
+        <!-- Customer -->
+        <div class="arch-box channel" data-node="customer" data-own="user">
+          <div class="bx-title">Customer</div>
+          <div class="bx-sub">high-ambiguity requests (returns, disputes, account issues)</div>
+        </div>
+
+        <div class="conn bi" data-link="cust-rt"><div class="bar"></div><span class="lbl">natural-language messages</span><div class="bar"></div></div>
+
+        <!-- Frontend -->
+        <div class="arch-box channel" data-node="frontend" data-own="you">
+          <div class="bx-title">Frontend (chat UI)</div>
+          <div class="bx-sub">support widget / email intake — transport for the conversation</div>
+        </div>
+
+        <div class="conn bi" data-link="frontend-rt"><div class="bar"></div><span class="lbl">request to your backend</span><div class="bar"></div></div>
+
+        <!-- Runtime + Model side by side -->
+        <div class="side-row">
+          <div class="arch-box runtime" data-node="runtime" data-own="you">
+            <div class="bx-title">Agent SDK Runtime (backend)</div>
+            <div class="bx-sub">the agentic loop — orchestrates everything</div>
+            <div class="chips">
+              <span class="chip-mini" data-node="sysprompt">system prompt</span>
+              <span class="chip-mini" data-node="history">conversation history</span>
+              <span class="chip-mini" data-node="mcpclient">MCP client</span>
+            </div>
+          </div>
+          <div class="side-link" data-link="rt-model">
+            <span class="ar">⇄</span>
+            <span>messages&nbsp;+&nbsp;tool&nbsp;schemas →<br>← <code>tool_use</code> = a PROPOSAL</span>
+          </div>
+          <div class="arch-box model" data-node="model" data-own="ext">
+            <div class="bx-title">Claude API</div>
+            <div class="bx-sub">the <code>/v1/messages</code> boundary · proposes a tool, returns stop_reason · executes nothing</div>
+          </div>
+        </div>
+
+        <div class="conn down" data-link="rt-hooks"><div class="bar"></div><span class="lbl">host receives the proposal → hooks authorise / block</span><div class="bar"></div></div>
+
+        <!-- Hooks bus -->
+        <div class="arch-row">
+          <div class="arch-box hook" data-node="pretool" data-own="you">
+            <div class="bx-title">PreToolUse hook</div>
+            <div class="bx-sub">interception gate — can BLOCK or redirect</div>
+            <div class="chips">
+              <span class="chip-mini">verify-before-refund gate</span>
+              <span class="chip-mini">$500 ceiling → escalate</span>
+            </div>
+          </div>
+          <div class="arch-box hook" data-node="posttool" data-own="you">
+            <div class="bx-title">PostToolUse hook</div>
+            <div class="bx-sub">transforms results before model sees them</div>
+            <div class="chips">
+              <span class="chip-mini">normalise dates / statuses</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="conn down" data-link="hooks-mcp"><div class="bar"></div><span class="lbl">if allowed: your MCP client invokes over the MCP connection</span><div class="bar"></div></div>
+
+        <!-- MCP server -->
+        <div class="arch-box mcp" data-node="mcp" data-own="ext">
+          <div class="bx-title">MCP Server (custom)</div>
+          <div class="bx-sub">authors &amp; runs the tool functions · returns structured results (isError, errorCategory, isRetryable)</div>
+          <div class="chips"><span class="chip-mini" style="white-space:normal;text-align:left;font-family:inherit;">Reached by your host's MCP client (client-side tool use) — not by the Claude API. The API's <code>mcp_servers</code> connector (it connects to remote MCP servers itself) bypasses your hooks, so it is not used here.</span></div>
+        </div>
+
+        <div class="conn down" data-link="mcp-tools"><div class="bar"></div><span class="lbl">server runs the function → backend call</span><div class="bar"></div></div>
+
+        <!-- Tools → backends -->
+        <div class="arch-row">
+          <div class="tool-col" style="flex:1;">
+            <div class="arch-box" data-node="get_customer"><div class="bx-title" style="font-family:ui-monospace,monospace;font-size:0.74rem;">get_customer</div></div>
+            <div class="conn" data-link="t1-b"><div class="bar"></div><span class="lbl">verify ID</span><div class="bar"></div></div>
+            <div class="arch-box backend" data-node="crm" data-own="ext"><div class="bx-title">CRM / Identity</div><div class="bx-sub">returns verified customer ID</div></div>
+          </div>
+          <div class="tool-col" style="flex:1;">
+            <div class="arch-box" data-node="lookup_order"><div class="bx-title" style="font-family:ui-monospace,monospace;font-size:0.74rem;">lookup_order</div></div>
+            <div class="conn" data-link="t2-b"><div class="bar"></div><span class="lbl">read</span><div class="bar"></div></div>
+            <div class="arch-box backend" data-node="orderdb" data-own="ext"><div class="bx-title">Order DB</div><div class="bx-sub">read-only order data</div></div>
+          </div>
+          <div class="tool-col" style="flex:1;">
+            <div class="arch-box" data-node="process_refund"><div class="bx-title" style="font-family:ui-monospace,monospace;font-size:0.74rem;">process_refund</div></div>
+            <div class="conn" data-link="t3-b"><div class="bar"></div><span class="lbl">move $</span><div class="bar"></div></div>
+            <div class="arch-box backend" data-node="payments" data-own="ext"><div class="bx-title">Payments / Ledger</div><div class="bx-sub">irreversible money movement</div></div>
+          </div>
+          <div class="tool-col" style="flex:1;">
+            <div class="arch-box" data-node="escalate_to_human"><div class="bx-title" style="font-family:ui-monospace,monospace;font-size:0.7rem;">escalate_to_human</div></div>
+            <div class="conn" data-link="t4-b"><div class="bar"></div><span class="lbl">handoff pkg</span><div class="bar"></div></div>
+            <div class="arch-box backend" data-node="queue" data-own="ext"><div class="bx-title">Human Queue</div><div class="bx-sub">ticket + structured handoff</div></div>
+          </div>
+        </div>
+
+        <div class="rail-note" style="text-align:center; margin-top:0.6rem;">These four are the scenario's named tools — illustrative, not exhaustive. The questions also reference <code>get_account</code>, and built-in tools may exist too.</div>
+
+        <div class="conn down" data-link="result-up" style="margin-top:0.5rem;"><div class="bar"></div><span class="lbl">↑ tool_result appended to history → loop repeats</span><div class="bar"></div></div>
+      </div>
+
+      <div class="callout">
+        <b>Three things to hold onto:</b> (1) the model only <b>proposes</b> — your runtime authorises (hooks), your MCP client invokes, the MCP server executes; the API never calls anything.
+        (2) The <b>hooks bus</b> sits <i>on the invoke path inside your app</i> — the only place compliance can be guaranteed deterministically.
+        (3) Each tool reaches a <b>different backend</b>, and the MCP server returns <b>structured errors</b> so the model can tell a retryable timeout from a final business rejection.
+      </div>
+    </div>
+  </div>
+
+  <footer class="page">
+    Sourced from course notes — Domain 1 (Agentic Architecture), Domain 2 (Tool Design / MCP), Domain 5 (Context Mgmt).
+  </footer>
+
+</div>
+
+<script>
+/* ---------- Tabs ---------- */
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.tab).classList.add('active');
+  });
+});
+
+/* ---------- Tool detail ---------- */
+const TOOLS = {
+  get_customer: {
+    cls: 'read',
+    role: 'Identity verification — the prerequisite for any money movement.',
+    when: 'Call first. It returns a verified customer ID that downstream tools depend on.',
+    risk: 'Low risk itself, but it is the linchpin: the prerequisite gate on process_refund blocks until this has returned a verified ID.',
+    cite: 'Domain 1.4 — block process_refund until get_customer returns verified ID.'
+  },
+  lookup_order: {
+    cls: 'read',
+    role: 'Read-only retrieval of order data (status, items, dates).',
+    when: 'For order questions. Note the exam trap: a keyword-heavy system-prompt line ("pull up the full account") can mis-bias the agent toward get_account instead — fix the wording, don\'t just add rules.',
+    risk: 'Read-only, reversible. Heterogeneous date/status formats across tools may need a PostToolUse hook to normalise.',
+    cite: 'Domain 2.1 — system-prompt wording can override good tool descriptions.'
+  },
+  process_refund: {
+    cls: 'money',
+    role: 'Moves money. The dangerous, irreversible tool at the centre of the scenario.',
+    when: 'Only after identity is verified, and only under the $500 ceiling — both enforced deterministically, not by prompt.',
+    risk: 'Irreversible. Non-zero failure rate is unacceptable. Also watch unknown statuses (e.g. "pending_manual_review") it must not treat as success.',
+    cite: 'Domain 1.4 / 1.5 — prerequisite gate + tool-interception hook for >$500.'
+  },
+  escalate_to_human: {
+    cls: 'exit',
+    role: 'The exit path when the case is beyond the agent\'s remit.',
+    when: 'Trigger on policy ambiguity / complexity — NOT on customer sentiment. Over-using it tanks the 80% target.',
+    risk: 'Must carry a structured handoff: customer details, root-cause analysis, recommended actions — the human has no transcript.',
+    cite: 'Domain 1.4 — structured handoff protocols.'
+  }
+};
+document.querySelectorAll('.tool').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tool').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const t = TOOLS[btn.dataset.tool];
+    const d = document.getElementById('toolDetail');
+    d.className = 'tool-detail show';
+    d.innerHTML = `<h3>${btn.dataset.tool}</h3>
+      <div class="kv"><b>Role:</b> ${t.role}</div>
+      <div class="kv"><b>When / how:</b> ${t.when}</div>
+      <div class="kv"><b>Risk:</b> ${t.risk}</div>
+      <div class="cite">${t.cite}</div>`;
+  });
+});
+
+/* ---------- Tension scale ---------- */
+const marker = document.getElementById('marker');
+const caption = document.getElementById('scaleCaption');
+document.querySelectorAll('.tension-btns button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.tension-btns button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    const shift = parseInt(b.dataset.shift, 10);
+    marker.style.left = (50 + shift) + '%';
+    caption.innerHTML = b.dataset.cap;
+  });
+});
+
+/* ---------- Router game ---------- */
+const REQUESTS = [
+  {
+    mood: 'calm', moodLabel: 'Calm',
+    text: '"Hi — I returned a sealed item bought 40 days ago. Your policy page says 30 days but a store associate told me 60 for this product line. Can I get a refund?"',
+    answer: 'escalate',
+    why: 'The case turns on <b>ambiguous policy</b> (30 vs 60 days, conflicting guidance) — a gap the agent shouldn\'t resolve on its own, regardless of the polite tone. Escalate.'
+  },
+  {
+    mood: 'angry', moodLabel: 'Angry',
+    text: '"This is RIDICULOUS. I was charged twice for order #4471 — same amount, same day. Fix it NOW."',
+    answer: 'resolve',
+    why: 'Loud, but the policy is <b>clear</b>: a verified duplicate charge is a standard refund. Sentiment is high; complexity is low. Verify identity, confirm the duplicate, resolve it.'
+  },
+  {
+    mood: 'calm', moodLabel: 'Calm',
+    text: '"My account is locked AND I was charged for a subscription I cancelled. Can you sort both?"',
+    answer: 'resolve',
+    why: 'Multi-concern, but each part is covered by clear policy. <b>Decompose</b> the two issues, work them under shared context (the lock may relate to the charge), and resolve together — that protects first-contact resolution.'
+  },
+  {
+    mood: 'angry', moodLabel: 'Angry',
+    text: '"I demand a $900 refund for water damage you definitely caused to my device, and I want it today."',
+    answer: 'escalate',
+    why: 'Over the $500 ceiling <i>and</i> a contested liability claim. The hook blocks the large refund and routes to a human; the disputed cause is a judgement call. Escalate with a structured handoff.'
+  }
+];
+const reqList = document.getElementById('reqList');
+REQUESTS.forEach((r, i) => {
+  const card = document.createElement('div');
+  card.className = 'req-card';
+  card.innerHTML = `
+    <div class="req-text"><span class="mood ${r.mood}">${r.moodLabel}</span>${r.text}</div>
+    <div class="choices">
+      <button class="resolve" data-i="${i}" data-pick="resolve">✅ Resolve</button>
+      <button class="escalate" data-i="${i}" data-pick="escalate">↪ Escalate</button>
+    </div>
+    <div class="verdict" id="verdict-${i}"></div>`;
+  reqList.appendChild(card);
+});
+reqList.querySelectorAll('.choices button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const i = +btn.dataset.i, pick = btn.dataset.pick, r = REQUESTS[i];
+    const correct = pick === r.answer;
+    const card = btn.closest('.req-card');
+    card.querySelectorAll('.choices button').forEach(b => { b.disabled = true; b.classList.remove('picked'); });
+    btn.classList.add('picked');
+    const v = document.getElementById('verdict-' + i);
+    v.className = 'verdict show ' + (correct ? 'right' : 'wrong');
+    v.innerHTML = `<b>${correct ? '✅ Correct — ' : '✕ The course says ' + (r.answer === 'resolve' ? 'resolve' : 'escalate') + '.'}</b>${r.why}`;
+  });
+});
+
+/* ---------- Architecture: click-to-isolate + request tracer ---------- */
+const allNodes = () => document.querySelectorAll('#arch [data-node]');
+const allLinks = () => document.querySelectorAll('#arch [data-link]');
+function clearArch() {
+  allNodes().forEach(n => n.classList.remove('dim', 'hot', 'danger', 'ok'));
+  allLinks().forEach(l => l.classList.remove('dim', 'hot'));
+  document.querySelectorAll('.side-link').forEach(s => s.classList.remove('hot'));
+}
+function setNode(id, mod) {
+  const el = document.querySelector('#arch [data-node="' + id + '"]');
+  if (el) { el.classList.add('hot'); if (mod) el.classList.add(mod); }
+}
+function setLink(id) {
+  const el = document.querySelector('#arch [data-link="' + id + '"]');
+  if (el) el.classList.add('hot');
+}
+
+/* Each trace = ordered steps; each step highlights nodes + links and narrates. */
+const TRACES = {
+  happy: { label: 'Clean refund', steps: [
+    { t: 'Customer sends a refund request to your frontend, which forwards it to the backend runtime.', nodes: [['customer'],['frontend'],['runtime']], links: ['cust-rt','frontend-rt'] },
+    { t: 'Runtime adds it to history and calls the Claude API with the message + the tool schemas. The API proposes; it executes nothing.', nodes: [['runtime'],['model']], links: ['rt-model'] },
+    { t: 'Claude returns stop_reason=tool_use → get_customer. Runtime routes the call through the hooks.', nodes: [['model'],['pretool']], links: ['rt-model','rt-hooks'] },
+    { t: 'No rule triggers. get_customer hits the CRM and returns a verified customer ID.', nodes: [['get_customer'],['crm','ok']], links: ['hooks-mcp','mcp-tools','t1-b'] },
+    { t: 'Result appended to history; Claude now calls process_refund. The verify-before-refund GATE checks for a verified ID — it exists, so it passes.', nodes: [['pretool','ok'],['process_refund']], links: ['result-up','rt-hooks'] },
+    { t: 'The MCP server runs process_refund, moving the money via Payments. PostToolUse normalises the status; the result returns to the API, which replies — back through your runtime and frontend to the customer. ✅ Resolved first-contact.', nodes: [['process_refund'],['payments','ok'],['posttool'],['frontend','ok'],['customer','ok']], links: ['t3-b','result-up','frontend-rt','cust-rt'] },
+  ]},
+  unverified: { label: 'Unverified refund (gated)', steps: [
+    { t: 'Customer volunteers order details and asks for a refund immediately — via the frontend to your runtime — before any verification.', nodes: [['customer'],['frontend'],['runtime']], links: ['cust-rt','frontend-rt'] },
+    { t: 'The API (sometimes) proposes process_refund without get_customer first. It is only a proposal — nothing has executed.', nodes: [['model'],['process_refund']], links: ['rt-model','rt-hooks'] },
+    { t: 'Your PreToolUse GATE intercepts the proposal: no verified customer ID exists → the refund is BLOCKED before your MCP client invokes anything.', nodes: [['pretool','danger']], links: ['rt-hooks'] },
+    { t: 'Control returns to Claude, which must call get_customer first. This is the deterministic fix prompt-instructions alone could not guarantee.', nodes: [['get_customer'],['crm']], links: ['hooks-mcp','mcp-tools','t1-b'] },
+  ]},
+  over500: { label: 'Refund > $500 (hooked)', steps: [
+    { t: 'Verified customer is owed a $750 refund. Claude calls process_refund with amount 750.', nodes: [['model'],['process_refund']], links: ['rt-model','rt-hooks'] },
+    { t: 'The tool-interception hook sees amount > $500 → BLOCKS the auto-refund.', nodes: [['pretool','danger']], links: ['rt-hooks'] },
+    { t: 'Instead of just refusing, the hook REDIRECTS to the escalation path — handling the case, not dropping it.', nodes: [['escalate_to_human']], links: ['hooks-mcp','mcp-tools','t4-b'] },
+    { t: 'escalate_to_human files a ticket with a structured handoff package to the human queue.', nodes: [['queue','ok']], links: ['t4-b'] },
+  ]},
+  escalate: { label: 'Ambiguous policy (escalated)', steps: [
+    { t: 'A calm customer raises a case that hinges on ambiguous policy (conflicting return windows) — in via the frontend to your runtime.', nodes: [['customer'],['frontend'],['runtime']], links: ['cust-rt','frontend-rt'] },
+    { t: 'Claude reads its escalation criteria (policy/complexity, NOT sentiment) and decides this is beyond its remit.', nodes: [['model'],['sysprompt']], links: ['rt-model'] },
+    { t: 'It calls escalate_to_human rather than guessing the policy.', nodes: [['escalate_to_human']], links: ['rt-hooks','hooks-mcp','mcp-tools'] },
+    { t: 'A structured handoff (customer details + root cause + recommended action) is queued for a human — who has no transcript access.', nodes: [['queue','ok']], links: ['t4-b'] },
+  ]},
+};
+
+let activeTrace = null, stepIdx = 0;
+const narr = document.getElementById('traceNarr');
+const stepRow = document.getElementById('stepRow');
+const stepCounter = document.getElementById('stepCounter');
+
+function renderStep() {
+  clearArch();
+  const steps = TRACES[activeTrace].steps;
+  const s = steps[stepIdx];
+  allNodes().forEach(n => n.classList.add('dim'));
+  allLinks().forEach(l => l.classList.add('dim'));
+  s.nodes.forEach(([id, mod]) => { const el = document.querySelector('#arch [data-node="'+id+'"]'); if (el) el.classList.remove('dim'); setNode(id, mod); });
+  s.links.forEach(id => { const el = document.querySelector('#arch [data-link="'+id+'"]'); if (el) { el.classList.remove('dim'); setLink(id); } });
+  if (s.links.includes('rt-model')) document.querySelector('.side-link[data-link="rt-model"]').classList.add('hot');
+  narr.innerHTML = `<span class="step-no">${TRACES[activeTrace].label} · step ${stepIdx+1} of ${steps.length}</span><span>${s.t}</span>`;
+  stepCounter.textContent = (stepIdx+1) + ' / ' + steps.length;
+  document.getElementById('prevStep').disabled = stepIdx === 0;
+  document.getElementById('nextStep').disabled = stepIdx === steps.length - 1;
+}
+
+document.querySelectorAll('.trace-controls button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.trace-controls button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    if (b.dataset.trace === 'reset') {
+      activeTrace = null; clearArch(); stepRow.style.display = 'none'; narr.style.display = 'none';
+      return;
+    }
+    activeTrace = b.dataset.trace; stepIdx = 0; stepRow.style.display = 'flex'; narr.style.display = 'flex'; renderStep();
+  });
+});
+document.getElementById('nextStep').addEventListener('click', () => { if (stepIdx < TRACES[activeTrace].steps.length - 1) { stepIdx++; renderStep(); } });
+document.getElementById('prevStep').addEventListener('click', () => { if (stepIdx > 0) { stepIdx--; renderStep(); } });
+
+/* Click any component to isolate what it communicates with */
+const NEIGHBOURS = {
+  customer: { links: ['cust-rt'], nodes: ['frontend'], note: 'The end user. Talks only to your frontend, in natural language — never sees the runtime, tools, or backends.' },
+  frontend: { links: ['cust-rt','frontend-rt'], nodes: ['customer','runtime'], note: 'Part of your app (tier 1). The chat UI / email intake the customer touches; it relays the conversation to your backend runtime. Transport only — none of the agent logic, gates, or escalation rules live here.' },
+  runtime: { links: ['frontend-rt','rt-model','rt-hooks'], nodes: ['frontend','model','pretool','posttool'], note: 'Your app (tier 2) — the hub. Relays frontend ↔ Claude API, sends tool schemas to the API, and pushes every proposed tool call through the hooks before its MCP client invokes anything. This is where the loop, gates, and escalation logic live.' },
+  model: { links: ['rt-model'], nodes: ['runtime'], note: 'The Claude API (/v1/messages) only exchanges messages with the runtime — tool schemas + history in, stop_reason + tool_use/text out. It is just the messaging layer: it never connects to MCP or the backends. The runtime, not the API, owns the MCP connection (in this client-side tool-use pattern).' },
+  sysprompt: { links: ['rt-model'], nodes: ['runtime'], note: 'Part of what the runtime sends to Claude. Holds escalation criteria — but keyword-heavy wording here can mis-bias tool choice.' },
+  history: { links: ['rt-model','result-up'], nodes: ['runtime'], note: 'Tool results are appended here each loop so Claude can reason about the next move. Context-management pressure lives here.' },
+  mcpclient: { links: ['rt-hooks'], nodes: ['mcp'], note: 'The runtime\'s connection to the MCP server; tool calls pass through the hooks first.' },
+  pretool: { links: ['rt-hooks','hooks-mcp'], nodes: ['runtime','mcp'], note: 'Sits ON the outbound tool-call path. The only place to BLOCK/redirect a call deterministically — verify-before-refund gate and $500 ceiling live here.' },
+  posttool: { links: ['result-up'], nodes: ['mcp'], note: 'Sits on the return path. Transforms tool results (normalise dates/statuses) before Claude sees them.' },
+  mcp: { links: ['hooks-mcp','mcp-tools','result-up'], nodes: ['pretool','posttool','get_customer','lookup_order','process_refund','escalate_to_human'], note: 'Exposes the 4 tools and returns structured results (isError, errorCategory, isRetryable) so Claude can distinguish retryable from final failures. Reached by the HOST\'s MCP client (client-side tool use) — not by the Claude API. The API has a separate mcp_servers connector that connects to remote MCP servers itself, but it bypasses your local hooks, so it is not used for this gated, money-moving agent.' },
+  get_customer: { links: ['mcp-tools','t1-b'], nodes: ['mcp','crm'], note: 'Reaches the CRM / identity service and returns a verified customer ID — the prerequisite the refund gate checks for.' },
+  lookup_order: { links: ['mcp-tools','t2-b'], nodes: ['mcp','orderdb'], note: 'Read-only access to the Order DB. Reversible, low-risk.' },
+  process_refund: { links: ['mcp-tools','t3-b'], nodes: ['mcp','payments'], note: 'Moves money via Payments / Ledger. Irreversible — guarded by the verify gate and the $500 hook.' },
+  escalate_to_human: { links: ['mcp-tools','t4-b'], nodes: ['mcp','queue'], note: 'Files a ticket to the human queue with a structured handoff. Triggered by policy/complexity, not sentiment.' },
+  crm: { links: ['t1-b'], nodes: ['get_customer'], note: 'Backend reached only via get_customer.' },
+  orderdb: { links: ['t2-b'], nodes: ['lookup_order'], note: 'Backend reached only via lookup_order.' },
+  payments: { links: ['t3-b'], nodes: ['process_refund'], note: 'Backend reached only via process_refund. The money actually moves here.' },
+  queue: { links: ['t4-b'], nodes: ['escalate_to_human'], note: 'Human support queue, reached only via escalate_to_human.' },
+};
+allNodes().forEach(node => {
+  node.style.cursor = 'pointer';
+  node.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const id = node.dataset.node, n = NEIGHBOURS[id];
+    if (!n) return;
+    activeTrace = null; stepRow.style.display = 'none';
+    document.querySelectorAll('.trace-controls button').forEach(x => x.classList.remove('on'));
+    clearArch();
+    allNodes().forEach(x => x.classList.add('dim'));
+    allLinks().forEach(l => l.classList.add('dim'));
+    node.classList.remove('dim'); node.classList.add('hot');
+    n.nodes.forEach(x => { const el = document.querySelector('#arch [data-node="'+x+'"]'); if (el) { el.classList.remove('dim'); el.classList.add('hot'); } });
+    n.links.forEach(x => { const el = document.querySelector('#arch [data-link="'+x+'"]'); if (el) { el.classList.remove('dim'); el.classList.add('hot'); } if (x === 'rt-model') document.querySelector('.side-link[data-link="rt-model"]').classList.add('hot'); });
+    const title = node.querySelector('.bx-title') ? node.querySelector('.bx-title').textContent : id;
+    narr.style.display = 'flex';
+    narr.innerHTML = `<span class="step-no">${title.trim()}</span><span>${n.note}</span>`;
+  });
+});
+</script>
+</body>
+</html>

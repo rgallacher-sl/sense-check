@@ -1,0 +1,99 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]: CCA-F Mock Exam · Scenario S5
+    - heading "Claude Code for Continuous Integration" [level=1] [ref=e5]
+    - paragraph [ref=e6]: Claude Code Configuration · Prompt Engineering / Structured Output — orient yourself with the moving parts
+  - generic [ref=e7]:
+    - text: You are integrating
+    - strong [ref=e8]: Claude Code into your CI/CD pipeline
+    - text: . It runs
+    - strong [ref=e9]: automated code reviews
+    - text: ","
+    - strong [ref=e10]: generates test cases
+    - text: ", and posts"
+    - strong [ref=e11]: feedback on pull requests
+    - text: — with no human at the keyboard. Your job is to design prompts that give actionable feedback while minimising false positives, and to wire the CLI so it runs headless.
+  - generic [ref=e12]:
+    - button "The Map" [ref=e13] [cursor=pointer]
+    - button "The CLI Flags" [ref=e14] [cursor=pointer]
+    - button "The Core Tension" [ref=e15] [cursor=pointer]
+    - button "Report or Skip?" [ref=e16] [cursor=pointer]
+    - button "The Patterns" [ref=e17] [cursor=pointer]
+    - button "Full Architecture" [ref=e18] [cursor=pointer]
+    - button "Data Flow" [ref=e19] [cursor=pointer]
+  - text: Developer ↓ External ↓ Your pipeline ↓ Your pipeline External ↓ Your pipeline ↓ External ↓ External
+  - generic [ref=e54]:
+    - heading "What actually travels — one PR, hop by hop" [level=2] [ref=e55]
+    - paragraph [ref=e56]:
+      - text: Follow one finding — a missing null-check in
+      - code [ref=e57]: auth.js
+      - text: — from commit to posted comment. Each token is the form the data takes on that hop, and it keeps changing shape. Tap any step to reveal the real payload.
+    - generic [ref=e58]:
+      - generic [ref=e59]: "View:"
+      - button "Technical" [ref=e60] [cursor=pointer]
+      - button "Plain English (analogy)" [active] [ref=e61] [cursor=pointer]
+    - generic [ref=e144]: The story. Friday night, Maya ships a change with a hidden trap — a line that crashes when a user isn't found — and never notices. Follow the trap down the pipeline and watch an automated reviewer catch it before she's back on Monday. Each token below is a beat in that story; the colours match the technical view, so you can line the two up.
+    - generic [ref=e62]:
+      - button "▸ Show all payloads" [ref=e63] [cursor=pointer]
+      - generic [ref=e64]: or tap a token below
+    - generic [ref=e65]:
+      - 'button "THE TRAP Friday · Maya sends it She''s left a trap: a line that crashes when no user is found — and never notices. ▸ payload" [ref=e145] [cursor=pointer]':
+        - generic [ref=e67]: THE TRAP
+        - generic [ref=e68]:
+          - generic [ref=e69]: Friday · Maya sends it
+          - generic [ref=e70]: "She's left a trap: a line that crashes when no user is found — and never notices."
+        - generic [ref=e71]: ▸ payload
+      - generic [ref=e74]: the instant it lands, a bell rings
+      - button "A BELL The board rings It sees the change land and rings for a reviewer. Nobody asked it to; it always rings. ▸ payload" [ref=e146] [cursor=pointer]:
+        - generic [ref=e77]: A BELL
+        - generic [ref=e78]:
+          - generic [ref=e79]: The board rings
+          - generic [ref=e80]: It sees the change land and rings for a reviewer. Nobody asked it to; it always rings.
+        - generic [ref=e81]: ▸ payload
+      - generic [ref=e84]: so a fresh reviewer is pulled in
+      - 'button "THE BRIEF Sam is called in A fresh proofreader, handed the change + the house rules: flag bugs & security, skip typos. ▸ payload" [ref=e147] [cursor=pointer]':
+        - generic [ref=e87]: THE BRIEF
+        - generic [ref=e88]:
+          - generic [ref=e89]: Sam is called in
+          - generic [ref=e90]: "A fresh proofreader, handed the change + the house rules: flag bugs & security, skip typos."
+        - generic [ref=e91]: ▸ payload
+      - generic [ref=e94]: who phones the expert to be sure
+      - button "THE ASK Sam phones the expert He doesn't judge alone — reads it out and asks, in a strict format, “anything dangerous?” ▸ payload" [ref=e148] [cursor=pointer]:
+        - generic [ref=e97]: THE ASK
+        - generic [ref=e98]:
+          - generic [ref=e99]: Sam phones the expert
+          - generic [ref=e100]: He doesn't judge alone — reads it out and asks, in a strict format, “anything dangerous?”
+        - generic [ref=e101]: ▸ payload
+      - generic [ref=e104]: and the expert spots the trap
+      - button "THE CATCH The expert spots it She spots the trap instantly and dictates it back as one tidy, structured note. ▸ payload" [ref=e149] [cursor=pointer]:
+        - generic [ref=e107]: THE CATCH
+        - generic [ref=e108]:
+          - generic [ref=e109]: The expert spots it
+          - generic [ref=e110]: She spots the trap instantly and dictates it back as one tidy, structured note.
+        - generic [ref=e111]: ▸ payload
+      - generic [ref=e114]: Sam copies it to a slip
+      - button "THE SLIP Sam writes it up He copies it onto a slip — binning anything already raised, so Maya isn't nagged twice. ▸ payload" [ref=e150] [cursor=pointer]:
+        - generic [ref=e117]: THE SLIP
+        - generic [ref=e118]:
+          - generic [ref=e119]: Sam writes it up
+          - generic [ref=e120]: He copies it onto a slip — binning anything already raised, so Maya isn't nagged twice.
+        - generic [ref=e121]: ▸ payload
+      - generic [ref=e124]: and pins it to the line
+      - button "THE PIN Sam pins it to the line He pins the note to the exact line where the trap lives. ▸ payload" [ref=e151] [cursor=pointer]:
+        - generic [ref=e127]: THE PIN
+        - generic [ref=e128]:
+          - generic [ref=e129]: Sam pins it to the line
+          - generic [ref=e130]: He pins the note to the exact line where the trap lives.
+        - generic [ref=e131]: ▸ payload
+      - generic [ref=e134]: where Maya finds it Monday
+      - button "THE FIX Monday · Maya sees it A red note waits on that line, fix included. The trap never reached a user. ✅ ▸ payload" [ref=e152] [cursor=pointer]:
+        - generic [ref=e137]: THE FIX
+        - generic [ref=e138]:
+          - generic [ref=e139]: Monday · Maya sees it
+          - generic [ref=e140]: A red note waits on that line, fix included. The trap never reached a user. ✅
+        - generic [ref=e141]: ▸ payload
+    - generic [ref=e142]:
+      - text: "The shape-shift to watch: the change starts as a diff, becomes a prompt, then a Messages API JSON request, comes back as a tool_use payload, is printed to stdout as findings JSON, and ends as REST calls that create PR comments. The two design levers live at the JSON hops:"
+      - code [ref=e143]: "--json-schema"
+      - text: / a forced tool guarantees the structure, and explicit "bugs & security only" criteria control which findings travel at all.
+  - contentinfo [ref=e52]: Sourced from the official CCA-F Exam Guide (Scenario 5) — Domain 3 (Claude Code Config & Workflows), Domain 4 (Prompt Engineering & Structured Output).

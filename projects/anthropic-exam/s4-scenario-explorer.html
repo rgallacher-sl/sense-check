@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>S4 — Developer Productivity with Claude · Scenario Explorer</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --indigo:#4f46e5; --indigo-soft:#eef2ff; --cyan:#06b6d4; --cyan-dark:#0e7490; --cyan-soft:#ecfeff;
+    --green:#22c55e; --green-soft:#f0fdf4; --amber:#f59e0b; --amber-soft:#fffbeb; --red:#ef4444; --red-soft:#fef2f2;
+    --ink:#111827; --muted:#6b7280; --line:#e5e7eb;
+  }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#f0f2f5; min-height:100vh; padding:2rem 1rem 4rem; color:var(--ink); line-height:1.5; }
+  .shell { width:100%; max-width:920px; margin:0 auto; }
+  header.page { margin-bottom:1.25rem; }
+  header.page .eyebrow { font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--cyan-dark); }
+  header.page h1 { font-size:1.45rem; font-weight:700; letter-spacing:-0.02em; margin-top:0.2rem; }
+  header.page p.sub { font-size:0.85rem; color:var(--muted); margin-top:0.35rem; }
+  .context { font-size:0.85rem; line-height:1.6; color:#4b5563; background:#fff; border-left:3px solid var(--cyan); border-radius:8px; padding:0.85rem 1rem; margin:1rem 0 1.5rem; box-shadow:0 1px 3px rgba(0,0,0,0.06); }
+  .context strong { color:var(--cyan-dark); }
+  .context .target { color:var(--indigo); font-weight:600; }
+
+  .tabs { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:1.25rem; }
+  .tab { font:inherit; font-size:0.82rem; font-weight:600; cursor:pointer; padding:0.5rem 0.9rem; border-radius:99px; border:2px solid var(--line); background:#fff; color:var(--muted); transition:all 0.15s; }
+  .tab:hover { border-color:#a5b4fc; }
+  .tab.active { background:var(--indigo); border-color:var(--indigo); color:#fff; }
+  .panel { display:none; animation:fade 0.25s ease; }
+  .panel.active { display:block; }
+  @keyframes fade { from{opacity:0;transform:translateY(4px);} to{opacity:1;transform:none;} }
+
+  .card { background:#fff; border-radius:12px; padding:1.5rem; box-shadow:0 1px 3px rgba(0,0,0,0.08),0 4px 12px rgba(0,0,0,0.04); margin-bottom:1rem; }
+  .card h2 { font-size:1rem; font-weight:700; margin-bottom:0.3rem; }
+  .card h2 .num { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:6px; background:var(--indigo-soft); color:var(--indigo); font-size:0.75rem; margin-right:0.5rem; }
+  .card p.lead { font-size:0.85rem; color:var(--muted); margin-bottom:1rem; }
+  code { font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:0.82em; background:#f3f4f6; padding:0.08rem 0.32rem; border-radius:4px; }
+  .callout { margin-top:1rem; padding:0.85rem 1rem; border-radius:8px; font-size:0.82rem; line-height:1.6; background:var(--indigo-soft); border-left:3px solid var(--indigo); color:#3730a3; }
+  .callout b { color:var(--indigo); }
+  .callout.warn { background:var(--amber-soft); border-left-color:var(--amber); color:#b45309; }
+  .callout.warn b { color:#b45309; }
+  table.split { width:100%; border-collapse:collapse; margin-top:0.75rem; font-size:0.82rem; }
+  table.split th, table.split td { text-align:left; padding:0.55rem 0.6rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.split th { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+  .finding-code { font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:0.76rem; line-height:1.5; background:#0f172a; color:#e2e8f0; border-radius:8px; padding:0.7rem 0.85rem; margin:0.5rem 0 0.75rem; white-space:pre-wrap; overflow-x:auto; }
+
+  /* ===== ECOSYSTEM MAP (click-to-isolate) ===== */
+  .legend { display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem; }
+  .legend .lg { font-size:0.7rem; font-weight:600; padding:0.25rem 0.6rem; border-radius:99px; border:1px solid; }
+  .lg.you { background:var(--cyan-soft); color:var(--cyan-dark); border-color:#a5f3fc; }
+  .lg.yours { background:var(--green-soft); color:#15803d; border-color:#bbf7d0; }
+  .lg.ext { background:#f3f4f6; color:var(--muted); border-color:var(--line); }
+  .arch { display:flex; flex-direction:column; align-items:center; gap:0; }
+  .arch-box { border:2px solid var(--line); border-radius:10px; background:#fff; padding:0.7rem 0.9rem; text-align:center; transition:all 0.3s; position:relative; width:100%; max-width:520px; cursor:pointer; }
+  .arch-box .bx-title { font-size:0.84rem; font-weight:700; }
+  .arch-box .bx-sub { font-size:0.7rem; color:var(--muted); margin-top:0.12rem; }
+  .arch-box.dim { opacity:0.25; }
+  .arch-box.hot { border-color:var(--indigo); box-shadow:0 0 0 4px rgba(79,70,229,0.15); transform:scale(1.015); }
+  .arch-box.agent { border-color:var(--indigo); background:var(--indigo-soft); }
+  .arch-box.api { border-color:var(--cyan); background:var(--cyan-soft); }
+  .arch-box.tools { border-color:var(--green); background:var(--green-soft); }
+  .arch-box.ext { background:#f9fafb; }
+  .chips { display:flex; flex-wrap:wrap; gap:0.35rem; justify-content:center; margin-top:0.5rem; }
+  .chip-mini { font-size:0.66rem; font-weight:600; padding:0.2rem 0.5rem; border-radius:6px; background:#f3f4f6; color:#4b5563; border:1px solid var(--line); font-family:ui-monospace,monospace; }
+  .conn { display:flex; flex-direction:column; align-items:center; padding:0.3rem 0; position:relative; }
+  .conn .lbl { font-size:0.66rem; color:var(--cyan-dark); background:var(--cyan-soft); border:1px solid #a5f3fc; border-radius:99px; padding:0.12rem 0.55rem; white-space:nowrap; max-width:90vw; transition:all 0.3s; }
+  .conn .bar { width:2px; height:10px; background:var(--line); }
+  .conn.bi .lbl::before { content:"⇅ "; }
+  .conn.down .lbl::after { content:" ↓"; }
+  .conn.dim { opacity:0.2; }
+  .conn.hot .lbl { background:var(--indigo-soft); border-color:#a5b4fc; color:var(--indigo); font-weight:700; }
+  .side-row { display:flex; gap:0.6rem; width:100%; max-width:520px; }
+  .side-row .arch-box { flex:1; }
+  .arch-box[data-own]::after { position:absolute; top:-8px; right:8px; font-size:0.54rem; font-weight:700; letter-spacing:0.03em; text-transform:uppercase; padding:0.06rem 0.4rem; border-radius:99px; border:1px solid; }
+  .arch-box[data-own="you"]::after { content:"Developer"; background:var(--cyan-soft); color:var(--cyan-dark); border-color:#a5f3fc; }
+  .arch-box[data-own="yours"]::after { content:"Your agent"; background:var(--green-soft); color:#15803d; border-color:#bbf7d0; }
+  .arch-box[data-own="ext"]::after { content:"External"; background:#f3f4f6; color:var(--muted); border-color:var(--line); }
+  .map-note { margin-top:1rem; padding:0.8rem 1rem; border-radius:8px; font-size:0.84rem; line-height:1.55; background:#f9fafb; border:1px solid var(--line); min-height:3.4em; }
+  .map-note .nh { font-size:0.7rem; font-weight:700; color:var(--indigo); text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:0.2rem; }
+
+  /* ===== loop ===== */
+  .loop-diagram { display:flex; flex-direction:column; align-items:center; gap:0; }
+  .node { border:2px solid var(--line); border-radius:10px; background:#fff; padding:0.65rem 1rem; font-size:0.82rem; font-weight:600; text-align:center; width:100%; max-width:460px; }
+  .node .meta { font-size:0.72rem; font-weight:500; color:var(--muted); margin-top:0.15rem; }
+  .node.model { border-color:var(--indigo); background:var(--indigo-soft); color:var(--indigo); }
+  .node.decision { border-color:var(--amber); background:var(--amber-soft); color:#b45309; }
+  .node.term { border-color:var(--green); background:var(--green-soft); color:#15803d; }
+  .arrow { color:var(--muted); font-size:1rem; padding:0.3rem 0; }
+  .loopback { font-size:0.72rem; color:var(--cyan-dark); font-style:italic; margin-top:0.4rem; }
+
+  /* ===== tool cards ===== */
+  .tool-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:0.75rem; }
+  .tool { border:2px solid var(--line); border-radius:10px; padding:0.9rem; cursor:pointer; transition:all 0.15s; background:#fff; text-align:left; font:inherit; }
+  .tool:hover { transform:translateY(-2px); box-shadow:0 4px 14px rgba(0,0,0,0.08); }
+  .tool .tname { font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:0.84rem; font-weight:700; }
+  .tool .trole { font-size:0.72rem; color:var(--muted); margin-top:0.25rem; }
+  .tool.active { border-color:var(--indigo); }
+  .tool-detail { margin-top:1rem; padding:1rem 1.1rem; border-radius:10px; background:#f9fafb; border:1px solid var(--line); font-size:0.84rem; line-height:1.6; display:none; }
+  .tool-detail.show { display:block; }
+  .tool-detail h3 { font-size:0.9rem; margin-bottom:0.5rem; font-family:ui-monospace,monospace; }
+  .tool-detail .kv { margin:0.35rem 0; }
+  .tool-detail .kv b { color:var(--ink); }
+
+  /* ===== context decider ===== */
+  .sym { width:100%; text-align:left; font:inherit; cursor:pointer; background:#fff; border:1px solid var(--line); border-radius:10px; padding:0.7rem 0.85rem; margin-bottom:0.5rem; transition:all 0.15s; }
+  .sym:hover { border-color:#a5b4fc; }
+  .sym.open { border-color:var(--indigo); box-shadow:0 0 0 3px rgba(79,70,229,0.1); }
+  .sym .q { font-size:0.85rem; font-weight:600; }
+  .sym .fix { display:none; margin-top:0.5rem; font-size:0.82rem; line-height:1.55; color:#374151; }
+  .sym.open .fix { display:block; }
+  .sym .fix .tag { display:inline-block; font-size:0.7rem; font-weight:700; color:#15803d; background:var(--green-soft); border:1px solid #bbf7d0; border-radius:99px; padding:0.12rem 0.5rem; margin-bottom:0.3rem; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="page">
+    <div class="eyebrow">CCA-F Mock Exam · Scenario S4</div>
+    <h1>Developer Productivity with Claude</h1>
+    <p class="sub">Tool Design / MCP · Claude Code Config · Agentic Architecture — an agent that explores and edits real code</p>
+  </header>
+
+  <div class="context">
+    You are building <strong>developer-productivity tooling on the Agent SDK</strong>. The agent
+    <strong>explores unfamiliar codebases</strong>, understands legacy systems, generates boilerplate, and automates
+    repetitive tasks — using <strong>built-in tools</strong> (Read, Write, Edit, Bash, Grep, Glob) plus
+    <strong>MCP servers</strong>. The challenge: <span class="target">keep the loop coherent without drowning in context, and change code without breaking it</span>.
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="map">Ecosystem Map</button>
+    <button class="tab" data-tab="loop">The Agentic Loop</button>
+    <button class="tab" data-tab="tools">Built-in Toolbox</button>
+    <button class="tab" data-tab="ctx">Context Discipline</button>
+    <button class="tab" data-tab="edit">Safe Modification</button>
+    <button class="tab" data-tab="mcp">Wiring up MCP</button>
+  </div>
+
+  <!-- ===================== MAP ===================== -->
+  <div class="panel active" id="map">
+    <div class="card">
+      <h2>The ecosystem — tap any piece to see what it connects to</h2>
+      <p class="lead">This is an <b>agent</b>: a model-driven loop with real tools. The <b>Agent (SDK)</b> is the hub — it asks the model what to do, runs the chosen tool, feeds the result back, and repeats. Everything else hangs off that hub.</p>
+      <div class="legend">
+        <span class="lg you">Developer (human)</span>
+        <span class="lg yours">Your agent &amp; its tools</span>
+        <span class="lg ext">External (model · systems · code)</span>
+      </div>
+
+      <div class="arch">
+        <div class="arch-box ext" data-node="developer" data-own="you">
+          <div class="bx-title">Developer</div><div class="bx-sub">gives a task · approves plans in plan mode</div>
+        </div>
+        <div class="conn down" data-link="dev-agent"><div class="bar"></div><span class="lbl">a task / goal</span><div class="bar"></div></div>
+
+        <div class="arch-box agent" data-node="agent" data-own="yours">
+          <div class="bx-title">Agent (Agent SDK)</div><div class="bx-sub">the hub — runs the agentic loop &amp; orchestrates everything</div>
+        </div>
+        <div class="conn bi" data-link="agent-api"><div class="bar"></div><span class="lbl">prompt + tool results · the model picks the next tool</span><div class="bar"></div></div>
+
+        <div class="arch-box api" data-node="api" data-own="ext">
+          <div class="bx-title">Claude API (the model)</div><div class="bx-sub">decides which tool to call next · reasons, doesn't execute</div>
+        </div>
+        <div class="conn down" data-link="agent-builtins"><div class="bar"></div><span class="lbl">the agent runs the chosen tool</span><div class="bar"></div></div>
+
+        <div class="arch-box tools" data-node="builtins" data-own="yours">
+          <div class="bx-title">Built-in tools</div><div class="bx-sub">how the agent actually touches the code</div>
+          <div class="chips">
+            <span class="chip-mini">Read</span><span class="chip-mini">Write</span><span class="chip-mini">Edit</span>
+            <span class="chip-mini">Bash</span><span class="chip-mini">Grep</span><span class="chip-mini">Glob</span>
+          </div>
+        </div>
+        <div class="conn down" data-link="builtins-codebase"><div class="bar"></div><span class="lbl">read · search · edit files</span><div class="bar"></div></div>
+
+        <div class="arch-box ext" data-node="codebase" data-own="ext">
+          <div class="bx-title">The codebase</div><div class="bx-sub">unfamiliar / legacy code being explored &amp; modified</div>
+        </div>
+
+        <div class="conn down" data-link="agent-mcp"><div class="bar"></div><span class="lbl">also hangs off the agent ↓</span><div class="bar"></div></div>
+
+        <div class="side-row">
+          <div class="arch-box tools" data-node="mcp" data-own="yours">
+            <div class="bx-title">MCP servers</div><div class="bx-sub">external systems — GitHub, Jira, DBs</div>
+          </div>
+          <div class="arch-box tools" data-node="subagent" data-own="yours">
+            <div class="bx-title">Explore subagent</div><div class="bx-sub">isolates verbose discovery</div>
+          </div>
+          <div class="arch-box tools" data-node="context" data-own="yours">
+            <div class="bx-title">Context discipline</div><div class="bx-sub">scratchpad · /compact · manifest</div>
+          </div>
+        </div>
+        <span class="conn" data-link="agent-mcp" style="display:none;"></span>
+        <span class="conn" data-link="agent-subagent" style="display:none;"></span>
+        <span class="conn" data-link="agent-context" style="display:none;"></span>
+      </div>
+
+      <div class="map-note" id="mapNote"><span class="nh">Tap a component</span>Tap any box to dim everything else and see what it talks to — and a plain-English note on its role.</div>
+
+      <div class="callout"><b>The hub is the Agent.</b> The developer only talks to the agent; the model only talks to the agent; the tools, MCP, subagents and context tricks all hang off the agent. If you can explain what flows in and out of the <b>Agent</b> box, you understand the scenario.</div>
+    </div>
+  </div>
+
+  <!-- ===================== LOOP ===================== -->
+  <div class="panel" id="loop">
+    <div class="card">
+      <h2>Why this <i>is</i> an agentic loop (unlike extraction)</h2>
+      <p class="lead">The defining feature of an agent: <b>the model decides the next step</b>. It loops — call a tool, see the result, decide again — until it's done. You don't script the path.</p>
+      <div class="loop-diagram">
+        <div class="node">Developer gives a task<div class="meta">"find where refunds are processed and add logging"</div></div>
+        <div class="arrow">↓</div>
+        <div class="node model">Model picks a tool<div class="meta"><code>tool_choice: auto</code> — e.g. "Grep for refund("</div></div>
+        <div class="arrow">↓</div>
+        <div class="node">Agent runs it · result goes back<div class="meta">tool output appended to the conversation</div></div>
+        <div class="arrow">↓</div>
+        <div class="node decision">More to do? <code>stop_reason: tool_use</code><div class="meta">model decides the next tool (Read the file, then Edit…)</div></div>
+        <div class="arrow">↓</div>
+        <div class="node term">Done — <code>stop_reason: end_turn</code><div class="meta">model stops calling tools; reports back</div></div>
+        <div class="loopback">↺ the loop is driven by the <b>model</b> (it chooses each tool) — that's what makes it agentic</div>
+      </div>
+      <table class="split">
+        <tr><th></th><th>S4 — this agent</th><th>S6 — extraction</th></tr>
+        <tr><td>Loop?</td><td>Yes — agentic</td><td>No — single call</td></tr>
+        <tr><td>Who picks the next step</td><td><b>The model</b> (<code>auto</code>)</td><td>Your code</td></tr>
+        <tr><td>tool_choice</td><td><code>auto</code> — free to choose</td><td>forced to one tool</td></tr>
+        <tr><td>Tools</td><td>many, that <b>act</b></td><td>one output-only schema</td></tr>
+        <tr><td>Stops when</td><td><code>end_turn</code></td><td>one response, done</td></tr>
+      </table>
+      <div class="callout"><b>The tell:</b> if the model is <i>choosing which tool to call next from several options and looping</i>, it's an agent. Built-in tools + <code>tool_choice: auto</code> + a goal = the agentic loop.</div>
+    </div>
+  </div>
+
+  <!-- ===================== TOOLBOX ===================== -->
+  <div class="panel" id="tools">
+    <div class="card">
+      <h2>The built-in toolbox — pick the right one</h2>
+      <p class="lead">Six tools, not interchangeable. Wrong choices waste tokens <i>and</i> context. Tap each for when to use it and the classic trap.</p>
+      <div class="tool-grid">
+        <button class="tool" data-tool="grep"><div class="tname">Grep</div><div class="trole">search file contents</div></button>
+        <button class="tool" data-tool="glob"><div class="tname">Glob</div><div class="trole">find files by name</div></button>
+        <button class="tool" data-tool="read"><div class="tname">Read</div><div class="trole">open a file</div></button>
+        <button class="tool" data-tool="edit"><div class="tname">Edit</div><div class="trole">surgical change</div></button>
+        <button class="tool" data-tool="write"><div class="tname">Write</div><div class="trole">new / full rewrite</div></button>
+        <button class="tool" data-tool="bash"><div class="tname">Bash</div><div class="trole">run commands</div></button>
+      </div>
+      <div class="tool-detail" id="toolDetail"></div>
+      <div class="callout"><b>The memory hook:</b> <b>Grep finds what's INSIDE files; Glob finds files by their NAMES.</b> And don't read everything upfront — go incrementally: <code>Grep → Read → Grep</code>, narrowing each step.</div>
+    </div>
+  </div>
+
+  <!-- ===================== CONTEXT ===================== -->
+  <div class="panel" id="ctx">
+    <div class="card">
+      <h2>Context discipline — match the symptom to the fix</h2>
+      <p class="lead">A long agent session degrades. The exam tests whether you map the <b>exact symptom</b> to the <b>exact tool</b> — and never reach for "a bigger context window". Tap a symptom.</p>
+
+      <button class="sym"><div class="q">📂 The discovery phase floods the main conversation with file dumps / search output</div>
+        <div class="fix"><span class="tag">Explore subagent (isolation)</span><br>Run the verbose discovery in a <b>subagent's own context</b> and return only a summary — the dumps never touch the main conversation. The work happens <i>elsewhere</i>; only the conclusion comes back.</div></button>
+
+      <button class="sym"><div class="q">🌫️ Over a long session the agent "drifts to generic patterns" and forgets specific classes it found</div>
+        <div class="fix"><span class="tag">Scratchpad files</span><br>Have the agent <b>write key findings to a file</b> and re-read them. This is <i>context degradation</i> (attention quality) — persist the facts so they survive.</div></button>
+
+      <button class="sym"><div class="q">📈 The context window is simply filling up during a long session</div>
+        <div class="fix"><span class="tag">/compact (proactively)</span><br>Use <code>/compact</code> <b>during</b> the session, not only when it's full — keep the working context lean.</div></button>
+
+      <button class="sym"><div class="q">💥 A crashed session needs to resume where it left off</div>
+        <div class="fix"><span class="tag">State manifests</span><br>Export <b>structured state to a known location</b>; the coordinator reloads the manifest on resume and re-injects it.</div></button>
+
+      <button class="sym"><div class="q">🧱 You're tempted to "switch to a bigger model / larger context window"</div>
+        <div class="fix"><span class="tag">❌ The trap — eliminate first</span><br>Context degradation is an <b>attention-quality</b> problem, not a <b>capacity</b> one. A bigger window doesn't fix it — restructure with the tools above.</div></button>
+
+      <div class="callout"><b>Recognition rule:</b> (1) delete "bigger window". (2) Read the symptom — <i>verbose output flooding → subagent · findings forgotten → scratchpad · window full → /compact · crash → manifest.</i></div>
+    </div>
+  </div>
+
+  <!-- ===================== SAFE EDIT ===================== -->
+  <div class="panel" id="edit">
+    <div class="card">
+      <h2>Changing code without breaking it</h2>
+      <p class="lead">The agent is fine on greenfield but breaks on <b>modification</b> — refactors adjacent functions, misses type implications, breaks callers in other files. The root cause is that it gathers context <b>reactively</b> (only when it hits an unknown).</p>
+      <div class="loop-diagram">
+        <div class="node" style="border-color:var(--red);background:var(--red-soft);color:#b91c1c;">✗ Reactive: edit first, discover callers later<div class="meta">misses type constraints &amp; cross-file callers</div></div>
+        <div class="arrow">↓</div>
+        <div class="node term">✅ Mandatory pre-modification research phase<div class="meta">BEFORE any edit: Grep for callers + read the type signatures of params/returns</div></div>
+      </div>
+      <div class="callout warn"><b>Structural, not a polite instruction.</b> "Tell it to read context first" is probabilistic — it'll still skip. The fix is a <b>required research step</b> the agent must complete before it's allowed to modify — same principle as the prerequisite gates in the support scenario: deterministic &gt; prompt.</div>
+      <table class="split">
+        <tr><th>Symptom</th><th>Wrong fix</th><th>Right fix</th></tr>
+        <tr><td>Breaks callers / misses types on edits</td><td>"Instruct it to read the module first"</td><td>Mandatory phase: Grep callers + read signatures before editing</td></tr>
+        <tr><td>Edit anchor isn't unique</td><td>Abandon Edit → Read+Write</td><td>Widen the anchor text or use replace-all</td></tr>
+        <tr><td>Small change</td><td>Read+Write the whole file</td><td>Surgical <b>Edit</b></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===================== MCP ===================== -->
+  <div class="panel" id="mcp">
+    <div class="card">
+      <h2>Extending the agent with MCP servers</h2>
+      <p class="lead">Built-in tools touch the <i>code</i>; <b>MCP servers</b> connect <i>external systems</i> (GitHub, Jira, databases) without shell hacks. Connect a server once → <b>all its tools are auto-discovered</b>.</p>
+      <table class="split">
+        <tr><th>Decision</th><th>Answer</th><th>Why / gotcha</th></tr>
+        <tr><td>Where to configure for the whole team</td><td><b>Project <code>.mcp.json</code></b> at repo root, committed</td><td>User scope (<code>~/.claude.json</code>) is <b>private</b> — teammates miss it. Classic trap.</td></tr>
+        <tr><td>How to handle credentials</td><td><b>Env-var substitution</b> <code>${GITHUB_TOKEN}</code></td><td>Never commit keys into <code>.mcp.json</code>.</td></tr>
+        <tr><td>Build vs use a server</td><td><b>Use community servers</b> for standard integrations</td><td>Build custom <b>only</b> for proprietary/team-specific workflows.</td></tr>
+        <tr><td>One polymorphic tool vs many</td><td><b>Dedicated tools</b> with targeted descriptions</td><td>An <code>execute_action</code> with an opaque enum kills tool-selection signal — descriptions drive selection.</td></tr>
+        <tr><td>How many tools per agent</td><td><b>~4–5</b>, role-scoped</td><td>18+ tools degrades selection accuracy. More ≠ more capable.</td></tr>
+      </table>
+      <div class="callout"><b>Two layers of capability:</b> <b>built-in tools</b> = touch the codebase (Read/Edit/Bash…); <b>MCP servers</b> = reach the outside world (issue trackers, DBs, APIs). Both are "tools" to the model; you scope them tightly and describe them clearly so it picks the right one.</div>
+    </div>
+  </div>
+
+  <footer class="page" style="font-size:0.74rem;color:var(--muted);text-align:center;margin-top:1.5rem;line-height:1.6;">
+    Sourced from the official CCA-F Exam Guide (Scenario 4) + course lessons 1.x, 2.4, 2.5, 3.4, 5.4 — Domains 1 (Agentic), 2 (Tools/MCP), 3 (Claude Code Config).
+  </footer>
+
+</div>
+
+<script>
+/* Tabs */
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.tab).classList.add('active');
+  });
+});
+
+/* Ecosystem map: click-to-isolate */
+const NEIGHBOURS = {
+  developer: { links:['dev-agent'], nodes:['agent'], note:'The human. Hands the agent a task and (in plan mode) approves the plan. Never touches the tools or the model directly — only the agent.' },
+  agent: { links:['dev-agent','agent-api','agent-builtins','agent-mcp','agent-subagent','agent-context'], nodes:['developer','api','builtins','mcp','subagent','context'], note:'The hub. Runs the agentic loop: send the conversation to the model, get back "call this tool", execute it, append the result, repeat until end_turn. Tools, MCP, subagents and context discipline all attach here.' },
+  api: { links:['agent-api'], nodes:['agent'], note:'The model — the brain. Given the conversation + tool list, it DECIDES which tool to call next (tool_choice: auto). It reasons and chooses; it does not execute tools itself — the agent does that.' },
+  builtins: { links:['agent-builtins','builtins-codebase'], nodes:['agent','codebase'], note:'Read, Write, Edit, Bash, Grep, Glob — how the agent actually touches the code. Grep = contents, Glob = names, Edit = surgical, Bash = commands. The agent runs whichever the model picked.' },
+  codebase: { links:['builtins-codebase'], nodes:['builtins'], note:'The unfamiliar / legacy code being explored and modified. The agent reaches it ONLY through the built-in tools — there is no direct line from the model to the files.' },
+  mcp: { links:['agent-mcp'], nodes:['agent'], note:'MCP servers connect external systems (GitHub, Jira, databases). Connect once → all tools auto-discovered. Configure team-wide in project .mcp.json; secrets via ${ENV_VAR}.' },
+  subagent: { links:['agent-subagent'], nodes:['agent'], note:'The Explore subagent — a SEPARATE context window for verbose discovery. It searches/reads in its own context and returns only a summary, so file dumps never flood the main conversation.' },
+  context: { links:['agent-context'], nodes:['agent'], note:'Keeping the loop coherent over a long session: scratchpad files (persist findings), proactive /compact (trim), state manifests (resume after crash). Never "a bigger window".' },
+};
+const allNodes = () => document.querySelectorAll('#map [data-node]');
+const allLinks = () => document.querySelectorAll('#map [data-link]');
+const mapNote = document.getElementById('mapNote');
+function clearMap() {
+  allNodes().forEach(n => n.classList.remove('dim','hot'));
+  allLinks().forEach(l => l.classList.remove('dim','hot'));
+}
+allNodes().forEach(node => {
+  node.addEventListener('click', () => {
+    const id = node.dataset.node, n = NEIGHBOURS[id];
+    if (!n) return;
+    clearMap();
+    allNodes().forEach(x => x.classList.add('dim'));
+    allLinks().forEach(l => l.classList.add('dim'));
+    node.classList.remove('dim'); node.classList.add('hot');
+    n.nodes.forEach(x => { const el = document.querySelector('#map [data-node="'+x+'"]'); if (el) { el.classList.remove('dim'); el.classList.add('hot'); } });
+    n.links.forEach(x => { document.querySelectorAll('#map [data-link="'+x+'"]').forEach(el => { el.classList.remove('dim'); el.classList.add('hot'); }); });
+    const title = node.querySelector('.bx-title').textContent;
+    mapNote.innerHTML = '<span class="nh">'+title+'</span>'+n.note;
+  });
+});
+
+/* Toolbox detail */
+const TOOLS = {
+  grep: { role:'Search the CONTENTS of files for a string/pattern.', when:'Find where something is used — callers of a function, a config key, a TODO. The workhorse of exploration.', trap:'Don\'t use Glob to find callers — callers are text INSIDE files. That\'s Grep.' },
+  glob: { role:'Find FILES by name pattern.', when:'"all *.test.ts", "every yaml under config/". Locating files, not their contents.', trap:'Don\'t use Grep to find files by extension — extensions are name patterns. That\'s Glob.' },
+  read: { role:'Open and read a specific file.', when:'After Grep/Glob has pointed you at the right file. Read targeted ranges, not everything.', trap:'Don\'t Read every file upfront — it floods context and degrades reasoning. Go Grep → Read → Grep.' },
+  edit: { role:'Make a surgical, in-place change to part of a file.', when:'Almost any modification — cheap and precise. Needs a UNIQUE anchor string.', trap:'If the anchor isn\'t unique, widen it or use replace-all — don\'t abandon Edit for Read+Write.' },
+  write: { role:'Create a new file or fully rewrite one.', when:'New boilerplate file, or a wholesale replacement.', trap:'Don\'t Write a whole file for a small change — that burns tokens. Use surgical Edit. The exam penalises defaulting to Read+Write.' },
+  bash: { role:'Run shell commands (tests, builds, git, scripts).', when:'Run the test suite, check git status, execute a script — actions beyond reading/editing files.', trap:'Not for searching/reading files — use Grep/Glob/Read, which are purpose-built and cheaper on context.' },
+};
+function showTool(key, btn) {
+  document.querySelectorAll('#tools .tool').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const t = TOOLS[key];
+  const d = document.getElementById('toolDetail');
+  d.className = 'tool-detail show';
+  d.innerHTML = '<h3>'+btn.querySelector('.tname').textContent+'</h3>'+
+    '<div class="kv"><b>What it does:</b> '+t.role+'</div>'+
+    '<div class="kv"><b>When:</b> '+t.when+'</div>'+
+    '<div class="kv"><b>Trap:</b> '+t.trap+'</div>';
+}
+document.querySelectorAll('#tools .tool').forEach(btn => {
+  btn.addEventListener('click', () => showTool(btn.dataset.tool, btn));
+});
+
+/* Context decider reveals */
+document.querySelectorAll('#ctx .sym').forEach(s => {
+  s.addEventListener('click', () => s.classList.toggle('open'));
+});
+</script>
+</body>
+</html>

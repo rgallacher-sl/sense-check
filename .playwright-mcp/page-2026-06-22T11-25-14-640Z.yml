@@ -1,0 +1,100 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]: CCA-F Mock Exam · Scenario S6
+    - heading "Structured Data Extraction" [level=1] [ref=e5]
+    - paragraph [ref=e6]: Prompt Engineering / Structured Output · Context Management & Reliability — turn messy documents into trustworthy data
+  - generic [ref=e7]:
+    - text: You are building a
+    - strong [ref=e8]: structured data extraction system
+    - text: using Claude. It pulls fields out of
+    - strong [ref=e9]: unstructured documents
+    - text: ", validates the output against"
+    - strong [ref=e10]: JSON schemas
+    - text: ", and feeds"
+    - strong [ref=e11]: downstream systems
+    - text: . It must stay accurate, handle edge cases gracefully, and never fabricate a value that wasn't there.
+  - generic [ref=e12]:
+    - button "The Map" [ref=e13] [cursor=pointer]
+    - button "Who Does What" [ref=e14] [cursor=pointer]
+    - button "Inside the Call" [active] [ref=e15] [cursor=pointer]
+    - button "Schema is a Form" [ref=e16] [cursor=pointer]
+    - button "Syntax ≠ Truth" [ref=e17] [cursor=pointer]
+    - button "Graceful Failure" [ref=e18] [cursor=pointer]
+    - button "Retry or Flag?" [ref=e19] [cursor=pointer]
+    - button "Reliability at Scale" [ref=e20] [cursor=pointer]
+    - button "Data Flow" [ref=e21] [cursor=pointer]
+  - generic [ref=e49]:
+    - generic [ref=e50]:
+      - heading "Inside the single API call — messy text in, structured JSON out" [level=2] [ref=e51]
+      - paragraph [ref=e52]: Zooming into the one indigo box from "Who Does What". It's one request, one response, no loop, no memory. The API does exactly one transformation; everything that makes the system reliable lives in your backend around it.
+      - generic [ref=e53]: ▶ Request — what your backend sends
+      - generic [ref=e54]:
+        - generic [ref=e55]: model
+        - generic [ref=e56]: the document (already inside the request)
+        - generic [ref=e57]: "tools: [extract_invoice] = the schema"
+        - generic [ref=e58]: "tool_choice: force the tool"
+      - generic [ref=e59]: "POST /v1/messages { \"model\": \"claude-opus-4-8\", \"messages\": [{ \"role\": \"user\", \"content\": \"Extract this invoice: ...<the document>...\" }], // the doc rides ALONG, not fetched \"tools\": [{ \"name\": \"extract_invoice\", \"input_schema\": { ... } }], // the form \"tool_choice\": { \"type\": \"tool\", \"name\": \"extract_invoice\" } // \"you MUST fill it\" }"
+      - generic [ref=e60]: ↓ over HTTPS to Anthropic's servers ↓
+      - generic [ref=e61]:
+        - generic [ref=e62]: ⚙ The model — one comprehension pass
+        - generic [ref=e63]:
+          - generic [ref=e64]:
+            - generic [ref=e65]: "1"
+            - generic [ref=e66]: Assemble the prompt. Combines your messages + the tool schema into the full context the model sees. The document is just data sitting in that context.
+          - generic [ref=e67]:
+            - generic [ref=e68]: "2"
+            - generic [ref=e69]: Read the document. The only "intelligence" step — it comprehends the invoice that's in the request. It does not open files, hit the network, or call out anywhere.
+          - generic [ref=e70]:
+            - generic [ref=e71]: "3"
+            - generic [ref=e72]:
+              - text: Forced to call the tool. Because
+              - code [ref=e73]: tool_choice
+              - text: names
+              - code [ref=e74]: extract_invoice
+              - text: ", it can't reply in prose — its only legal move is a"
+              - code [ref=e75]: tool_use
+              - text: block whose
+              - code [ref=e76]: input
+              - text: matches the schema (right names, right types). Structure guaranteed by the constraint.
+          - generic [ref=e77]:
+            - generic [ref=e78]: "4"
+            - generic [ref=e79]:
+              - text: Fill in the values. Maps "Widgets x2 … 120.00" →
+              - code [ref=e80]: line_items:[120.00]
+              - text: . Where the schema allows
+              - code [ref=e81]: "null"
+              - text: ", it writes an honest"
+              - code [ref=e82]: "null"
+              - text: for the missing tax ID instead of inventing one.
+          - generic [ref=e83]:
+            - generic [ref=e84]: "5"
+            - generic [ref=e85]: Return & forget. Sends one response, then the call is over — stateless. The next document is a fresh, blank-slate call.
+      - generic [ref=e86]: ↓
+      - generic [ref=e87]: ◀ Response — what comes back
+      - generic [ref=e88]: "{ \"stop_reason\": \"tool_use\", // \"I answered by calling the tool\" \"content\": [{ \"type\": \"tool_use\", \"name\": \"extract_invoice\", \"input\": { \"vendor_name\": \"ACME LTD\", \"line_items\": [120.00, 55.00], \"stated_total\": 175.00, \"tax_id\": null, // honest, not fabricated \"extraction_status\": \"partial\", \"missing_fields\": [\"tax_id\"] } }] }"
+      - generic [ref=e89]:
+        - text: Your backend reads
+        - code [ref=e90]: content[0].input
+        - text: — that's your extracted data.
+        - code [ref=e91]: "stop_reason: \"tool_use\""
+        - text: is the signal it answered via the tool rather than prose.
+    - generic [ref=e92]:
+      - heading "What the API is not doing" [level=2] [ref=e93]
+      - paragraph [ref=e94]: The common over-estimate. Each of these is your backend's job, not the model's — and confusing them is where wrong answers come from.
+      - generic [ref=e95]:
+        - generic [ref=e96]: Not reading the file. Your backend did that and placed the content in the request.
+        - generic [ref=e97]: Not checking correctness. It'll happily return a total that doesn't add up — semantic validation is your code. (Syntax ≠ Truth.)
+        - generic [ref=e98]: Not looping / deciding next steps. One call, one response. No agentic loop; it doesn't choose to "go get more."
+        - generic [ref=e99]: Not remembering. Stateless — the next document starts from a blank slate.
+        - generic [ref=e100]:
+          - text: Not running any function.
+          - code [ref=e101]: extract_invoice
+          - text: is output-only — nothing executes behind it.
+        - generic [ref=e102]: Not validating the schema itself for meaning. It guarantees shape & types, never that values are true.
+      - generic [ref=e103]:
+        - generic [ref=e104]:
+          - generic [ref=e105]: unstructured document
+          - generic [ref=e106]: → one stateless call →
+          - generic [ref=e107]: structured JSON
+        - generic [ref=e108]: That single transformation is the API's entire job. Reading, validating, retrying, routing, storing — all the green backend boxes.
+  - contentinfo [ref=e48]: Sourced from the official CCA-F Exam Guide (Scenario 6) + course lessons 4.1–4.6, 5.1, 5.5, 5.6 — Domain 4 (Prompt Engineering & Structured Output), Domain 5 (Context Management & Reliability).
