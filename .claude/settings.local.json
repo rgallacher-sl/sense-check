@@ -181,7 +181,18 @@
       "WebFetch(domain:anthropic.skilljar.com)",
       "WebFetch(domain:everpath-course-content.s3-accelerate.amazonaws.com)",
       "mcp__playwright__browser_close",
-      "mcp__playwright__browser_run_code_unsafe"
+      "mcp__playwright__browser_run_code_unsafe",
+      "Bash(find ~ -iname \"*Podcast*Lessons*\" 2>/dev/null | head; echo \"---\"; find ~/Downloads ~/Desktop ~/Documents -iname \"*.vtt\" 2>/dev/null | head -40)",
+      "Read(//Users/ryangallacher/**)",
+      "Read(//Users/ryangallacher/Downloads/**)",
+      "Bash(find ~ -iname \"*Fast*Start*Podcast*\" -o -iname \"*Podcast 1*\" 2>/dev/null | grep -v \".noindex\" | head; echo \"--- broader vtt search ---\"; find ~ -iname \"*.vtt\" 2>/dev/null | grep -iv \"sense-check\" | grep -v \".noindex\" | head -40)",
+      "Bash(grep -rl \"Shibbidi\" \"/Users/ryangallacher/Library/CloudStorage/OneDrive-ScottLogicLtd/\" 2>/dev/null | grep -v \".noindex\" | grep -v \"sense-check\")",
+      "Read(//Users/ryangallacher/Library/CloudStorage/OneDrive-ScottLogicLtd/**)",
+      "Read(//Users/ryangallacher/Library/CloudStorage/OneDrive-ScottLogicLtd/Documents/GitHub/Agentic-Fast-Start-Finance/**)",
+      "Read(//Users/ryangallacher/Library/CloudStorage/OneDrive-ScottLogicLtd/Documents/GitHub/Agentic-Fast-Start-Finance/engagement/discussion/2026-05-20-laurie-ryan-lesson-learned/**)",
+      "Bash(find ~ -iname \"*.vtt\" 2>/dev/null | grep -v \".noindex\" | grep -iv \"sense-check\" | xargs grep -l \"Shibbidi\" 2>/dev/null; echo \"=== done ===\"; find ~/Downloads -iname \"*Lessons*\" -o -iname \"*Podcast*\" 2>/dev/null)",
+      "Bash(ls -la ~/Downloads 2>/dev/null | grep -i \"vtt\\\\|podcast\\\\|lesson\"; echo \"--- Teams chat files ---\"; ls \"/Users/ryangallacher/Library/CloudStorage/OneDrive-ScottLogicLtd/Microsoft Teams Chat Files/\" | grep -i \"vtt\\\\|podcast\\\\|lesson\\\\|fast\")",
+      "Read(//Users/ryangallacher/Library/CloudStorage/OneDrive-ScottLogicLtd/Microsoft Teams Chat Files/**)"
     ],
     "additionalDirectories": [
       "C:\\Users\\Ryan\\.claude\\projects\\c--Users-Ryan-Documents-GitHub-agentic-dev-boilerplate",
